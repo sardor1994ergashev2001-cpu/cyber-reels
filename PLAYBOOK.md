@@ -24,7 +24,7 @@ Maqsad: xalqqa foydali, aniq va tushunarli qisqa videolar. Til: o'zbek (lotin), 
 
 ## Video
 JSON: {"label","accent","icon","hook" (≤45 belgi),"title" (≤55),"tips":[3 ta, har biri ≤110 belgi],"cta","handle":"@press.sardor.uz"}
-Render: `python3 tools/reel.py in.json videos/YYYY-MM-DD-HHMM-qisqa-nom.mp4`. Har videodan 2-3 kadr (ffmpeg -ss 4, 9, 18) chiqarib Read bilan tekshir: matn sig'ganmi, imlo to'g'rimi. Kerak bo'lsa qisqartirib qayta render.
+Render: `python3 tools/reel.py in.json videos/YYYY-MM-DD-HHMM-qisqa-nom.mp4`. Har videodan 2-3 kadr (ffmpeg -ss 4.5, 8, 12, 20 — sahna chegaralari 3,6,10,14,18 da kadr bo'sh chiqadi) chiqarib Read bilan tekshir: matn sig'ganmi, imlo to'g'rimi. Kerak bo'lsa qisqartirib qayta render.
 
 ## Faktlar
 Faqat aniq ma'lumot. Telefon raqami, narx, statistika, qonun moddasi — faqat rasmiy manbadan tekshirilgan bo'lsa. Siyosat, aniq shaxs/kompaniyani ayblash yo'q. Shubha bo'lsa — yozma.

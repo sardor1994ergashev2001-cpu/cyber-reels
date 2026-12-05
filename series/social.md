@@ -1,2 +1,3 @@
 # Ijtimoiy tarmoqlar kursi (ketma-ketlik)
-Hali video yo'q. Birinchi: Telegramda ro'yxatdan o'tish.
+- 2026-12-05 12:10 — 1-dars: Telegramda ro'yxatdan o'tish
+Keyingi: Telegramni to'g'ri sozlash (profil, username, maxfiylik), so'ng Instagramda ro'yxatdan o'tish.
