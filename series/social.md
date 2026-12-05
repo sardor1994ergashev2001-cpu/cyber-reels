@@ -1,3 +1,3 @@
 # Ijtimoiy tarmoqlar kursi (ketma-ketlik)
-- 2026-12-05 12:10 — 1-dars: Telegramda ro'yxatdan o'tish
-Keyingi: Telegramni to'g'ri sozlash (profil, username, maxfiylik), so'ng Instagramda ro'yxatdan o'tish.
+(12:05 dagi eski uslubdagi Telegram videosi joylanmadi — draft)
+Keyingi: 1-dars — Telegramda ro'yxatdan o'tish (yangi uslubda), so'ng Telegramni to'g'ri sozlash, keyin Instagramda ro'yxatdan o'tish.
