@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Head;src:url(fonts/oswald-latin-700-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#05070d;font-family:'Montserrat','DejaVu Sans',sans-serif}
+#stage{position:absolute;inset:0;overflow:hidden;perspective:1600px}
+.bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,#26304a 0%,#121828 45%,#05070d 100%)}
+#floor{position:absolute;left:-540px;width:2160px;height:1100px;top:1150px;transform-origin:50% 0;transform:rotateX(72deg);
+  background-image:linear-gradient(#5a78b8 2px,transparent 2px),linear-gradient(90deg,#5a78b8 2px,transparent 2px);background-size:120px 120px;opacity:.28;
+  -webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+#seal{position:absolute;left:540px;top:820px;width:900px;height:900px;margin:-450px 0 0 -450px;filter:blur(7px);opacity:.33}
+.sweep{position:absolute;top:-400px;width:260px;height:2800px;background:linear-gradient(90deg,transparent,rgba(170,200,255,.16),transparent);transform:rotate(18deg)}
+#flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff 0%,#cfe0ff 35%,rgba(160,190,255,0) 75%);opacity:0}
+#title{position:absolute;left:70px;right:70px;top:150px;text-align:center;font-family:Head;font-size:58px;line-height:1.18;color:#fff;letter-spacing:1px;text-transform:uppercase;text-shadow:0 4px 18px rgba(0,0,0,.7)}
+#title b{color:#f4c430;font-weight:700}
+#bookwrap{position:absolute;left:540px;top:760px;width:0;height:0;transform-style:preserve-3d}
+#book{position:absolute;left:-190px;top:-260px;width:380px;height:520px;transform-style:preserve-3d}
+.cover{position:absolute;inset:0;border-radius:6px 14px 14px 6px;background:linear-gradient(135deg,#1f6b4a,#0f4a32 55%,#0b3a27);box-shadow:inset 0 0 0 3px #0a2e1f, inset 0 0 40px rgba(0,0,0,.45);transform:translateZ(30px);overflow:hidden}
+.cover .frame{position:absolute;inset:22px;border:3px solid #d8b45a;border-radius:6px}
+.cover .t{position:absolute;left:40px;right:40px;bottom:70px;text-align:center;color:#e8c96a;font-family:Head;font-size:30px;line-height:1.2;text-transform:uppercase}
+.cover .shine{position:absolute;inset:-50%;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%)}
+.spine{position:absolute;left:0;top:0;width:60px;height:520px;background:linear-gradient(90deg,#082a1c,#145a3d);transform:rotateY(-90deg) translateZ(30px);transform-origin:0 50%}
+.pages{position:absolute;right:0;top:8px;width:60px;height:504px;background:repeating-linear-gradient(90deg,#efe9d8 0 3px,#d9d2bd 3px 4px);transform:rotateY(90deg) translateZ(350px);transform-origin:100% 50%}
+.back{position:absolute;inset:0;border-radius:14px;background:#0b3a27;transform:translateZ(-30px)}
+#num{position:absolute;left:0;right:0;top:1110px;text-align:center;font-family:Head;font-size:170px;line-height:1;
+  background:linear-gradient(180deg,#fff6c9 0%,#f4c430 45%,#b07d12 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 6px 20px rgba(244,196,48,.35))}
+#name{position:absolute;left:80px;right:80px;top:1300px;text-align:center;color:#fff;font-weight:700;font-size:44px;line-height:1.25}
+#body{position:absolute;left:80px;right:80px;top:420px;color:#eef2fb;font-weight:600;line-height:1.38}
+#body .ln{display:block;margin-bottom:34px}#body .w{display:inline-block;white-space:pre}
+#body .lbl{display:block;font-family:Head;color:#f4c430;font-size:40px;margin-bottom:24px;letter-spacing:1px}
+#cta{position:absolute;left:0;right:0;top:820px;text-align:center;color:#fff;opacity:0}
+#cta .a{font-family:Head;font-size:84px;color:#f4c430}
+#cta .b{font-size:46px;font-weight:700;margin-top:30px}
+#cta .c{font-size:52px;font-weight:800;margin-top:70px;color:#9fc3ff}
+#src{position:absolute;left:0;right:0;bottom:70px;text-align:center;color:#8c97ad;font-size:30px;font-weight:600}
+</style></head><body>
+<div id="stage">
+  <div class="bg"></div>
+  <svg id="seal" viewBox="-100 -100 200 200"><g fill="none" stroke="#e9c46a">
+    <circle r="92" stroke-width="3"/><circle r="80" stroke-width="1.5"/><circle r="40" stroke-width="2"/>
+    <path d="M0 -70 L12 -12 L70 0 L12 12 L0 70 L-12 12 L-70 0 L-12 -12Z" stroke-width="2.5"/>
+    <path d="M-49 -49 L-8 -8 M49 -49 L8 -8 M-49 49 L-8 8 M49 49 L8 8" stroke-width="2"/></g></svg>
+  <div id="floor"></div>
+  <div class="sweep" id="sw1"></div><div class="sweep" id="sw2"></div>
+  <div id="title"></div>
+  <div id="bookwrap"><div id="book"><div class="back"></div><div class="pages"></div><div class="spine"></div>
+    <div class="cover"><div class="frame"></div>
+      <svg style="position:absolute;left:115px;top:70px;width:150px;height:150px" viewBox="-100 -100 200 200"><g fill="none" stroke="#e8c96a" stroke-width="7"><circle r="88"/><path d="M0 -62 L11 -11 L62 0 L11 11 L0 62 L-11 11 L-62 0 L-11 -11Z"/></g></svg>
+      <div class="t" id="covert"></div><div class="shine" id="shine"></div></div></div></div>
+  <div id="num"></div><div id="name"></div>
+  <div id="body"></div>
+  <div id="cta"><div class="a" id="ctaa"></div><div class="b" id="ctab"></div><div class="c">@press.sardor.uz</div></div>
+  <div id="src">Manba: lex.uz</div>
+  <div id="flash"></div>
+</div>
+<script>
+const D=/*DATA*/{"code_title":"O'zbekiston Respublikasining <b>Ma'muriy javobgarlik</b> to'g'risidagi kodeksi","cover":"Ma'muriy javobgarlik to'g'risidagi kodeks","num":"1-modda","name":"Ma'muriy javobgarlik to'g'risidagi qonunchilik","lines":[{"label":"Qisqacha","text":"..."}],"cta_a":"2-modda","cta_b":"ertaga soat 15:00 da"};
+const $=id=>document.getElementById(id);
+$('title').innerHTML=D.code_title;$('covert').textContent=D.cover;$('num').textContent=D.num;$('name').textContent=D.name;
+$('ctaa').textContent=D.cta_a;$('ctab').textContent=D.cta_b;
+const body=$('body');const lineEls=[];
+for(const L of D.lines){if(L.label){const s=document.createElement('span');s.className='lbl';s.textContent=L.label;body.appendChild(s);lineEls.push({el:s,len:8})}
+  const s=document.createElement('span');s.className='ln';body.appendChild(s);
+  for(const w of L.text.split(' ')){const ws=document.createElement('span');ws.className='w';ws.textContent=w+' ';s.appendChild(ws);lineEls.push({el:ws,len:w.length+1,word:true})}}
+// fit body text into 300..1700
+let fs=68;body.style.fontSize=fs+'px';while(body.scrollHeight>1260&&fs>30){fs-=2;body.style.fontSize=fs+'px'}
+body.style.top=(420+Math.max(0,(1260-body.scrollHeight)/2))+'px';
+const totalChars=lineEls.reduce((a,b)=>a+b.len,0);
+const READ=Math.max(6,totalChars/16); // seconds of reading
+const T_BODY=6.2, T_END=T_BODY+READ+1.5, T_CTA=T_END+0.4;
+window.DURATION=T_CTA+3.6;window.T_END=T_END;window.T_CTA=T_CTA;
+const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);const eio=x=>x<=0?0:x>=1?1:(x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+window.render=function(t){
+  // drifting sweeps & floor
+  $('sw1').style.left=(-400+((t*160)%1900))+'px';$('sw2').style.left=(-400+((t*110+900)%1900))+'px';
+  $('floor').style.backgroundPosition=`0 ${t*40}px`;
+  $('seal').style.transform=`rotate(${t*4}deg) scale(${1+0.03*Math.sin(t)})`;
+  // title: blur-in 0.2-1.2 ; moves up at body
+  const ti=ease((t-0.2)/1.0);const tb=eio((t-T_BODY+0.8)/0.8);
+  $('title').style.opacity=ti*(1-tb);$('title').style.filter=`blur(${(1-ti)*18}px)`;$('title').style.letterSpacing=(1+(1-ti)*14)+'px';
+  $('title').style.transform=`translateY(${-tb*60}px) scale(${1-0.18*tb})`;
+  // book: swing in 1.0-2.6, idle sway, then shrink to corner at body phase
+  const bi=ease((t-1.0)/1.6);const rotY=70*(1-bi)-18+4*Math.sin(t*0.8);
+  $('bookwrap').style.transform=`translateY(${-200*tb}px) scale(${(0.6+0.4*bi)*(1-0.6*tb)})`;$('bookwrap').style.opacity=1-tb;
+  $('book').style.transform=`rotateY(${rotY}deg) rotateX(${6*Math.sin(t*0.6)}deg)`;$('book').style.opacity=ease((t-1.0)/0.4);
+  $('shine').style.transform=`translateX(${((t*0.5)%1.6-0.8)*500}px)`;
+  // num & name 2.4-3.6 then fade at body
+  const ni=back((t-2.5)/0.6), na=ease((t-3.1)/0.6), up=eio((t-T_BODY+0.9)/0.9), out=1-ease((t-T_END)/0.4);
+  $('num').style.opacity=cl(ease((t-2.5)/0.3))*out;$('num').style.transform=`translateY(${-1010*up}px) scale(${(0.6+0.4*ni)*(1-0.45*up)})`;
+  $('name').style.opacity=na*out;$('name').style.transform=`translateY(${(1-na)*30-1080*up}px) scale(${1-0.15*up})`;
+  // body reveal: line by line wipe
+  const bo=ease((t-T_BODY)/0.4)*(1-ease((t-T_END)/0.4));body.style.opacity=bo;
+  let acc=T_BODY+0.2;
+  const per=READ*0.6/totalChars;
+  for(const L of lineEls){const p=ease((t-acc)/0.35);L.el.style.opacity=p;L.el.style.transform=`translateY(${(1-p)*14}px)`;if(!L.word)L.el.style.filter='';acc+=L.len*per+(L.word?0:0.25)}
+  // flash at T_END
+  const f=Math.max(0,1-Math.abs(t-T_END-0.2)/0.35);$('flash').style.opacity=f*0.9;
+  const fi=ease((t-2.1)/0.3)*(1-ease((t-2.5)/0.4));$('flash').style.opacity=Math.max(f*0.9,fi*0.55);
+  // cta
+  const c=ease((t-T_CTA)/0.6);$('cta').style.opacity=c;$('cta').style.transform=`translateY(${(1-c)*40}px)`;
+  $('src').style.opacity=ease((t-1)/1);
+};
+function back(x){if(x<=0)return 0;if(x>=1)return 1;const c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)}
+render(0);
+</script></body></html>
