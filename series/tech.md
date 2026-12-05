@@ -1,0 +1,1 @@
+# Texnika qanday ishlaydi — joylanganlar

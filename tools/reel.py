@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Usage: python3 reel.py content.json out.mp4
-# content.json: {"hook":"...","title":"...","tips":["...","...","..."],"cta":"...","handle":"@press.sardor.uz"}
+# content.json: {"label":"RUKN NOMI","accent":"cyan|green|orange|violet|gold","icon":"shield|phone|chip|law","hook":"...","title":"...","tips":["...","...","..."],"cta":"...","handle":"@press.sardor.uz"}
 import json, sys, math, random, subprocess, textwrap
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -10,7 +10,9 @@ FB = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
 FBo = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
 FM = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 def F(p, s): return ImageFont.truetype(p, s)
-CY, RED, WH, GR = (0, 229, 255), (255, 59, 92), (240, 246, 255), (120, 140, 170)
+ACC = {"cyan": (0, 229, 255), "green": (52, 235, 140), "orange": (255, 170, 40), "violet": (170, 120, 255), "gold": (240, 200, 90)}
+CY = ACC.get(C.get("accent", "cyan"), (0, 229, 255)); RED, WH, GR = (255, 59, 92), (240, 246, 255), (120, 140, 170)
+LABEL = C.get("label", "KIBERXAVFSIZLIK").upper(); ICON = C.get("icon", "shield")
 BG1, BG2 = (6, 10, 24), (10, 22, 48)
 
 # scenes: (kind, payload, seconds)
@@ -37,8 +39,11 @@ def wrap(d, text, font, maxw):
     if cur: lines.append(cur)
     return lines
 
-def block(d, text, font, y, color, a, maxw=900, gap=1.18, center=True):
-    lines = wrap(d, text, font, maxw); lh = font.size * gap
+def block(d, text, font, y, color, a, maxw=900, gap=1.18, center=True, maxlines=6):
+    lines = wrap(d, text, font, maxw)
+    while len(lines) > maxlines and font.size > 34:
+        font = font.font_variant(size=font.size - 4); lines = wrap(d, text, font, maxw)
+    lh = font.size * gap
     for i, ln in enumerate(lines):
         tw = d.textlength(ln, font=font); x = (W - tw) / 2 if center else 90
         d.text((x, y + i * lh), ln, font=font, fill=color + (int(255 * a),))
@@ -70,6 +75,30 @@ def shield(d, cx, cy, s, a, color=CY):
     d.polygon(pts, outline=color + (int(255 * a),), width=10)
     d.line([(cx - s * .35, cy), (cx - s * .05, cy + s * .3), (cx + s * .4, cy - s * .3)], fill=color + (int(255 * a),), width=14)
 
+def icon(d, cx, cy, s, a):
+    col = CY + (int(255 * a),)
+    if ICON == "phone":
+        d.rounded_rectangle([cx - s * .5, cy - s, cx + s * .5, cy + s], 30, outline=col, width=10)
+        d.ellipse([cx - 12, cy + s * .75 - 12, cx + 12, cy + s * .75 + 12], fill=col)
+        d.line([(cx - s * .2, cy - s * .8), (cx + s * .2, cy - s * .8)], fill=col, width=8)
+    elif ICON == "chip":
+        d.rounded_rectangle([cx - s * .6, cy - s * .6, cx + s * .6, cy + s * .6], 20, outline=col, width=10)
+        d.rectangle([cx - s * .25, cy - s * .25, cx + s * .25, cy + s * .25], fill=col)
+        for k in range(-2, 3):
+            o = k * s * .22
+            for (x1, y1, x2, y2) in [(cx + o, cy - s * .6, cx + o, cy - s * .9), (cx + o, cy + s * .6, cx + o, cy + s * .9), (cx - s * .6, cy + o, cx - s * .9, cy + o), (cx + s * .6, cy + o, cx + s * .9, cy + o)]:
+                d.line([(x1, y1), (x2, y2)], fill=col, width=8)
+    elif ICON == "law":
+        d.line([(cx, cy - s), (cx, cy + s * .8)], fill=col, width=12)
+        d.line([(cx - s * .9, cy - s * .6), (cx + s * .9, cy - s * .6)], fill=col, width=10)
+        d.line([(cx - s * .5, cy + s * .8), (cx + s * .5, cy + s * .8)], fill=col, width=12)
+        for sx in (-1, 1):
+            px = cx + sx * s * .8
+            d.line([(px, cy - s * .6), (px - s * .3, cy), (px + s * .3, cy), (px, cy - s * .6)], fill=col, width=6)
+            d.chord([px - s * .3, cy - s * .2, px + s * .3, cy + s * .25], 0, 180, outline=col, width=8)
+    else:
+        shield(d, cx, cy, s, a)
+
 def frame(t):
     img = background(t)
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
@@ -79,8 +108,8 @@ def frame(t):
         acc += dur
     lt = t - acc; a = ease(lt / 0.5) * (1 - ease((lt - dur + 0.35) / 0.35)); slide = (1 - ease(lt / 0.6)) * 120
     # top bar
-    d.text((90, 110), "KIBERXAVFSIZLIK", font=F(FBo, 34), fill=CY + (230,))
-    d.rectangle([90, 160, 90 + 260, 166], fill=CY + (230,))
+    d.text((90, 110), LABEL, font=F(FBo, 34), fill=CY + (230,))
+    d.rectangle([90, 160, 90 + d.textlength(LABEL, font=F(FBo, 34)), 166], fill=CY + (230,))
     # progress bar
     d.rectangle([0, H - 14, W * t / TOTAL, H], fill=CY + (220,))
     if kind == "hook":
@@ -88,7 +117,7 @@ def frame(t):
         d.text((W / 2, 640), "⚠", font=F("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 220), fill=RED + (int(255 * a * (0.6 + 0.4 * pulse)),), anchor="mm")
         block(d, p, F(FB, 92), 820 + slide, WH, a)
     elif kind == "title":
-        shield(d, W / 2, 620, 170 * (0.8 + 0.2 * ease(lt / 0.6)), a)
+        icon(d, W / 2, 620, 170 * (0.8 + 0.2 * ease(lt / 0.6)), a)
         block(d, p, F(FB, 84), 900 + slide, WH, a)
     elif kind == "tip":
         n, txt = p
@@ -96,9 +125,9 @@ def frame(t):
         d.ellipse([140 - slide, 610, 300 - slide, 770], fill=CY + (int(255 * a),))
         d.text((220 - slide, 690), str(n), font=F(FB, 100), fill=BG1 + (int(255 * a),), anchor="mm")
         chars = int(len(txt) * ease(lt / 1.6))  # typewriter
-        block(d, txt[:chars], F(FBo, 64), 830, WH, a, maxw=820)
+        block(d, txt[:chars], F(FBo, 66), 820, WH, a, maxw=820, maxlines=7)
     else:
-        shield(d, W / 2, 600, 150, a)
+        icon(d, W / 2, 600, 150, a)
         y = block(d, p, F(FB, 76), 860 + slide, WH, a)
         block(d, C.get("handle", ""), F(FBo, 58), y + 60, CY, a)
         block(d, "Obuna bo'ling • Ulashing", F(FBo, 44), y + 160, GR, a)
