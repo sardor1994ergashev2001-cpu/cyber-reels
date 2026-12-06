@@ -1,0 +1,37 @@
+{
+  "rubric": "Avlodlar",
+  "seed": 0,
+  "hook": {
+    "line1": "SEN QAYSI",
+    "line2": "AVLODSAN?",
+    "pill": "5 soniyada bilib ol!",
+    "ticker": [1946, 1958, 1967, 1975, 1983, 1991, 1999, 2004, 2009, 2015, 2021, 2025],
+    "say": "Sen qaysi avlodsan? 5 soniyada bilib ol!"
+  },
+  "scenes": [
+    {"big": "1946–1964", "name": "BEBI-BUMERLAR", "desc": "Urushdan keyingi tug'ilish\n\"portlashi\" avlodi",
+     "chips": ["Barqarorlik", "Oila", "Qattiq mehnat"], "icon": "house",
+     "say": "1946–1964-yillarda tug'ilganlar — bebi-bumerlar. Ular uchun eng muhimi barqarorlik, oila va qattiq mehnat."},
+    {"big": "1965–1980", "name": "X AVLODI", "desc": "Televizor va kompyuterning\nilk davrida ulg'aygan",
+     "chips": ["Mustaqil", "Amaliy", "O'ziga ishongan"], "icon": "tv",
+     "say": "1965–1980 — X avlodi. Televizor va kompyuterning ilk davrida ulg'aygan, mustaqil va amaliy odamlar."},
+    {"big": "1981–1996", "name": "MILLENNIALLAR", "desc": "Internet bilan birga\nulg'aygan avlod",
+     "chips": ["Tajriba", "Texnologiya", "Muvozanat"], "icon": "laptop",
+     "say": "1981–1996 — millenniallar. Ular internet bilan birga katta bo'lgan. Pul emas, tajriba va ish-hayot muvozanati ular uchun muhimroq."},
+    {"big": "1997–2012", "name": "Z AVLODI", "desc": "Smartfon va ijtimoiy\ntarmoqlarda tug'ilgan",
+     "chips": ["Qisqa video", "Haqqoniylik", "Shaxsiy brend"], "icon": "phone",
+     "say": "1997–2012 — Z avlodi. Smartfon va ijtimoiy tarmoqlarda tug'ilgan. Fikrini qisqa videoda aytadi, haqqoniylikni qadrlaydi."},
+    {"big": "2013+", "name": "ALFA VA BETA", "desc": "Sun'iy intellekt ular\nuchun odatiy narsa",
+     "chips": ["Planshet", "Sun'iy intellekt", "Kelajak"], "icon": "tablet",
+     "say": "2013-yildan keyin tug'ilganlar — Alfa va Beta avlodi. Sun'iy intellekt ular uchun oddiy narsa."}
+  ],
+  "outro": {
+    "question": "Sen qaysi avlodsan?",
+    "cta": "Izohlarda yoz!",
+    "sub": "Obuna bo'lishni unutma",
+    "rows": [["Bebi-bumerlar", "1946–1964", "#FFC94D"], ["X avlodi", "1965–1980", "#4FD1C5"],
+             ["Millenniallar", "1981–1996", "#FF8AD8"], ["Z avlodi", "1997–2012", "#B6FF3B"],
+             ["Alfa", "2013–2024", "#5CE1FF"], ["Beta", "2025–2039", "#FFFFFF"]],
+    "say": "Xo'sh, sen qaysi avlodsan? Izohlarda yoz! Obuna bo'lishni unutma."
+  }
+}

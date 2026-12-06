@@ -15,6 +15,7 @@ ESKI `tools/reel.py` (matnli kartochkalar) ISHLATILMAYDI — Sardorga yoqmagan.
 | 11:00 | Texnika qanday ishlaydi | javon | series/tech.md |
 | 12:00 | Ijtimoiy tarmoqlar | javon | series/social.md |
 | 14:00 | Texnika qanday ishlaydi | javon | series/tech.md |
+| 17:00 | Qiziqarli ma'lumotlar | fakt | series/fun.md |
 | 18:00 | Kiberxavfsizlik | javon | series/cyber.md |
 
 ## Rukn mazmuni
@@ -22,6 +23,15 @@ ESKI `tools/reel.py` (matnli kartochkalar) ISHLATILMAYDI — Sardorga yoqmagan.
 **Kiberxavfsizlik** — fishing havola, Telegram/WhatsApp o'g'irlash, karta firibgarligi, OLX, soxta yutuq, parol/2FA, ochiq Wi-Fi, deepfake qo'ng'iroq, soxta ish, APK, bolalar xavfsizligi, telefon yo'qolsa, SIM-swap, QR-kod va h.k. series/cyber.md dagilarni takrorlama.
 **Texnika qanday ishlaydi** — muzlatgich, konditsioner, mikroto'lqinli pech, kir yuvish mashinasi, smartfon, kompyuter, Wi-Fi router, printer, powerbank, sensorli ekran, GPS, Bluetooth, SSD, kamera, changyutgich, elektr hisoblagich, quyosh paneli va h.k. 3 qadamda ishlash prinsipi + 1 foydali maslahat. series/tech.md dagilarni takrorlama.
 **Modda/qonun videolari** — Sardor qarori bilan CHIQARILMAYDI.
+**Qiziqarli ma'lumotlar** (2026-12-06 dan, Sardor so'rovi bilan) — "Sen qaysi avlodsan?" roligi kabi: tomoshabinni o'zini topishga yoki hayratlanishga undaydigan, 5 bandli ro'yxat/taqqoslash. Mavzu yo'nalishi har xil bo'lishi mumkin: inson tanasi, psixologiya va odatlar, tarix, kosmos, tabiat va hayvonlar, til va so'zlar, pul va iqtisod tarixi, dunyo rekordlari, ixtirolar, sog'lom turmush. series/fun.md dagilarni takrorlama. Burj/goroskop, folbinlik kabi ilmiy bo'lmagan narsalar yo'q. Har bir fakt WebSearch bilan ishonchli manbadan tekshirilsin; manbalarni series/fun.md ga qisqa yoz.
+
+## Fakt uslubi — qanday yasaladi (faqat "Qiziqarli ma'lumotlar" rukni uchun)
+Namuna: `videos/2026-12-06-1900-avlodlar-ovozli.mp4` (Sardor "Zo'r" degan). Dvigatel: `engine/fakt/fakt.py`, spec namunasi: `engine/fakt/namuna-avlodlar.json`.
+- Spec: `engine/fakt/specs/YYYY-MM-DD-HHMM-nom.json` — hook (line1/line2 ≤ 12 belgi, pill, ticker), 5 ta scene (big ≤ 12 belgi: raqam/yil/miqdor; name ≤ 14 belgi; desc 2 qator, har biri ≤ 28; 3 ta chip ≤ 16; icon: house, tv, laptop, phone, tablet, heart, brain, globe, clock, bulb, star), outro (question, cta, rows ixtiyoriy), har bo'lakda `say` (diktor matni, 1–2 jumla), `seed` (0–3, musiqa varianti).
+- Oldindan ko'rish: `python3 engine/fakt/fakt.py SPEC videos/NOM.mp4 --preview` → `videos/NOM.mp4_0..3.png` ni Read bilan tekshir, keyin o'chir.
+- Ovoz (Farruh, ElevenLabs): barcha `say` larni tartib bilan, orasiga "..." qo'yib bitta matn qil → creative_generate_speech(model_id "eleven_v4", voice_id "9TwIsobDB8LwfbmaVTlt", generations_count 1) → creative_get_flow_run_status bilan tugashini kut → `media[0].url` ni `curl -sf -o /tmp/ovoz.mp3` bilan yukla. Yuklab bo'lmasa (elevenlabsusercontent.com ruxsat etilmagan) — ovozsiz, faqat musiqa bilan davom et.
+- Render: `python3 engine/fakt/fakt.py SPEC videos/NOM.mp4 [--voice /tmp/ovoz.mp3] --cover covers/NOM.jpg` (~40 s). Muqovani Read bilan tekshir.
+- Joylash qoidalari boshqa ruknlar bilan bir xil (pastdagi "Joylash" bo'limi).
 
 ## Javonli uslub — qanday yasaladi
 Kutubxona: `engine/lib.js`. Sahna fayli: `engine/scenes/YYYY-MM-DD-HHMM-nom.js`. Avval `engine/scenes/2026-12-05-1800-sms-kod.js` ni to'liq o'qib, tuzilishini namuna qil.
