@@ -34,6 +34,7 @@ Kutubxona: `engine/lib.js`. Sahna fayli: `engine/scenes/YYYY-MM-DD-HHMM-nom.js`.
 ## Render va tekshiruv (bir buyruq)
 - Oldindan ko'rish: `python3 engine/make.py shelf engine/scenes/NOM.js videos/NOM.mp4 --frames 3,8,13,19,24` → `videos/NOM.mp4_<t>.jpg`. Har kadrni Read bilan ko'r: hamma narsa ko'rinadimi, kesilmaganmi, ustma-ust tushmaganmi, bo'sh joy ko'p emasmi, imlo to'g'rimi. Muammo bo'lsa tuzat va qayta tekshir. Keyin jpg larni o'chir.
 - To'liq: `python3 engine/make.py shelf engine/scenes/NOM.js videos/NOM.mp4` (~1 daqiqa).
+- MUQOVA (MAJBURIY — Sardor talabi, ko'k bo'sh muqova taqiqlanadi): `python3 engine/make.py shelf engine/scenes/NOM.js videos/NOM.mp4 --cover` → `covers/NOM.jpg` (3.0-soniyadagi kadr). Read bilan tekshir: sarlavha yorliqlari VA asosiy buyum to'liq ko'rinsin, hammasi ekranning o'rta 1080×1440 qismida (y 240–1680) bo'lsin — profil setkasida faqat shu qism ko'rinadi. 3.0 s da tayyor bo'lmasa, sahna fayliga `window.COVER_T = <soniya>;` qo'sh.
 - Muhit: Playwright + /usr/bin/google-chrome kerak. `python3 -c "import playwright"` xato bersa: `pip install --break-system-packages playwright`.
 
 ## Faktlar
@@ -41,7 +42,7 @@ Faqat aniq ma'lumot. Telefon raqami, narx, statistika, qonun moddasi — faqat r
 
 ## Joylash (Metricool)
 1. getScheduledPosts (blogId 7648337, bugun): o'sha soatda draft=false post bo'lsa — slotni o'tkazib yubor (draft=true postlar hisobga olinmaydi).
-2. Videolar, sahna fayllari va series/ yangilanishini commit qil (oxiriga "Co-Authored-By: Claude <noreply@anthropic.com>"), `git pull --rebase`, `git -c push.negotiate=true push origin HEAD`.
-3. createScheduledPost: blogId "7648337", publicationDate {dateTime, timezone:"Asia/Samarkand"}, media ["https://raw.githubusercontent.com/sardor1994ergashev2001-cpu/cyber-reels/main/videos/FAYL.mp4"], providers [{"network":"instagram"}], instagramData {"type":"REEL","showReelOnFeed":true,"isAiGenerated":false}, autoPublish true, draft false. Slot vaqti o'tgan bo'lsa — eng yaqin keyingi bo'sh vaqt.
+2. Videolar, muqovalar (covers/), sahna fayllari va series/ yangilanishini commit qil (oxiriga "Co-Authored-By: Claude <noreply@anthropic.com>"), `git pull --rebase`, `git -c push.negotiate=true push origin HEAD`.
+3. createScheduledPost: blogId "7648337", publicationDate {dateTime, timezone:"Asia/Samarkand"}, media ["https://raw.githubusercontent.com/sardor1994ergashev2001-cpu/cyber-reels/main/videos/FAYL.mp4"], providers [{"network":"instagram"}], videoThumbnailUrl "https://raw.githubusercontent.com/sardor1994ergashev2001-cpu/cyber-reels/main/covers/FAYL.jpg" (push qilingandan KEYIN, URL ochilishini tekshir), instagramData {"type":"REEL","showReelOnFeed":true,"isAiGenerated":false}, autoPublish true, draft false. Muqovasiz post joylanmaydi. Slot vaqti o'tgan bo'lsa — eng yaqin keyingi bo'sh vaqt.
 4. Caption: kuchli birinchi qator + emoji, 2-3 jumla, ✅ bilan 3 punkt, obunaga chaqiruv, 8-10 hashtag (#ogohbol #uzbekistan + rukn hashtaglari).
 5. Oxirida getScheduledPosts bilan tasdiqla.
