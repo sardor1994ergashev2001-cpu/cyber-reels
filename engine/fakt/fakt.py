@@ -40,6 +40,23 @@ PALETTE = [("#B83A26", "#FFF3E0", "#FFC94D"), ("#1F3A5F", "#F1F5F9", "#4FD1C5"),
            ("#0E0E10", "#FFFFFF", "#B6FF3B"), ("#0B4F8A", "#EFFBFF", "#5CE1FF"), ("#14532D", "#F0FFF4", "#FDE047"),
            ("#7C2D12", "#FFF7ED", "#FDBA74")]
 
+# Rolik ranglari: nom -> (hook/outro foni, sahna fonlari, yozuv, urg'u ranglari). Har rolik boshqa mavzu oladi (series/ranglar.md).
+THEMES = {
+ "kok":       ("#0A1F44", ["#123C7A", "#0F4C9A", "#16326B", "#1A5AA8"], "#F1F7FF", ["#FFD34D", "#6FE3FF"]),
+ "yashil":    ("#06281C", ["#0F5A3C", "#14532D", "#0B6B4A", "#1B6336"], "#F0FFF6", ["#FFE05C", "#8CFFB5"]),
+ "binafsha":  ("#210B3D", ["#4B1F82", "#5B2A86", "#3B1D63", "#6A2C91"], "#FBF5FF", ["#FF9DE0", "#FFD34D"]),
+ "toq-sariq": ("#4A1D04", ["#A8480C", "#9A3F0E", "#B45309", "#8A3A0A"], "#FFF7ED", ["#FFE08A", "#FFFFFF"]),
+ "feruza":    ("#042F33", ["#0B5F66", "#0E7076", "#0A4F5C", "#127A78"], "#EFFFFE", ["#FFE05C", "#9CFFF0"]),
+ "pushti":    ("#3D0A26", ["#8E1B57", "#A3225F", "#7A174D", "#9B2A68"], "#FFF1F8", ["#FFD34D", "#FFC2E2"]),
+ "qora-oltin":("#0B0B0D", ["#16161A", "#1C1A14", "#121216", "#201C12"], "#FFFFFF", ["#FFC94D", "#FFE9A8"]),
+ "qizil":     ("#5A0E12", ["#A3241C", "#8A1A22", "#B0301F", "#7D1519"], "#FFF6F0", ["#FFE08A", "#FFD9B8"]),
+ "kulrang":   ("#14181F", ["#2E3744", "#37414F", "#28303C", "#414B5A"], "#F5F8FC", ["#7CF5BE", "#FFD34D"]),
+ "jigarrang": ("#24130A", ["#5A3418", "#6B3F1D", "#4A2A14", "#74481F"], "#FFF8EE", ["#FFCF87", "#FFF0C2"]),
+ "osmon":     ("#CFEAFF", ["#BFE3FF", "#D6EEFF", "#AEDBFF", "#C9E9FF"], "#0B2A4A", ["#C2185B", "#0B4F8A"]),
+ "krem":      ("#FFF1D6", ["#FFE8BF", "#FFF3DC", "#FFE0AE", "#FFEDCC"], "#3A2208", ["#B83A26", "#0F5A3C"]),
+ "yalpiz":    ("#D5F7E6", ["#C2F2DA", "#DAF9EA", "#B0ECCF", "#CBF5E0"], "#08342A", ["#7A174D", "#0B5F66"]),
+}
+
 def draw_icon(d, kind, cx, cy, s, col, t):
     lw = int(14*s)
     if kind == "house":
@@ -139,6 +156,12 @@ def paste_frames(im, folder, t, p=1.0, cy=555):
 class Reel:
     def __init__(self, spec):
         self.s = spec
+        if spec.get("theme"):
+            base, bgs, fg, acs = THEMES[spec["theme"]]
+            for part in (spec["hook"], spec["outro"]):
+                part["bg"] = bgs[0] if part is spec["hook"] else base; part["fg"] = fg; part["ac"] = acs[0]
+            for i, sc in enumerate(spec["scenes"]): sc.update(bg=bgs[i % len(bgs)], fg=fg, ac=acs[i % len(acs)])
+            for i, row in enumerate(spec["outro"].get("rows") or []): row[2] = acs[i % len(acs)]
         for x in [spec["hook"]] + spec["scenes"]:
             if x.get("model3d"): x["frames"] = "/tmp/fakt3d/" + x["model3d"]
         self.handle = spec.get("handle", "@press.sardor.uz")
@@ -153,12 +176,12 @@ class Reel:
         gap = 34; x0 = W//2 - gap*(self.n-2)/2
         for i in range(self.n-1):
             r = 9 if i == idx else 6
-            c = fg if i <= idx else mix(fg, (0, 0, 0), 0.6)
+            c = fg if i <= idx else (mix(fg, (0, 0, 0), 0.6) if sum(fg) > 380 else mix(fg, (255, 255, 255), 0.6))
             d.ellipse([x0+i*gap-r, 215-r, x0+i*gap+r, 215+r], fill=c)
         ctext(d, H-140, self.handle, F(MED, 40), fg)
 
     def hook(self, t):
-        h = self.s["hook"]; bg = hx(h.get("bg", "#111114")); fg = hx("#FFFFFF"); ac = hx(h.get("ac", "#FFC94D"))
+        h = self.s["hook"]; bg = hx(h.get("bg", "#111114")); fg = hx(h.get("fg", "#FFFFFF")); ac = hx(h.get("ac", "#FFC94D"))
         im = Image.new("RGB", (W, H), bg); d = ImageDraw.Draw(im)
         self.chrome(d, fg, -1)
         tk = h.get("ticker") or []
@@ -204,7 +227,7 @@ class Reel:
         return im
 
     def outro(self, t):
-        o = self.s["outro"]; bg = hx(o.get("bg", "#111114")); fg = hx("#FFFFFF"); ac = hx(o.get("ac", "#FFC94D"))
+        o = self.s["outro"]; bg = hx(o.get("bg", "#111114")); fg = hx(o.get("fg", "#FFFFFF")); ac = hx(o.get("ac", "#FFC94D"))
         im = Image.new("RGB", (W, H), bg); d = ImageDraw.Draw(im)
         self.chrome(d, fg, self.n-2)
         rows = o.get("rows") or [[sc["name"].capitalize(), sc["big"], sc["ac"]] for sc in self.s["scenes"]]

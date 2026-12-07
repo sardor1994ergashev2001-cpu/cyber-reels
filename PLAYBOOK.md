@@ -13,11 +13,12 @@ ESKI `tools/reel.py` (matnli kartochkalar) ISHLATILMAYDI — Sardorga yoqmagan.
 **Namunalar:** `engine/fakt/specs/2026-12-07-2000-parol-3d.json` (hamma rukn uchun), `videos/2026-12-07-1700-inson-tanasi-3d.mp4` (anatomiya, Sardor "Zo'r chiqipti" degan).
 
 **Qanday yasaladi (barcha ruknlar):**
-1. Spec: `engine/fakt/specs/YYYY-MM-DD-HHMM-nom-3d.json`: fakt uslubidagi tuzilish, `rubric` = rukn nomi, 3–5 scene (qadamlar), har scene va hook da `"model3d": "MODEL"`, scene da `"dur": 6.5` va xohlasa bg/fg/ac. `icon` yozilmaydi.
+1. Spec: `engine/fakt/specs/YYYY-MM-DD-HHMM-nom-3d.json`: fakt uslubidagi tuzilish, `rubric` = rukn nomi, 3–5 scene (qadamlar), har scene va hook da `"model3d": "MODEL"`, scene da `"dur": 6.5`. `icon` yozilmaydi.
 2. Model: `engine/3d/models/MODEL.js` — `export default({T,G,P})=>{ buyumlarni G ga qo'sh; return t=>{ harakat } }`. Tayyor buyumlar `engine/3d/parts.js`: padlock, key, shield, phone(draw), card, laptop(draw), router, safe, label, text, box, cyl, mat, ease. Yo'q buyumni Three.js da batafsil (metall, shisha, yumaloq qirra, jonli harakat) yasab parts.js ga qo'sh. Animatsiya 6 soniyada (t%6). Ko'rinadigan joy: x ±2.0, y -1.2..1.2; matnga tegmasligi uchun asosiy narsa y > -0.9 da.
 3. Tekshirish: `python3 engine/3d/render.py MODEL1,MODEL2 6 --test` → `/tmp/fakt3d/MODEL/*.png` ni Read bilan ko'r: taniladimi, kesilmaganmi. Xunuk bo'lsa tuzat.
 4. Render: `python3 engine/fakt/fakt.py SPEC videos/NOM.mp4 --cover covers/NOM.jpg` (3D kadrlarni o'zi chiqaradi; model o'zgarsa avval /tmp/fakt3d/MODEL ni o'chir). So'ng ffmpeg bilan 5–6 kadr va muqovani Read bilan tekshir.
-5. Anatomiya (odam tanasi): `engine/fakt/anatomiya/README.md`, manbasi caption da ko'rsatiladi. Boshqa tayyor modeldan faqat litsenziyasi ruxsat bersa foydalan. Brend logotipi va film/multfilm qahramonlari chizilmaydi.
+5. RANG (Sardor talabi, majburiy): "Bir xillikdan kech, hamma rolik foni har xil rangda bo'ladi". Spec ga `"theme": "NOM"` yoz: kok, yashil, binafsha, toq-sariq, feruza, pushti, qora-oltin, qizil, kulrang, jigarrang, osmon, krem, yalpiz (fakt.py dagi THEMES; yangisini qo'shish mumkin). `series/ranglar.md` dagi oxirgi 7 rolikda ishlatilgan rang takrorlanmaydi; joylagach ro'yxatga qo'sh. Sahnalarga bg/fg/ac yozilmaydi. Model rangi fonga qo'shilib ketmasin.
+6. Anatomiya (odam tanasi): `engine/fakt/anatomiya/README.md`, manbasi caption da ko'rsatiladi. Boshqa tayyor modeldan faqat litsenziyasi ruxsat bersa foydalan. Brend logotipi va film/multfilm qahramonlari chizilmaydi.
 
 ## Kunlik jadval (Asia/Samarkand)
 | Vaqt | Rukn | Uslub | Holat fayli |
