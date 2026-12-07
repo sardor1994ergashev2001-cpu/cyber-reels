@@ -1,3 +1,3 @@
 export default({T,G,P})=>{const m=P.gold(),l=P.padlock(m);l.scale.setScalar(1.2);l.position.y=-.35;G.add(l);const n=[...'123456'].map((c,i)=>{const b=P.box(.4,.4,.16,.06,P.mat(0xf4f1ea,.3));const s=P.label(.34,.34,P.text(c,'#111',.85),1);s.position.z=.085;b.add(s);G.add(b);return b});
- const a=new T.Color(0xe0a526),r=new T.Color(0xd62a1e);return t=>{const T0=t%6;n.forEach((b,i)=>{const p=P.ease(T0,.2+i*.16,.45);b.position.set((i-2.5)*.48,-.8+(1-p)*-1.2,.75);b.rotation.y=(1-p)*4;b.scale.setScalar(Math.max(.001,p))});
+ const a=new T.Color(0xe0a526),r=new T.Color(0x23262c);return t=>{const T0=t%6;n.forEach((b,i)=>{const p=P.ease(T0,.2+i*.16,.45);b.position.set((i-2.5)*.48,-.8+(1-p)*-1.2,.75);b.rotation.y=(1-p)*4;b.scale.setScalar(Math.max(.001,p))});
  const o=P.ease(T0,1.7,.7);l.open(o);m.color.copy(a).lerp(r,o);l.position.y=-.02;l.rotation.z=T0>1.35&&T0<1.75?.06*Math.sin(T0*70):0;l.scale.setScalar(1.1);G.rotation.y=.28*Math.sin(t*1.1)}}

@@ -158,7 +158,7 @@ class Reel:
         ctext(d, H-140, self.handle, F(MED, 40), fg)
 
     def hook(self, t):
-        h = self.s["hook"]; bg = hx("#111114"); fg = hx("#FFFFFF"); ac = hx(h.get("ac", "#FFC94D"))
+        h = self.s["hook"]; bg = hx(h.get("bg", "#111114")); fg = hx("#FFFFFF"); ac = hx(h.get("ac", "#FFC94D"))
         im = Image.new("RGB", (W, H), bg); d = ImageDraw.Draw(im)
         self.chrome(d, fg, -1)
         tk = h.get("ticker") or []
@@ -204,7 +204,7 @@ class Reel:
         return im
 
     def outro(self, t):
-        o = self.s["outro"]; bg = hx("#111114"); fg = hx("#FFFFFF"); ac = hx(o.get("ac", "#FFC94D"))
+        o = self.s["outro"]; bg = hx(o.get("bg", "#111114")); fg = hx("#FFFFFF"); ac = hx(o.get("ac", "#FFC94D"))
         im = Image.new("RGB", (W, H), bg); d = ImageDraw.Draw(im)
         self.chrome(d, fg, self.n-2)
         rows = o.get("rows") or [[sc["name"].capitalize(), sc["big"], sc["ac"]] for sc in self.s["scenes"]]

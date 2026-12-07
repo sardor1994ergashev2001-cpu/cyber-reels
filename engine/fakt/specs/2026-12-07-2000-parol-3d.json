@@ -6,7 +6,8 @@
   "line2": "KUCHLIMI?",
   "pill": "4 ta narsani tekshir!",
   "model3d": "qulf",
-  "say": ""
+  "say": "",
+  "bg": "#6B1114"
  },
  "scenes": [
   {
@@ -21,9 +22,9 @@
    ],
    "model3d": "qulf-buziladi",
    "dur": 6.5,
-   "bg": "#1F3A5F",
-   "fg": "#F1F5F9",
-   "ac": "#FF8A7A"
+   "bg": "#A3241C",
+   "fg": "#FFF6F0",
+   "ac": "#FFE08A"
   },
   {
    "big": "1 TA PAROL",
@@ -37,8 +38,8 @@
    ],
    "model3d": "bir-kalit",
    "dur": 6.5,
-   "bg": "#3B1D63",
-   "fg": "#FBF5FF",
+   "bg": "#8A1A22",
+   "fg": "#FFF6F0",
    "ac": "#FFC94D"
   },
   {
@@ -53,9 +54,9 @@
    ],
    "model3d": "seyf",
    "dur": 6.5,
-   "bg": "#7C2D12",
-   "fg": "#FFF7ED",
-   "ac": "#FDBA74"
+   "bg": "#B0301F",
+   "fg": "#FFF6F0",
+   "ac": "#FFD9B8"
   },
   {
    "big": "2 BOSQICH",
@@ -69,9 +70,9 @@
    ],
    "model3d": "telefon-qalqon",
    "dur": 6.5,
-   "bg": "#0F3D36",
-   "fg": "#EFFFF9",
-   "ac": "#4EF0A8"
+   "bg": "#7D1519",
+   "fg": "#FFF6F0",
+   "ac": "#7CF5BE"
   }
  ],
  "outro": {
@@ -82,7 +83,7 @@
    [
     "Oddiy parol qo'yma",
     "123456 — eng zaifi",
-    "#FF8A7A"
+    "#FFE08A"
    ],
    [
     "Har joyda alohida",
@@ -92,13 +93,14 @@
    [
     "12 tadan ko'p belgi",
     "harf, raqam, belgi",
-    "#FDBA74"
+    "#FFD9B8"
    ],
    [
     "2 bosqichli himoya",
     "bugunoq yoq",
-    "#4EF0A8"
+    "#7CF5BE"
    ]
-  ]
+  ],
+  "bg": "#5A0E12"
  }
 }
