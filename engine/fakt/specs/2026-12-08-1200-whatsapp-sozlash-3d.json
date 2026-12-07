@@ -1,0 +1,78 @@
+{
+ "rubric": "Ijtimoiy tarmoqlar",
+ "theme": "feruza",
+ "seed": 3,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "WHATSAPP",
+  "line2": "6-DARS",
+  "pill": "3 ta sozlama",
+  "model3d": "wa-sozlama",
+  "say": "Votsapda shu uch sozlamani bugunoq tekshir!"
+ },
+ "scenes": [
+  {
+   "big": "PIN-KOD",
+   "name": "2 BOSQICHLI",
+   "desc": "SMS kod o'g'irlansa ham,\nakkaunt himoyada",
+   "chips": [
+    "Sozlamalar",
+    "Akkaunt",
+    "Ikki bosqichli"
+   ],
+   "model3d": "wa-pin",
+   "dur": 6.5,
+   "say": "Birinchi: ikki bosqichli tasdiqlashni yoq va PIN-kod qo'y."
+  },
+  {
+   "big": "MAXFIYLIK",
+   "name": "KIM KO'RADI?",
+   "desc": "Rasm va oxirgi faollikni\nfaqat kontaktlar ko'rsin",
+   "chips": [
+    "Profil rasmi",
+    "Oxirgi faollik",
+    "Guruhlar"
+   ],
+   "model3d": "wa-maxfiy",
+   "dur": 6.5,
+   "say": "Ikkinchi: rasming va guruhga qo'shishni faqat kontaktlarga och."
+  },
+  {
+   "big": "QURILMALAR",
+   "name": "BEGONA BORMI?",
+   "desc": "Bog'langan qurilmalar\nro'yxatini ko'r",
+   "chips": [
+    "Ro'yxatni och",
+    "Begonani top",
+    "Chiqarib yubor"
+   ],
+   "model3d": "wa-qurilma",
+   "dur": 6.5,
+   "say": "Uchinchi: bog'langan qurilmalarda begonasi bo'lsa, chiqar."
+  }
+ ],
+ "outro": {
+  "question": "Hammasini qildingmi?",
+  "cta": "Izohda yoz",
+  "sub": "Obuna bo'lishni unutma",
+  "say": "Qilib bo'ldingmi? Izohda yoz!",
+  "rows": [
+   [
+    "PIN-kod qo'y",
+    "ikki bosqichli himoya",
+    "#FFFFFF"
+   ],
+   [
+    "Maxfiylik",
+    "faqat kontaktlar",
+    "#FFFFFF"
+   ],
+   [
+    "Qurilmalar",
+    "begonani chiqar",
+    "#FFFFFF"
+   ]
+  ]
+ }
+}

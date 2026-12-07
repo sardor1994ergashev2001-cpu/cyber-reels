@@ -1,0 +1,89 @@
+{
+ "rubric": "Qiziqarli ma'lumotlar",
+ "theme": "kok",
+ "seed": 1,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "KOSMOSNING",
+  "line2": "5 TA SIRI",
+  "pill": "Oxirgisi hayratda qoldiradi!",
+  "model3d": "kosmos",
+  "say": "Kosmosning besh siri. Bilarmiding?"
+ },
+ "scenes": [
+  {
+   "big": "8 DAQIQA",
+   "name": "QUYOSH NURI",
+   "desc": "Nur Yergacha taxminan\n8 daqiqa yo'l yuradi",
+   "chips": [
+    "Quyosh",
+    "Yorug'lik",
+    "Yer"
+   ],
+   "model3d": "quyosh-nur",
+   "dur": 6.5,
+   "say": "Quyosh nuri bizga sakkiz daqiqada yetadi."
+  },
+  {
+   "big": "467 °C",
+   "name": "ENG ISSIQ",
+   "desc": "Venera — eng issiq sayyora,\nMerkuriydan ham issiq",
+   "chips": [
+    "Venera",
+    "Qalin atmosfera",
+    "Issiqxona effekti"
+   ],
+   "model3d": "venera",
+   "dur": 6.5,
+   "say": "Eng issiq sayyora Venera."
+  },
+  {
+   "big": "243 KUN",
+   "name": "VENERA KUNI",
+   "desc": "O'z o'qi atrofida 243,\nQuyosh atrofida 225 kun",
+   "chips": [
+    "Aylanish: 243",
+    "Yili: 225",
+    "Kun yildan uzun"
+   ],
+   "model3d": "venera-aylanish",
+   "dur": 6.5,
+   "say": "Venerada bir kun bir yildan uzun."
+  },
+  {
+   "big": "99,8%",
+   "name": "HAMMASI QUYOSHDA",
+   "desc": "Quyosh tizimi massasining\ndeyarli barchasi",
+   "chips": [
+    "Quyosh: 99,8%",
+    "Qolgani: 0,2%",
+    "Yer ham shunda"
+   ],
+   "model3d": "quyosh-tarozi",
+   "dur": 6.5,
+   "say": "Tizimimizdagi deyarli barcha massa Quyoshda.",
+   "watermark": "99"
+  },
+  {
+   "big": "1,3 MLN",
+   "name": "YER SIG'ADI",
+   "desc": "Quyosh hajmini to'ldirishga\nshuncha Yer kerak",
+   "chips": [
+    "Quyosh",
+    "1 300 000 ta",
+    "Yer"
+   ],
+   "model3d": "quyosh-yerlar",
+   "dur": 6.5,
+   "say": "Quyoshga bir million uch yuz mingta Yer sig'adi!",
+   "watermark": "1,3"
+  }
+ ],
+ "outro": {
+  "question": "Qaysi biri hayratlantirdi?",
+  "cta": "Izohda yoz",
+  "sub": "Obuna bo'lishni unutma",
+  "say": "Qaysi biri hayratlantirdi? Izohda yoz!"
+ }
+}
