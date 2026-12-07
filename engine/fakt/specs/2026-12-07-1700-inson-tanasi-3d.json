@@ -1,0 +1,124 @@
+{
+ "rubric": "Qiziqarli ma'lumotlar",
+ "seed": 1,
+ "hook": {
+  "line1": "TANANGNING",
+  "line2": "5 TA SIRI",
+  "pill": "5-si hayratda qoldiradi!",
+  "ticker": [
+   "300",
+   "20%",
+   "100 000",
+   "206",
+   "86 mlrd",
+   "2 mln",
+   "30 trln"
+  ],
+  "say": "Tanangning 5 ta siri! Beshinchisi seni hayratda qoldiradi.",
+  "frames": "/tmp/m/fr/bones"
+ },
+ "scenes": [
+  {
+   "big": "300 → 206",
+   "name": "SUYAKLAR",
+   "watermark": "206",
+   "desc": "Chaqaloqda suyak kattalarga\nqaraganda ko'proq",
+   "chips": [
+    "Tug'ilganda: 300",
+    "Kattalarda: 206",
+    "Birikib ketadi"
+   ],
+   "icon": "star",
+   "say": "Chaqaloq uch yuzga yaqin suyak bilan tug'iladi. Kattalarda esa ikki yuz oltita qoladi, chunki suyaklar birikib ketadi.",
+   "frames": "/tmp/m/fr/bones"
+  },
+  {
+   "big": "20%",
+   "name": "MIYA",
+   "desc": "Tana energiyasining beshdan\nbirini miya sarflaydi",
+   "chips": [
+    "Vazni atigi 2%",
+    "20 vatt quvvat",
+    "86 mlrd neyron"
+   ],
+   "icon": "brain",
+   "say": "Miya tana vaznining atigi ikki foizi. Lekin energiyaning yigirma foizini aynan u sarflaydi.",
+   "frames": "/tmp/m/fr/brain"
+  },
+  {
+   "big": "100 000",
+   "name": "YURAK URISHI",
+   "desc": "Yuraging bir kunda taxminan\nshuncha marta uradi",
+   "chips": [
+    "Kecha-yu kunduz",
+    "Dam olmaydi",
+    "5 litr/daqiqa"
+   ],
+   "icon": "heart",
+   "say": "Yuraging bir kunda taxminan yuz ming marta uradi. Har daqiqada besh litrdan ortiq qon haydaydi.",
+   "frames": "/tmp/m/fr/heart"
+  },
+  {
+   "big": "2 MILLION",
+   "name": "HAR SONIYADA",
+   "desc": "Yangi qizil qon hujayralari\npaydo bo'ladi",
+   "chips": [
+    "Suyak iligida",
+    "Kislorod tashiydi",
+    "To'xtovsiz"
+   ],
+   "icon": "clock",
+   "say": "Har soniyada tanangda ikki millionga yaqin yangi qizil qon hujayrasi paydo bo'ladi.",
+   "frames": "/tmp/m/fr/blood",
+   "bg": "#1A0507",
+   "fg": "#FFFFFF",
+   "ac": "#FF7A6B"
+  },
+  {
+   "big": "30 TRILLION",
+   "name": "HUJAYRALAR",
+   "desc": "Tanang taxminan shuncha\nhujayradan iborat",
+   "chips": [
+    "Yer aholisidan",
+    "3000 baravardan",
+    "ham ko'p!"
+   ],
+   "icon": "globe",
+   "say": "Va nihoyat, tanang o'ttiz trillionga yaqin hujayradan iborat. Bu Yer aholisidan uch ming baravardan ham ko'p!",
+   "frames": "/tmp/m/fr/cells"
+  }
+ ],
+ "outro": {
+  "question": "Qaysi biri hayratlantirdi?",
+  "cta": "Izohlarda yoz!",
+  "sub": "Obuna bo'lishni unutma",
+  "rows": [
+   [
+    "Suyaklar",
+    "300 dan 206 ga",
+    "#FFC94D"
+   ],
+   [
+    "Miya",
+    "20% energiya",
+    "#4FD1C5"
+   ],
+   [
+    "Yurak",
+    "kuniga 100 000 marta",
+    "#FF8AD8"
+   ],
+   [
+    "Qon",
+    "soniyada 2 million hujayra",
+    "#FF7A6B"
+   ],
+   [
+    "Tana",
+    "30 trillion hujayra",
+    "#5CE1FF"
+   ]
+  ],
+  "say": "Qaysi biri seni hayratlantirdi? Izohlarda yoz! Obuna bo'lishni unutma."
+ }
+}

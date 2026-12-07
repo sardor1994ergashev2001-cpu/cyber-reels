@@ -1,0 +1,40 @@
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script><script type="module">
+import * as T from 'three'; import {RoomEnvironment} from './RoomEnvironment.js';
+const q=new URLSearchParams(location.search),K=q.get('k'),W=1000,H=640;
+const R=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});R.setSize(W,H);R.toneMapping=T.ACESFilmicToneMapping;R.setClearColor(0,0);R.toneMappingExposure=.72;document.body.append(R.domElement);
+const S=new T.Scene();S.environment=new T.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.45;
+const cam=new T.PerspectiveCamera(28,W/H,.1,50);cam.position.z=5;
+const L=(c,i,x,y,z)=>{const l=new T.DirectionalLight(c,i);l.position.set(x,y,z);S.add(l)};L(0xfff2e0,2.6,2,3,4);L(0x9fc8ff,1.6,-4,1,-2);L(0xffffff,.8,-2,-1,3);
+const G=new T.Group();S.add(G);
+async function load(n,mat){const j=await(await fetch(n+'.json')).json(),b=await(await fetch(n+'.bin')).arrayBuffer();let o=0;const g=new T.BufferGeometry();
+ const z=a=>{const r=new Float32Array(a.length);for(let i=0;i<a.length;i+=3){r[i]=a[i];r[i+1]=a[i+2];r[i+2]=-a[i+1]}return r};
+ g.setAttribute('position',new T.BufferAttribute(z(new Float32Array(b,o,j.n*3)),3));o+=j.n*12;g.setAttribute('normal',new T.BufferAttribute(z(new Float32Array(b,o,j.n*3)),3));o+=j.n*12;
+ if(j.col){g.setAttribute('color',new T.BufferAttribute(new Float32Array(b,o,j.n*3),3));o+=j.n*12}
+ g.setIndex(new T.BufferAttribute(new Uint32Array(b,o,j.f*3),1));const m=new T.Mesh(g,mat);return m}
+const M=(c,r=.5,x={})=>new T.MeshPhysicalMaterial({color:c,roughness:r,side:T.DoubleSide,...x});
+const C=new T.Group();G.add(C);let upd=()=>{};const cen=(x,y,z,s)=>{C.position.set(-x*s,-y*s,-z*s);C.scale.setScalar(s)};
+// objekt fazosida kesish + yumshoq yo'qolish
+function fade(m,code){m.transparent=true;m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vO;').replace('#include <begin_vertex>','#include <begin_vertex>\nvO=position;');
+ s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vO;').replace('#include <opaque_fragment>','#include <opaque_fragment>\n'+code)};return m}
+function rnd(s){return()=>(s=(s*16807)%2147483647)/2147483647}
+if(K=='bones'){const f='float a=smoothstep(1110.,1190.,vO.y);if(a<.02)discard;gl_FragColor.a*=a;';C.add(await load('bones',fade(M(0xcdb88c,.55),f)),await load('disk',fade(M(0xb9c4c4,.5),f)));cen(0,1392,90,.0047);upd=t=>{G.rotation.y=.75*Math.sin(t*.9-.6)}}
+if(K=='brain'){C.add(await load('brain',M(0xffffff,.42,{vertexColors:true,clearcoat:.5,clearcoatRoughness:.35})));cen(0,14,18,.0155);G.rotation.x=.22;upd=t=>{G.rotation.y=1.9+t*.65}}
+if(K=='heart'){const f='if(distance(vO,vec3(16.,1270.,122.))>76.)discard;',wet={clearcoat:.7,clearcoatRoughness:.25};
+ const p=[['wall',M(0xa82a22,.42,wet)],['art',M(0xcf3328,.4,wet)],['pa',fade(M(0x5a6fb8,.4,wet),f)],['pv',fade(M(0xb9403a,.4,wet),f)],['vc',M(0x4a5ea8,.4,wet)],['cor',M(0xe8584a,.35,wet)],['cv',M(0x54508f,.35,wet)]];
+ for(const[n,m]of p){m.transparent=false;C.add(await load('h_'+n,m))}cen(18,1262,120,.0135);
+ upd=t=>{G.rotation.y=-.15+.5*Math.sin(t*.8);const b=(t*1.2)%1,k=Math.exp(-((b-.12)**2)/.004)+.5*Math.exp(-((b-.34)**2)/.005);G.scale.set(1-.05*k,1-.035*k,1-.05*k)}}
+if(K=='blood'){const pts=[];for(let i=0;i<=40;i++){const r=i/40;pts.push([r,.5*Math.sqrt(Math.max(0,1-r*r))*(.21+2.0*r*r-1.12*r**4)])}
+ const prof=[...pts.map(p=>new T.Vector2(p[0],-p[1])),...pts.reverse().map(p=>new T.Vector2(p[0],p[1]))];const g=new T.LatheGeometry(prof,64);
+ const m=M(0x9c0c0a,.4,{clearcoat:.35,clearcoatRoughness:.4,sheen:.6,sheenColor:new T.Color(0xff6655)});const r=rnd(771234),A=[];for(let i=0;i<50;i++)r();
+ for(let i=0;i<44;i++){const o=new T.Mesh(g,m),s=.17+.1*r();o.scale.setScalar(s);C.add(o);A.push({o,x:((i*.5698403)%1)*5-2.5,y:((i*.7548777)%1)*1.8-.9,z:r()*1.8-1.2,v:.45+.08*r(),a:r()*6,b:r()*6,w:.4+r()})}
+ upd=t=>A.forEach(p=>{p.o.position.set(((p.x+2.5+t*p.v)%5)-2.5,p.y+.06*Math.sin(t+p.a),p.z);p.o.rotation.set(p.a+t*p.w,p.b,t*p.w*.7)})}
+if(K=='cells'){const r=rnd(5),A=[];const P=[[0,0,.2,.58]];const add=()=>{for(let k=0;k<4000&&P.length<17;k++){const s=.3+.22*r(),x=(r()-.5)*2.9,y=(r()-.5)*1.7,z=(r()-.5)*1.2-.2;if(P.every(p=>Math.hypot(p[0]-x,p[1]-y,(p[2]-z)*.8)>(p[3]+s)*.86))P.push([x,y,z,s])}};add();
+ const nz=(g,a,f,sd)=>{const p=g.attributes.position,v=new T.Vector3;for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const n=Math.sin(v.x*f+sd)*Math.sin(v.y*f*1.1+sd*2)*Math.sin(v.z*f*.9+sd*3);v.multiplyScalar(1+a*n);p.setXYZ(i,v.x,v.y,v.z)}g.computeVertexNormals();return g};
+ P.forEach((p,i)=>{const c=new T.Group();c.position.set(p[0],p[1],p[2]);const mem=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{},vertexShader:'varying vec3 n,e;void main(){vec4 m=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);e=normalize(-m.xyz);gl_Position=projectionMatrix*m;}',fragmentShader:'varying vec3 n,e;void main(){float d=abs(dot(normalize(n),normalize(e)));float f=pow(1.-d,2.2);vec3 c=mix(vec3(.25,.75,.85),vec3(.85,1.,1.),f);float h=pow(max(dot(normalize(n),normalize(vec3(.4,.7,.7))),0.),40.);gl_FragColor=vec4(c+h,.16+.75*f+h*.6);}'});
+  const o=new T.Mesh(nz(new T.SphereGeometry(p[3],64,48),.09,4/p[3]*.6,i),mem);o.renderOrder=2;c.add(o);
+  const nu=new T.Mesh(nz(new T.SphereGeometry(p[3]*.36,48,32),.08,9/p[3],i+3),M(0x8a3fb0,.5,{clearcoat:.3}));nu.position.set(p[3]*.12,p[3]*.05,0);c.add(nu);
+  const no=new T.Mesh(new T.SphereGeometry(p[3]*.13,24,16),M(0x4d1673,.5));no.position.set(p[3]*.22,p[3]*.12,p[3]*.3);c.add(no);
+  const cols=[0xff9d4d,0x66e08a,0xffd45e];for(let k=0;k<14;k++){const u=r()*2-1,a=r()*6.28,d=p[3]*(.52+.3*r()),s=Math.sqrt(1-u*u);const mt=new T.Mesh(new T.CapsuleGeometry(p[3]*.035,p[3]*.11,6,12),M(cols[k%3],.45));mt.position.set(d*s*Math.cos(a),d*u,d*s*Math.sin(a));mt.rotation.set(r()*6,r()*6,0);c.add(mt)}
+  C.add(c);A.push({c,a:r()*6})});upd=t=>{A.forEach(p=>{p.c.rotation.y=p.a+t*.4;p.c.scale.setScalar(1+.025*Math.sin(t*2+p.a))});C.rotation.y=.3*Math.sin(t*.6)}}
+window.shot=t=>{upd(t);R.render(S,cam);return R.domElement.toDataURL('image/png')};window.ready=1;
+</script>

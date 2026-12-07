@@ -8,7 +8,7 @@ SPEC tuzilishi: engine/fakt/namuna-avlodlar.json ga qarang.
 --preview: OUT.mp4_<n>.png kadrlarini chiqaradi (hook, 2 ta sahna, outro), video yasalmaydi.
 """
 import sys, os, math, json, subprocess, tempfile, re
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 W, H, FPS = 1080, 1920, 30
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -120,6 +120,22 @@ def draw_icon(d, kind, cx, cy, s, col, t):
         d.polygon(pts, fill=col)
     # "none" -> hech narsa
 
+_fr = {}
+def paste_frames(im, folder, t, p=1.0, cy=555):
+    """3D model kadrlari (engine/fakt/anatomiya/render.py chiqargan shaffof PNG lar)."""
+    if folder not in _fr: _fr[folder] = sorted(os.path.join(folder, f) for f in os.listdir(folder) if f.endswith(".png"))
+    fs = _fr[folder]; k = int(t*FPS) % (2*len(fs)-2); k = k if k < len(fs) else 2*len(fs)-2-k
+    a = Image.open(fs[k]).convert("RGBA")
+    if "mask" not in _fr or _fr["mask"].size != a.size:
+        m = Image.new("L", a.size, 255); md = ImageDraw.Draw(m)
+        for y in range(130): md.line([(0, a.height-1-y), (a.width, a.height-1-y)], fill=int(255*max(0, y-15)/115))
+        e = Image.new("L", a.size, 255); ed = ImageDraw.Draw(e)
+        for x in range(90):
+            for xx in (x, a.width-1-x): ed.line([(xx, 0), (xx, a.height)], fill=int(255*x/90))
+        _fr["mask"] = ImageChops.multiply(m, e)
+    a.putalpha(ImageChops.multiply(a.getchannel("A"), _fr["mask"].point(lambda v: int(v*p))))
+    im.paste(a, (W//2-a.width//2, int(cy-a.height//2+(1-p)*80)), a)
+
 class Reel:
     def __init__(self, spec):
         self.s = spec
@@ -144,7 +160,8 @@ class Reel:
         im = Image.new("RGB", (W, H), bg); d = ImageDraw.Draw(im)
         self.chrome(d, fg, -1)
         tk = h.get("ticker") or []
-        if tk:
+        if h.get("frames"): paste_frames(im, h["frames"], t, prog(t, 0, 0.4), cy=560)
+        elif tk:
             s = str(tk[int(t*8) % len(tk)])
             ctext(d, 560, s, fit(d, s, ANTON, 300, 900), mix(bg, ac, 0.35 + 0.15*math.sin(t*8)))
         p = prog(t, 0.2, 0.5); ctext(d, int(880 + (1-p)*150), h["line1"], fit(d, h["line1"], ANTON, 200, 980), mix(bg, fg, p))
@@ -165,7 +182,8 @@ class Reel:
         icon = g.get("icon", "none")
         top = 0 if icon != "none" else -120
         p = prog(t, 0.1, 0.6)
-        draw_icon(d, icon, W//2, int(560 + (1-p)*80), 0.7+0.3*p, mix(bg, ac, p), t)
+        if g.get("frames"): paste_frames(im, g["frames"], t, p)
+        else: draw_icon(d, icon, W//2, int(560 + (1-p)*80), 0.7+0.3*p, mix(bg, ac, p), t)
         p = prog(t, 0.5, 0.6)
         ctext(d, int(930 + top*0.5 + (1-p)*120), g["big"], fit(d, g["big"], ANTON, 190 if icon != "none" else 260, 980), mix(bg, ac, p))
         p = prog(t, 0.9, 0.6)
