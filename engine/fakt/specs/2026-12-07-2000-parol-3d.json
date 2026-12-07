@@ -6,7 +6,7 @@
   "line2": "KUCHLIMI?",
   "pill": "4 ta narsani tekshir!",
   "model3d": "qulf",
-  "say": "",
+  "say": "Paroling kuchlimi? To'rt narsani tekshir!",
   "bg": "#6B1114"
  },
  "scenes": [
@@ -24,7 +24,8 @@
    "dur": 6.5,
    "bg": "#A3241C",
    "fg": "#FFF6F0",
-   "ac": "#FFE08A"
+   "ac": "#FFE08A",
+   "say": "Bir, ikki, uch, to'rt, besh, olti. Bu eng zaif parol!"
   },
   {
    "big": "1 TA PAROL",
@@ -40,7 +41,8 @@
    "dur": 6.5,
    "bg": "#8A1A22",
    "fg": "#FFF6F0",
-   "ac": "#FFC94D"
+   "ac": "#FFC94D",
+   "say": "Hamma joyda bitta parolmi? Bittasi o'g'irlansa, hammasi ketadi."
   },
   {
    "big": "12+ BELGI",
@@ -56,7 +58,8 @@
    "dur": 6.5,
    "bg": "#B0301F",
    "fg": "#FFF6F0",
-   "ac": "#FFD9B8"
+   "ac": "#FFD9B8",
+   "say": "Kuchli parolda kamida o'n ikkita belgi bo'ladi."
   },
   {
    "big": "2 BOSQICH",
@@ -72,7 +75,8 @@
    "dur": 6.5,
    "bg": "#7D1519",
    "fg": "#FFF6F0",
-   "ac": "#7CF5BE"
+   "ac": "#7CF5BE",
+   "say": "Ikki bosqichli himoyani yoq. Kodni hech kimga aytma!"
   }
  ],
  "outro": {
@@ -101,6 +105,7 @@
     "#7CF5BE"
    ]
   ],
-  "bg": "#5A0E12"
+  "bg": "#5A0E12",
+  "say": "Parolingni bugunoq tekshir va yaqinlaringga yubor!"
  }
 }

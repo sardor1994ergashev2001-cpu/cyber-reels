@@ -20,6 +20,9 @@ ESKI `tools/reel.py` (matnli kartochkalar) ISHLATILMAYDI — Sardorga yoqmagan.
 5. RANG (Sardor talabi, majburiy): "Bir xillikdan kech, hamma rolik foni har xil rangda bo'ladi". Spec ga `"theme": "NOM"` yoz: kok, yashil, binafsha, toq-sariq, feruza, pushti, qora-oltin, qizil, kulrang, jigarrang, osmon, krem, yalpiz (fakt.py dagi THEMES; yangisini qo'shish mumkin). `series/ranglar.md` dagi oxirgi 7 rolikda ishlatilgan rang takrorlanmaydi; joylagach ro'yxatga qo'sh. Sahnalarga bg/fg/ac yozilmaydi. Model rangi fonga qo'shilib ketmasin.
 6. Anatomiya (odam tanasi): `engine/fakt/anatomiya/README.md`, manbasi caption da ko'rsatiladi. Boshqa tayyor modeldan faqat litsenziyasi ruxsat bersa foydalan. Brend logotipi va film/multfilm qahramonlari chizilmaydi.
 
+## !!! OVOZ (Sardor, 2026-12-07): OVOZSIZ ROLIK JOYLANMAYDI !!!
+Hamma ruknda diktor ovozi bo'lishi shart. O'zing yasay olsang (ElevenLabs, Farruh) — yasa. Yuklab bo'lmasa yoki kredit yetmasa — joylama: matnni Sardorga oldindan (bir kun avval kechqurun) yubor, u ovozni yasab chatga tashlaydi, shundan keyin render qilib joyla. Matn qisqa: bir rolikka ≤ 350 belgi. Boshqa joydagi "ovozsiz davom et" degan ko'rsatmalar BEKOR.
+
 ## Kunlik jadval (Asia/Samarkand)
 | Vaqt | Rukn | Uslub | Holat fayli |
 |---|---|---|---|
@@ -42,7 +45,7 @@ ESKI `tools/reel.py` (matnli kartochkalar) ISHLATILMAYDI — Sardorga yoqmagan.
 Namuna: `videos/2026-12-06-1900-avlodlar-ovozli.mp4` (Sardor "Zo'r" degan). Dvigatel: `engine/fakt/fakt.py`, spec namunasi: `engine/fakt/namuna-avlodlar.json`.
 - Spec: `engine/fakt/specs/YYYY-MM-DD-HHMM-nom.json` — hook (line1/line2 ≤ 12 belgi, pill, ticker), 5 ta scene (big ≤ 12 belgi: raqam/yil/miqdor; name ≤ 14 belgi; desc 2 qator, har biri ≤ 28; 3 ta chip ≤ 16; icon: house, tv, laptop, phone, tablet, heart, brain, globe, clock, bulb, star), outro (question, cta, rows ixtiyoriy), har bo'lakda `say` (diktor matni, 1–2 jumla), `seed` (0–3, musiqa varianti).
 - Oldindan ko'rish: `python3 engine/fakt/fakt.py SPEC videos/NOM.mp4 --preview` → `videos/NOM.mp4_0..3.png` ni Read bilan tekshir, keyin o'chir.
-- Ovoz (Farruh, ElevenLabs): barcha `say` larni tartib bilan, orasiga "..." qo'yib bitta matn qil → creative_generate_speech(model_id "eleven_v4", voice_id "9TwIsobDB8LwfbmaVTlt", generations_count 1) → creative_get_flow_run_status bilan tugashini kut → `media[0].url` ni `curl -sf -o /tmp/ovoz.mp3` bilan yukla. Yuklab bo'lmasa (elevenlabsusercontent.com ruxsat etilmagan) — ovozsiz, faqat musiqa bilan davom et.
+- Ovoz (Farruh, ElevenLabs): barcha `say` larni tartib bilan, orasiga "..." qo'yib bitta matn qil → creative_generate_speech(model_id "eleven_v4", voice_id "9TwIsobDB8LwfbmaVTlt", generations_count 1) → creative_get_flow_run_status bilan tugashini kut → `media[0].url` ni `curl -sf -o /tmp/ovoz.mp3` bilan yukla. Yuklab bo'lmasa (elevenlabsusercontent.com ruxsat etilmagan) — JOYLAMA, yuqoridagi OVOZ qoidasiga amal qil.
 - Render: `python3 engine/fakt/fakt.py SPEC videos/NOM.mp4 [--voice /tmp/ovoz.mp3] --cover covers/NOM.jpg` (~40 s). Muqovani Read bilan tekshir.
 - Joylash qoidalari boshqa ruknlar bilan bir xil (pastdagi "Joylash" bo'limi).
 
