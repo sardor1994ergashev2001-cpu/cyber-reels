@@ -3,3 +3,4 @@
 - 2026-12-05 18:00 — SMS kod firibgarligi (bank nomidan qo'ng'iroq) [yangi uslub]
 - 2026-12-06 10:00 — Soxta (fishing) havola: "sovg'a" xabari, soxta sahifa, karta ma'lumotlari
 - 2026-12-06 18:00 — E'lon saytlarida soxta xaridor: "pulni o'tkazdim" havolasi, soxta "pul olish" sahifasi (CVV/SMS kod)
+- 2026-12-07 10:00 — Messenjerda kelgan .APK fayl ("rasmlar"): o'rnatilsa SMS kodlarni o'g'irlaydi, kartadan pul ketadi
