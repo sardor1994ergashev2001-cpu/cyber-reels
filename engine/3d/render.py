@@ -21,7 +21,7 @@ def main(models, sec, test):
             pg = b.new_page(); pg.on("pageerror", lambda e: print("XATO", k, e))
             pg.goto(f"http://127.0.0.1:{srv.server_port}/e/page.html?k={k}"); pg.wait_for_function("window.ready", timeout=60000)
             d = f"{OUT}/{k}"; shutil.rmtree(d, ignore_errors=True); os.makedirs(d); s = time.time()
-            ts = [0.8, 2.4, 4.2] if test else [i/30 for i in range(int(float(sec)*30))]
+            ts = [0.8, 2.4, 4.8] if test else [i/30 for i in range(int(float(sec)*30))]
             for i, t in enumerate(ts):
                 open(f"{d}/{i:04d}.png", "wb").write(base64.b64decode(pg.evaluate(f"shot({t})").split(",")[1]))
             print(k, len(ts), f"{(time.time()-s)/len(ts):.2f} s/kadr", flush=True); pg.close()

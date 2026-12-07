@@ -1,0 +1,123 @@
+{
+ "rubric": "Kiberxavfsizlik",
+ "seed": 0,
+ "hook": {
+  "line1": "PAROLING",
+  "line2": "KUCHLIMI?",
+  "pill": "4 ta narsani tekshir!",
+  "model3d": "noutbuk-parol",
+  "say": "Paroling kuchlimi? To'rt narsani tekshir!",
+  "bg": "#6B1114"
+ },
+ "scenes": [
+  {
+   "big": "123456",
+   "name": "ENG ZAIF PAROL",
+   "watermark": "123",
+   "desc": "Bunday parolni dastur\nbir zumda topadi",
+   "chips": [
+    "Ism va tug'ilgan yil",
+    "Telefon raqam",
+    "qwerty"
+   ],
+   "model3d": "domino-123456",
+   "dur": 6.5,
+   "bg": "#A3241C",
+   "fg": "#FFF6F0",
+   "ac": "#FFE08A",
+   "say": "Bir, ikki, uch, to'rt, besh, olti. Bu eng zaif parol!"
+  },
+  {
+   "big": "1 TA PAROL",
+   "name": "HAMMA JOYDA?",
+   "watermark": "1",
+   "desc": "Bittasi o'g'irlansa, qolgan\nakkauntlar ham ochiladi",
+   "chips": [
+    "Telegram",
+    "Instagram",
+    "Pochta"
+   ],
+   "model3d": "uch-telefon",
+   "dur": 6.5,
+   "bg": "#8A1A22",
+   "fg": "#FFF6F0",
+   "ac": "#FFC94D",
+   "say": "Hamma joyda bitta parolmi? Bittasi o'g'irlansa, hammasi ketadi."
+  },
+  {
+   "big": "12+ BELGI",
+   "name": "KUCHLI PAROL",
+   "watermark": "12+",
+   "desc": "Qancha uzun bo'lsa,\nshuncha ishonchli",
+   "chips": [
+    "Katta-kichik harf",
+    "Raqam va belgi",
+    "Har joyda alohida"
+   ],
+   "model3d": "kublar-devor",
+   "dur": 6.5,
+   "bg": "#B0301F",
+   "fg": "#FFF6F0",
+   "ac": "#FFD9B8",
+   "say": "Kuchli parolda kamida o'n ikkita belgi bo'ladi."
+  },
+  {
+   "big": "2 BOSQICH",
+   "name": "QO'SHIMCHA HIMOYA",
+   "watermark": "2",
+   "desc": "Parol o'g'irlansa ham,\nakkauntni himoya qiladi",
+   "chips": [
+    "Sozlamalardan yoq",
+    "Kodni hech kimga",
+    "aytma!"
+   ],
+   "model3d": "ombor-eshik",
+   "dur": 6.5,
+   "bg": "#7D1519",
+   "fg": "#FFF6F0",
+   "ac": "#7CF5BE",
+   "say": "Ikki bosqichli himoyani yoq. Kodni hech kimga aytma!"
+  }
+ ],
+ "outro": {
+  "question": "Parolingni bugun tekshir!",
+  "cta": "Yaqinlaringga yubor",
+  "sub": "Obuna bo'lishni unutma",
+  "rows": [
+   [
+    "Oddiy parol qo'yma",
+    "123456 — eng zaifi",
+    "#FFE08A"
+   ],
+   [
+    "Har joyda alohida",
+    "bitta parol yetmaydi",
+    "#FFC94D"
+   ],
+   [
+    "12 tadan ko'p belgi",
+    "harf, raqam, belgi",
+    "#FFD9B8"
+   ],
+   [
+    "2 bosqichli himoya",
+    "bugunoq yoq",
+    "#7CF5BE"
+   ]
+  ],
+  "bg": "#5A0E12",
+  "say": "Parolingni bugunoq tekshir va yaqinlaringga yubor!"
+ },
+ "edges": [
+  0,
+  3.4,
+  10.0,
+  15.6,
+  20.6,
+  25.8,
+  32.4
+ ],
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "theme": "binafsha"
+}

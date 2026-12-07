@@ -1,0 +1,3 @@
+// 12 ta belgi-kub yig'ilib mustahkam devor bo'ladi
+export default({T,G,P})=>{const ch=[...'K7#mT@9rL&4x'],cols=[0xffd34d,0x48dbfb,0xff8fb1,0x9cffb5];const B=ch.map((c,i)=>{const b=P.box(.6,.6,.6,.07,P.mat(cols[(i*5)%4],.3,.1,{clearcoat:.9}));for(const z of[1,-1]){const s=P.label(.5,.5,P.text(c,'#10141c',.85),1);s.position.z=.305*z;if(z<0)s.rotation.y=Math.PI;b.add(s)}G.add(b);return b});G.rotation.x=.2;
+ return t=>{B.forEach((b,i)=>{const c=i%4,r=Math.floor(i/4),e=P.ease(t,.15+i*.17,.5);b.position.set((c-1.5)*.64,-.62+r*.64+(1-e)*2.4,(1-e)*1.2);b.rotation.set((1-e)*3,(1-e)*4,0);b.visible=e>0;const w=t>2.7?.06*Math.max(0,Math.sin((t-2.7)*4-c*.7)):0;b.position.z+=w*2});G.rotation.y=.45*Math.sin(t*.8-.5)}}

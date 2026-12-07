@@ -1,0 +1,6 @@
+// Uch telefon: biri buziladi, xavf qolganlariga o'tadi
+export default({T,G,P})=>{const dr=bad=>(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,bad?'#ff3b30':'#12b981');g.addColorStop(1,bad?'#7a0b10':'#065f46');x.fillStyle=g;x.beginPath();x.roundRect(0,0,w,h,50);x.fill();x.strokeStyle='#fff';x.lineWidth=52;x.lineCap='round';x.beginPath();if(bad){x.moveTo(w*.28,h*.38);x.lineTo(w*.72,h*.6);x.moveTo(w*.72,h*.38);x.lineTo(w*.28,h*.6)}else{x.moveTo(w*.25,h*.5);x.lineTo(w*.44,h*.6);x.lineTo(w*.76,h*.39)}x.stroke()};
+ const at=[1.7,2.5,3.2],ph=[-1,0,1].map(i=>{const p=P.phone(dr(0));p.scale.setScalar(.86);p.position.set(i*1.18,0,i?0:.2);G.add(p);p.bad=false;return p});
+ const sp=[...Array(26)].map((_,i)=>{const o=P.mesh(new T.SphereGeometry(.045,16,12),new T.MeshBasicMaterial({color:0xff5a4d}));G.add(o);return o});
+ return t=>{ph.forEach((p,i)=>{const b=t>at[i];if(b!=p.bad){p.bad=b;p.screen.redraw(dr(b))}const k=Math.max(0,1-Math.abs(t-at[i]-.15)/.3);p.rotation.set(0,(1-P.ease(t,.1+i*.15,.7))*4+.2*Math.sin(t*1.2+i),k*.12*Math.sin(t*50));p.position.y=-.05+.05*Math.sin(t*1.8+i)});
+ sp.forEach((o,i)=>{const leg=i%2,a=at[leg]+.1+(i>>1)*.03,q=Math.max(0,Math.min(1,(t-a)/.55));o.visible=q>0&&q<1;o.position.set(-1.18+leg*1.18+q*1.18,.15+.75*Math.sin(q*3.14)+.12*Math.sin(i*3),.45)})}}
