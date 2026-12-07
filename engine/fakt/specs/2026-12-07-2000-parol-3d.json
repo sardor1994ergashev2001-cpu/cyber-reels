@@ -107,5 +107,16 @@
   ],
   "bg": "#5A0E12",
   "say": "Parolingni bugunoq tekshir va yaqinlaringga yubor!"
- }
+ },
+ "edges": [
+  0,
+  3.4,
+  10.0,
+  15.6,
+  20.6,
+  25.8,
+  32.4
+ ],
+ "chip_t": 1.5,
+ "chip_step": 0.5
 }

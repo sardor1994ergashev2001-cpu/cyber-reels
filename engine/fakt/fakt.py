@@ -218,7 +218,7 @@ class Reel:
         d.multiline_text((W//2, int(1180 + (1-p)*50)), g.get("desc", ""), font=F(MED, 50), fill=mix(bg, mix(fg, bg, 0.15), p),
                          anchor="ma", align="center", spacing=14)
         for k, c in enumerate(g.get("chips", [])[:3]):
-            p = prog(t, 2.6 + k*0.7, 0.45)
+            p = prog(t, self.s.get("chip_t", 2.6) + k*self.s.get("chip_step", 0.7), 0.45)
             if p <= 0: continue
             f = fit(d, c, BOLD, 52, 860); tw = d.textlength(c, font=f)
             y = 1420 + k*125; x = W//2 + (1-p)*W*(1 if k % 2 else -1)
@@ -285,7 +285,8 @@ def main():
         print("preview tayyor"); return
     if "--cover" in a:
         cv = a[a.index("--cover")+1]; r.frame(0, float(spec.get("cover_t", 2.5))).convert("RGB").save(cv, quality=92)
-    if voice:
+    if spec.get("edges"): edges = spec["edges"]  # aniq sahna chegaralari (soniya), ovoz shunga moslab tayyorlangan bo'lsa
+    elif voice:
         vdur, cuts = voice_bounds(voice, r.n)
         edges = [0] + cuts + [vdur + 1.4]
     else:
