@@ -139,6 +139,8 @@ def paste_frames(im, folder, t, p=1.0, cy=555):
 class Reel:
     def __init__(self, spec):
         self.s = spec
+        for x in [spec["hook"]] + spec["scenes"]:
+            if x.get("model3d"): x["frames"] = "/tmp/fakt3d/" + x["model3d"]
         self.handle = spec.get("handle", "@press.sardor.uz")
         self.rubric = spec.get("rubric", "QIZIQARLI").upper()
         self.n = len(spec["scenes"]) + 2
@@ -180,6 +182,7 @@ class Reel:
         ctext(d, 960 + 30*math.sin(t*0.5), wm, fit(d, wm, ANTON, 620, 1300), mix(bg, fg, 0.04))
         self.chrome(d, fg, i)
         icon = g.get("icon", "none")
+        if g.get("frames"): icon = "3d"
         top = 0 if icon != "none" else -120
         p = prog(t, 0.1, 0.6)
         if g.get("frames"): paste_frames(im, g["frames"], t, p)
@@ -246,6 +249,12 @@ def main():
     a = sys.argv[1:]
     spec = json.load(open(a[0])); out = a[1]
     voice = a[a.index("--voice")+1] if "--voice" in a else None
+    need = sorted({x["model3d"] for x in [spec["hook"]] + spec["scenes"] if x.get("model3d") and not (
+        os.path.isdir("/tmp/fakt3d/"+x["model3d"]) and len(os.listdir("/tmp/fakt3d/"+x["model3d"])) >= 170)})
+    if need:
+        rp = os.path.join(HERE, "..", "3d", "render.py")
+        ps = [subprocess.Popen([sys.executable, rp, ",".join(g), "6"]) for g in (need[::2], need[1::2]) if g]
+        if any(p.wait() for p in ps): sys.exit("3D render xatosi")
     r = Reel(spec)
     if "--preview" in a:
         for k, (idx, t) in enumerate([(0, 2.0), (1, 5.0), (r.n-2, 5.0), (r.n-1, 6.0)]):

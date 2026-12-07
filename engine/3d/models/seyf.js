@@ -1,0 +1,1 @@
+export default({T,G,P})=>{const s=P.safe();s.scale.setScalar(1.05);G.add(s);G.rotation.x=.14;return t=>{s.dial.rotation.z=2.2*Math.sin(t*1.5)+Math.sin(t*3.1);s.wheel.rotation.z=.4*Math.sin(t*.9);G.rotation.y=-.35+.3*Math.sin(t*.9)}}

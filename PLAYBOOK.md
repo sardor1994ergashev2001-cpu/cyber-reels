@@ -7,16 +7,28 @@ Sardor ma'qullagan uslub namunalari (shu darajadan past sifat joylanmaydi):
 - `videos/2026-12-05-1800-sms-kod-v2.mp4` (manba: `engine/scenes/2026-12-05-1800-sms-kod.js`) — javonli uslub, lib.js bilan
 ESKI `tools/reel.py` (matnli kartochkalar) ISHLATILMAYDI — Sardorga yoqmagan.
 
+## !!! ASOSIY QOIDA (Sardor, 2026-12-07): HAMMA VIDEO FAQAT 3D !!!
+"2D dan voz kechamiz, 3D ga o'tamiz. Qanaqa video yasasang ham 3D qil." Miya deganda haqiqiy miya, suyak deganda haqiqiy suyak — har sahnada mavzudagi buyumning o'zi 3D bo'lsin. Javonli (shelf) uslub va chizma ikonlar (`icon`) ENDI ISHLATILMAYDI. Pastda bunga zid yozuv bo'lsa, shu bo'lim ustun.
+
+**Namunalar:** `engine/fakt/specs/2026-12-07-2000-parol-3d.json` (hamma rukn uchun), `videos/2026-12-07-1700-inson-tanasi-3d.mp4` (anatomiya, Sardor "Zo'r chiqipti" degan).
+
+**Qanday yasaladi (barcha ruknlar):**
+1. Spec: `engine/fakt/specs/YYYY-MM-DD-HHMM-nom-3d.json`: fakt uslubidagi tuzilish, `rubric` = rukn nomi, 3–5 scene (qadamlar), har scene va hook da `"model3d": "MODEL"`, scene da `"dur": 6.5` va xohlasa bg/fg/ac. `icon` yozilmaydi.
+2. Model: `engine/3d/models/MODEL.js` — `export default({T,G,P})=>{ buyumlarni G ga qo'sh; return t=>{ harakat } }`. Tayyor buyumlar `engine/3d/parts.js`: padlock, key, shield, phone(draw), card, laptop(draw), router, safe, label, text, box, cyl, mat, ease. Yo'q buyumni Three.js da batafsil (metall, shisha, yumaloq qirra, jonli harakat) yasab parts.js ga qo'sh. Animatsiya 6 soniyada (t%6). Ko'rinadigan joy: x ±2.0, y -1.2..1.2; matnga tegmasligi uchun asosiy narsa y > -0.9 da.
+3. Tekshirish: `python3 engine/3d/render.py MODEL1,MODEL2 6 --test` → `/tmp/fakt3d/MODEL/*.png` ni Read bilan ko'r: taniladimi, kesilmaganmi. Xunuk bo'lsa tuzat.
+4. Render: `python3 engine/fakt/fakt.py SPEC videos/NOM.mp4 --cover covers/NOM.jpg` (3D kadrlarni o'zi chiqaradi; model o'zgarsa avval /tmp/fakt3d/MODEL ni o'chir). So'ng ffmpeg bilan 5–6 kadr va muqovani Read bilan tekshir.
+5. Anatomiya (odam tanasi): `engine/fakt/anatomiya/README.md`, manbasi caption da ko'rsatiladi. Boshqa tayyor modeldan faqat litsenziyasi ruxsat bersa foydalan. Brend logotipi va film/multfilm qahramonlari chizilmaydi.
+
 ## Kunlik jadval (Asia/Samarkand)
 | Vaqt | Rukn | Uslub | Holat fayli |
 |---|---|---|---|
-| 09:00 | Ijtimoiy tarmoqlar | javon | series/social.md |
-| 10:00 | Kiberxavfsizlik | javon | series/cyber.md |
-| 11:00 | Texnika qanday ishlaydi | javon | series/tech.md |
-| 12:00 | Ijtimoiy tarmoqlar | javon | series/social.md |
-| 14:00 | Texnika qanday ishlaydi | javon | series/tech.md |
-| 17:00 | Qiziqarli ma'lumotlar | fakt | series/fun.md |
-| 18:00 | Kiberxavfsizlik | javon | series/cyber.md |
+| 09:00 | Ijtimoiy tarmoqlar | 3D | series/social.md |
+| 10:00 | Kiberxavfsizlik | 3D | series/cyber.md |
+| 11:00 | Texnika qanday ishlaydi | 3D | series/tech.md |
+| 12:00 | Ijtimoiy tarmoqlar | 3D | series/social.md |
+| 14:00 | Texnika qanday ishlaydi | 3D | series/tech.md |
+| 17:00 | Qiziqarli ma'lumotlar | 3D | series/fun.md |
+| 18:00 | Kiberxavfsizlik | 3D | series/cyber.md |
 
 ## Rukn mazmuni
 **Ijtimoiy tarmoqlar** — ketma-ket kurs. Avval ro'yxatdan o'tish (har biriga alohida video): Telegram, Instagram, WhatsApp, Facebook, TikTok, YouTube (Google akkaunt), Gmail, Threads, X, LinkedIn, Imo, OneID/my.gov.uz. Keyin to'g'ri foydalanish: profil, maxfiylik, 2 bosqichli tasdiqlash, kanal/guruh, story/reels, akkauntni tiklash, xotira tozalash, odob va h.k. series/social.md dagi "Keyingi" dan davom et. Tugma nomlarini umumiy ber ("Sozlamalar → Maxfiylik").

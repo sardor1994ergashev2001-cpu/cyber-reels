@@ -1,0 +1,2 @@
+export default({T,G,P})=>{const L=[0x2aa5e0,0xd6336c,0xe0a526].map((c,i)=>{const l=P.padlock(P.mat(c,.3,.6,{clearcoat:.6}));l.scale.setScalar(.82);l.position.set((i-1)*1.15,.3,0);G.add(l);return l});const k=P.key();k.scale.setScalar(.9);G.add(k);
+ return t=>{const u=t%6;let x=-1.15;for(let i=1;i<3;i++)x+=1.15*P.ease(u,.6+i*1.1-.4,.5);k.position.set(x,-.62+.12*Math.sin(u*5.7),.5);k.rotation.set(.3*Math.sin(t*2),.5*Math.sin(t*1.5),.5);L.forEach((l,i)=>{l.open(P.ease(u,.7+i*1.1,.5));l.rotation.y=.25*Math.sin(t*1.3+i)});G.rotation.y=.12*Math.sin(t)}}

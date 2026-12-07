@@ -1,0 +1,104 @@
+{
+ "rubric": "Kiberxavfsizlik",
+ "seed": 2,
+ "hook": {
+  "line1": "PAROLING",
+  "line2": "KUCHLIMI?",
+  "pill": "4 ta narsani tekshir!",
+  "model3d": "qulf",
+  "say": ""
+ },
+ "scenes": [
+  {
+   "big": "123456",
+   "name": "ENG ZAIF PAROL",
+   "watermark": "123",
+   "desc": "Bunday parolni dastur\nbir zumda topadi",
+   "chips": [
+    "Ism va tug'ilgan yil",
+    "Telefon raqam",
+    "qwerty"
+   ],
+   "model3d": "qulf-buziladi",
+   "dur": 6.5,
+   "bg": "#1F3A5F",
+   "fg": "#F1F5F9",
+   "ac": "#FF8A7A"
+  },
+  {
+   "big": "1 TA PAROL",
+   "name": "HAMMA JOYDA?",
+   "watermark": "1",
+   "desc": "Bittasi o'g'irlansa, qolgan\nakkauntlar ham ochiladi",
+   "chips": [
+    "Telegram",
+    "Instagram",
+    "Pochta"
+   ],
+   "model3d": "bir-kalit",
+   "dur": 6.5,
+   "bg": "#3B1D63",
+   "fg": "#FBF5FF",
+   "ac": "#FFC94D"
+  },
+  {
+   "big": "12+ BELGI",
+   "name": "KUCHLI PAROL",
+   "watermark": "12+",
+   "desc": "Qancha uzun bo'lsa,\nshuncha ishonchli",
+   "chips": [
+    "Katta-kichik harf",
+    "Raqam va belgi",
+    "Har joyda alohida"
+   ],
+   "model3d": "seyf",
+   "dur": 6.5,
+   "bg": "#7C2D12",
+   "fg": "#FFF7ED",
+   "ac": "#FDBA74"
+  },
+  {
+   "big": "2 BOSQICH",
+   "name": "QO'SHIMCHA HIMOYA",
+   "watermark": "2",
+   "desc": "Parol o'g'irlansa ham,\nakkauntni himoya qiladi",
+   "chips": [
+    "Sozlamalardan yoq",
+    "Kodni hech kimga",
+    "aytma!"
+   ],
+   "model3d": "telefon-qalqon",
+   "dur": 6.5,
+   "bg": "#0F3D36",
+   "fg": "#EFFFF9",
+   "ac": "#4EF0A8"
+  }
+ ],
+ "outro": {
+  "question": "Parolingni bugun tekshir!",
+  "cta": "Yaqinlaringga yubor",
+  "sub": "Obuna bo'lishni unutma",
+  "rows": [
+   [
+    "Oddiy parol qo'yma",
+    "123456 — eng zaifi",
+    "#FF8A7A"
+   ],
+   [
+    "Har joyda alohida",
+    "bitta parol yetmaydi",
+    "#FFC94D"
+   ],
+   [
+    "12 tadan ko'p belgi",
+    "harf, raqam, belgi",
+    "#FDBA74"
+   ],
+   [
+    "2 bosqichli himoya",
+    "bugunoq yoq",
+    "#4EF0A8"
+   ]
+  ]
+ }
+}
