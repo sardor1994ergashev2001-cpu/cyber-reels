@@ -1,0 +1,78 @@
+{
+ "rubric": "Ijtimoiy tarmoqlar",
+ "theme": "yashil",
+ "seed": 0,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "WHATSAPP",
+  "line2": "5-DARS",
+  "pill": "Ro'yxatdan o'tamiz",
+  "model3d": "wa-telefon",
+  "say": "Votsapda ro'yxatdan o'tishni bilasanmi?"
+ },
+ "scenes": [
+  {
+   "big": "1-QADAM",
+   "name": "YUKLAB OL",
+   "desc": "Faqat rasmiy ilovalar\ndo'konidan o'rnat",
+   "chips": [
+    "Play Market",
+    "App Store",
+    "Begona fayl emas"
+   ],
+   "model3d": "wa-yuklash",
+   "dur": 6.5,
+   "say": "Ilovani faqat rasmiy do'kondan yukla."
+  },
+  {
+   "big": "2-QADAM",
+   "name": "RAQAM VA KOD",
+   "desc": "SMS orqali 6 xonali\nkod keladi",
+   "chips": [
+    "Raqamni yoz",
+    "Kodni kirit",
+    "Hech kimga aytma"
+   ],
+   "model3d": "wa-sms-kod",
+   "dur": 6.5,
+   "say": "Raqamingni yoz va SMSdagi olti xonali kodni kirit. Uni hech kimga aytma!"
+  },
+  {
+   "big": "3-QADAM",
+   "name": "ISM VA RASM",
+   "desc": "Yaqinlaring seni\ntanib olsin",
+   "chips": [
+    "Ismingni yoz",
+    "Rasm qo'y",
+    "Tayyor!"
+   ],
+   "model3d": "wa-profil",
+   "dur": 6.5,
+   "say": "Ism va rasm qo'y. Tayyor!"
+  }
+ ],
+ "outro": {
+  "question": "Endi navbat sozlashga!",
+  "cta": "Saqlab qo'y",
+  "sub": "Obuna bo'lishni unutma",
+  "say": "Sozlashni keyingi darsda ko'ramiz. Obuna bo'l!",
+  "rows": [
+   [
+    "Rasmiy do'kon",
+    "begona fayl o'rnatma",
+    "#FFFFFF"
+   ],
+   [
+    "6 xonali kod",
+    "hech kimga aytma",
+    "#FFFFFF"
+   ],
+   [
+    "Ism va rasm",
+    "yaqinlaring tanisin",
+    "#FFFFFF"
+   ]
+  ]
+ }
+}

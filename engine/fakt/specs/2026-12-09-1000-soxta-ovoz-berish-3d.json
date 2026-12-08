@@ -1,0 +1,78 @@
+{
+ "rubric": "Kiberxavfsizlik",
+ "theme": "qora-oltin",
+ "seed": 1,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "OVOZ BER",
+  "line2": "DEYISHDIMI?",
+  "pill": "Bu tuzoq bo'lishi mumkin!",
+  "model3d": "ovoz-quti",
+  "say": "Tanishing tanlovda ovoz ber dedimi? Shoshma!"
+ },
+ "scenes": [
+  {
+   "big": "HAVOLA",
+   "name": "TANISHINGDAN",
+   "desc": "Uning akkaunti allaqachon\no'g'irlangan bo'lishi mumkin",
+   "chips": [
+    "Jiyanimga ovoz",
+    "Bir bosish xolos",
+    "Iltimos, tezroq"
+   ],
+   "model3d": "havola-qarmoq",
+   "dur": 6.5,
+   "say": "Uning akkaunti o'g'irlangan bo'lishi mumkin."
+  },
+  {
+   "big": "SOXTA SAHIFA",
+   "name": "KOD SO'RAYDI",
+   "desc": "Telegramga o'xshaydi,\nlekin Telegram emas",
+   "chips": [
+    "Raqamingni yoz",
+    "Kodni kirit",
+    "Shu yerda to'xta!"
+   ],
+   "model3d": "soxta-sahifa",
+   "dur": 6.5,
+   "say": "Havola soxta sahifani ochadi va kod so'raydi."
+  },
+  {
+   "big": "AKKAUNT",
+   "name": "QO'LDAN KETADI",
+   "desc": "Firibgar sening nomingdan\npul so'raydi",
+   "chips": [
+    "Seni chiqaradi",
+    "Do'stlarga yozadi",
+    "Pul so'raydi"
+   ],
+   "model3d": "akkaunt-ogri",
+   "dur": 6.5,
+   "say": "Kodni yozsang, akkaunting firibgarga o'tadi."
+  }
+ ],
+ "outro": {
+  "question": "Kodni hech kimga berma!",
+  "cta": "Yaqinlaringga yubor",
+  "sub": "Obuna bo'lishni unutma",
+  "say": "Havolani bosma, avval tanishingga qo'ng'iroq qil!",
+  "rows": [
+   [
+    "Havolani bosma",
+    "avval qo'ng'iroq qil",
+    "#FFFFFF"
+   ],
+   [
+    "Kodni kiritma",
+    "u faqat seniki",
+    "#FFFFFF"
+   ],
+   [
+    "2 bosqichli himoya",
+    "bugunoq yoq",
+    "#FFFFFF"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "rubric": "Texnika qanday ishlaydi",
+ "theme": "toq-sariq",
+ "seed": 0,
+ "chip_t": 0.9,
+ "chip_step": 0.3,
+ "hook": {
+  "line1": "EKRAN SENI",
+  "line2": "SEZADI",
+  "pill": "Lekin qanday qilib?",
+  "model3d": "barmoq-ekran",
+  "say": "Telefon ekrani barmog'ingni qayerdan biladi?"
+ },
+ "scenes": [
+  {
+   "big": "1-QADAM",
+   "name": "KO'RINMAS TO'R",
+   "desc": "Oyna ostida shaffof\nelektrodlar to'ri bor",
+   "chips": [
+    "Shaffof",
+    "Juda yupqa",
+    "Elektr maydon"
+   ],
+   "model3d": "elektrod-tor",
+   "dur": 6.5,
+   "say": "Oyna ostida ko'rinmas elektrodlar to'ri bor."
+  },
+  {
+   "big": "2-QADAM",
+   "name": "BARMOQ TEGADI",
+   "desc": "Tana tok o'tkazadi va\nelektr maydon o'zgaradi",
+   "chips": [
+    "Tana o'tkazuvchi",
+    "Maydon o'zgaradi",
+    "Bosish shart emas"
+   ],
+   "model3d": "barmoq-maydon",
+   "dur": 6.5,
+   "say": "Tanang tok o'tkazadi, shuning uchun barmoq elektr maydonni o'zgartiradi."
+  },
+  {
+   "big": "3-QADAM",
+   "name": "NUQTA TOPILADI",
+   "desc": "Chip teginish joyini\nbir zumda hisoblaydi",
+   "chips": [
+    "Chip",
+    "Koordinata",
+    "Buyruq"
+   ],
+   "model3d": "chip-nuqta",
+   "dur": 6.5,
+   "say": "Chip o'sha nuqtani bir zumda topadi."
+  }
+ ],
+ "outro": {
+  "question": "Qo'lqopda sinab ko'rganmisan?",
+  "cta": "Izohda yoz",
+  "sub": "Obuna bo'lishni unutma",
+  "say": "Oddiy qo'lqop tok o'tkazmaydi, shuning uchun ekran sezmaydi!",
+  "rows": [
+   [
+    "Ko'rinmas to'r",
+    "shaffof elektrodlar",
+    "#FFFFFF"
+   ],
+   [
+    "Barmoq",
+    "maydonni o'zgartiradi",
+    "#FFFFFF"
+   ],
+   [
+    "Chip",
+    "nuqtani topadi",
+    "#FFFFFF"
+   ]
+  ]
+ },
+ "edges": [
+  0,
+  2.95,
+  6.1,
+  10.8,
+  13.45,
+  19.2
+ ]
+}

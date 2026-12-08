@@ -1,0 +1,86 @@
+{
+ "rubric": "Kiberxavfsizlik",
+ "theme": "pushti",
+ "seed": 2,
+ "chip_t": 0.9,
+ "chip_step": 0.3,
+ "hook": {
+  "line1": "ONANG",
+  "line2": "OVOZIMI?",
+  "pill": "Sun'iy intellekt bo'lishi mumkin",
+  "model3d": "qongiroq",
+  "say": "Onang yig'lab pul so'radi. Bu rostdan ham onangmi?"
+ },
+ "scenes": [
+  {
+   "big": "QISQA YOZUV",
+   "name": "OVOZ NUSXASI",
+   "desc": "Firibgarga qisqa ovoz\nyozuvi yetarli",
+   "chips": [
+    "Video",
+    "Ovozli xabar",
+    "Story"
+   ],
+   "model3d": "ovoz-nusxa",
+   "dur": 6.5,
+   "say": "Sun'iy intellekt qisqa yozuvdan ham ovozni nusxalaydi."
+  },
+  {
+   "big": "SHOSHILTIRADI",
+   "name": "VAHIMA QILADI",
+   "desc": "O'ylashga vaqt\nbermaslikka urinadi",
+   "chips": [
+    "Avariya bo'ldi",
+    "Tez pul tashla",
+    "Hech kimga aytma"
+   ],
+   "model3d": "soat-vahima",
+   "dur": 6.5,
+   "say": "Firibgar seni qo'rqitadi va shoshiltiradi."
+  },
+  {
+   "big": "TEKSHIR",
+   "name": "QAYTA TERAMIZ",
+   "desc": "O'zing biladigan raqamga\nqo'ng'iroq qil",
+   "chips": [
+    "Go'shakni qo'y",
+    "O'zing qayta ter",
+    "Maxfiy so'z so'ra"
+   ],
+   "model3d": "telefon-tekshir",
+   "dur": 6.5,
+   "say": "Go'shakni qo'y va yaqiningning o'z raqamiga qo'ng'iroq qil."
+  }
+ ],
+ "outro": {
+  "question": "Oilangda maxfiy so'z bormi?",
+  "cta": "Yaqinlaringga yubor",
+  "sub": "Obuna bo'lishni unutma",
+  "say": "Oilangda maxfiy so'z kelishib ol!",
+  "rows": [
+   [
+    "Shoshilma",
+    "vahimaga berilma",
+    "#FFFFFF"
+   ],
+   [
+    "O'zing qayta ter",
+    "tanish raqamga",
+    "#FFFFFF"
+   ],
+   [
+    "Maxfiy so'z",
+    "oilada kelishib ol",
+    "#FFFFFF"
+   ]
+  ]
+ },
+ "edges": [
+  0,
+  4.1,
+  7.88,
+  10.8,
+  14.5,
+  20
+ ]
+}

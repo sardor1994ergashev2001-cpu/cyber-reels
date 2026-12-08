@@ -1,0 +1,78 @@
+{
+ "rubric": "Texnika qanday ishlaydi",
+ "theme": "osmon",
+ "seed": 2,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "KONDITSIONER",
+  "line2": "SIRI",
+  "pill": "U sovuq yasamaydi!",
+  "model3d": "konditsioner",
+  "say": "Konditsioner sovuq yasamaydi. Unda xona qanday soviydi?"
+ },
+ "scenes": [
+  {
+   "big": "1-QADAM",
+   "name": "ISSIQNI OLADI",
+   "desc": "Ichki blokda sovuq suyuqlik\nbug'lanib, issiqni yutadi",
+   "chips": [
+    "Xona havosi",
+    "Sovuq quvurlar",
+    "Issiq yutiladi"
+   ],
+   "model3d": "kond-ichki",
+   "dur": 6.5,
+   "say": "Ichki blokda maxsus modda bug'lanib, xona issig'ini yutadi."
+  },
+  {
+   "big": "2-QADAM",
+   "name": "SIQADI",
+   "desc": "Kompressor gazni siqadi,\nu yanada qiziydi",
+   "chips": [
+    "Kompressor",
+    "Yuqori bosim",
+    "Qaynoq gaz"
+   ],
+   "model3d": "kond-kompressor",
+   "dur": 6.5,
+   "say": "Kompressor bu gazni siqadi."
+  },
+  {
+   "big": "3-QADAM",
+   "name": "TASHQARIGA",
+   "desc": "Ventilyator issiqni\nko'chaga chiqaradi",
+   "chips": [
+    "Tashqi blok",
+    "Issiq havo",
+    "Yana aylanadi"
+   ],
+   "model3d": "kond-tashqi",
+   "dur": 6.5,
+   "say": "Tashqi blok esa issiqni ko'chaga chiqaradi."
+  }
+ ],
+ "outro": {
+  "question": "Filtrni tozalab tur!",
+  "cta": "Saqlab qo'y",
+  "sub": "Obuna bo'lishni unutma",
+  "say": "Maslahat: filtri toza bo'lsa, tokni kam yeydi!",
+  "rows": [
+   [
+    "Issiqni yutadi",
+    "ichki blok",
+    "#FFFFFF"
+   ],
+   [
+    "Gazni siqadi",
+    "kompressor",
+    "#FFFFFF"
+   ],
+   [
+    "Issiqni chiqaradi",
+    "tashqi blok",
+    "#FFFFFF"
+   ]
+  ]
+ }
+}
