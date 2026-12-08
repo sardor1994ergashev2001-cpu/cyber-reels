@@ -1,0 +1,7 @@
+// Shaffof Quyosh shari ichiga kichkina Yerlar to'ladi
+import * as S from '/e/space.js';
+export default async({T,G,P})=>{const st=S.stars(G,45),R=1.06,et=await S.loadEarth();const B=new T.Group();B.position.y=.03;G.add(B);const gl=S.glow(R*3.5,'255,170,50',.8);gl.position.z=-1.2;G.add(gl);
+ const r=.118,p=[];for(let k=-7;k<=7;k++)for(let j=-7;j<=7;j++)for(let i=-7;i<=7;i++){const x=(2*i+((j+k)&1))*r,y=Math.sqrt(3)*(j+((k&1)?1/3:0))*r,z=2*Math.sqrt(6)/3*k*r;if(Math.hypot(x,y,z)<R-r*1.05)p.push([x,y,z])}p.sort((a,b)=>a[1]-b[1]);
+ const I=new T.InstancedMesh(new T.SphereGeometry(r*.97,28,20),new T.MeshStandardMaterial({map:et,roughness:.6,emissive:0xffffff,emissiveMap:et,emissiveIntensity:.8}),p.length);B.add(I);
+ const gs=new T.Mesh(new T.SphereGeometry(R,96,64),new T.MeshPhysicalMaterial({color:0xffb030,roughness:.08,transparent:true,opacity:.1,clearcoat:1,emissive:0xff8a00,emissiveIntensity:.2,depthWrite:false}));B.add(gs,new T.Mesh(new T.SphereGeometry(R*1.01,96,64),new T.MeshBasicMaterial({color:0xff9d1c,transparent:true,opacity:.75,side:T.BackSide,depthWrite:false})));const O=new T.Object3D();
+ return t=>{st(t);B.rotation.y=.35*Math.sin(t*.7);gl.scale.setScalar(R*(3.5+.15*Math.sin(t*2.1)));p.forEach(([x,y,z],i)=>{const u=P.ease(t,.2+3.6*i/p.length,.5);O.position.set(x*(.3+.7*u),y+(1-u)*1.6,z*(.3+.7*u));O.scale.setScalar(Math.max(.001,u));O.rotation.set(.3,i*1.7+t*.8,-.35);O.updateMatrix();I.setMatrixAt(i,O.matrix)});I.instanceMatrix.needsUpdate=true}}

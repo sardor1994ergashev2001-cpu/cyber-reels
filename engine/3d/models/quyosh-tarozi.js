@@ -1,0 +1,8 @@
+// Tarozi: bir pallada Quyosh, ikkinchisida hamma sayyoralar
+import * as S from '/e/space.js';
+export default async({T,G,P})=>{const st=S.stars(G,40),g=new T.Group();g.position.y=-.02;g.scale.setScalar(.95);g.rotation.y=.12;G.add(g);const go=P.gold();
+ g.add(P.mesh(new T.CylinderGeometry(.045,.07,1.75,32),go,0,.05,-.1),P.mesh(new T.CylinderGeometry(.35,.45,.1,48),go,0,-.83,-.1),P.mesh(new T.SphereGeometry(.1,32,24),go,0,1.0,-.1));
+ const bm=new T.Group();bm.position.set(0,.92,-.1);const bar=P.mesh(new T.CylinderGeometry(.04,.04,2.5,24),go);bar.rotation.z=Math.PI/2;bm.add(bar);g.add(bm);
+ const pan=()=>{const p=new T.Group();p.add(P.mesh(new T.CylinderGeometry(.52,.3,.1,56),P.mat(0xe0a526,.25,.9),0,-.95,0),(()=>{const r=P.mesh(new T.TorusGeometry(.52,.025,12,64),go,0,-.9,0);r.rotation.x=Math.PI/2;return r})());for(let i=0;i<3;i++){const a=i*2.094+.5,f=new T.Vector3(Math.cos(a)*.5,-.9,Math.sin(a)*.5),c=new T.CatmullRomCurve3([new T.Vector3(),f]);p.add(new T.Mesh(new T.TubeGeometry(c,2,.012,8),P.steel()))}g.add(p);return p};const a=pan(),b=pan();
+ const s=S.sun(.4);s.position.y=-.5;a.add(s);const q=[[S.saturn(.1),.02,-.79,-.15],[S.planet(.16,[[140,84,50],[214,160,110],[244,226,196]],1),-.2,-.74,.05],[S.earth(.08,await S.loadEarth()),.08,-.82,.22],[S.venus(.075),.24,-.82,.08],[S.planet(.055,[[120,40,18],[196,84,44],[235,150,100]]),.28,-.84,.24]];for(const[o,x,y,z]of q){o.position.set(x,y,z);b.add(o)}
+ return t=>{st(t);s.tick(t);const k=P.ease(t,.5,.9),w=.27*k+.05*Math.sin((t-1.4)*5)*Math.exp(-Math.max(0,t-1.4)*1.1)*P.ease(t,1.3,.2);bm.rotation.z=w;const c=Math.cos(w)*1.22,n=Math.sin(w)*1.22;a.position.set(-c,.92-n,-.1);b.position.set(c,.92+n,-.1);g.rotation.y=.12+.1*Math.sin(t*.8);for(const[o]of q)o.rotation.y=t*.8}}

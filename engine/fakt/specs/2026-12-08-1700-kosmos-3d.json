@@ -85,5 +85,15 @@
   "cta": "Izohda yoz",
   "sub": "Obuna bo'lishni unutma",
   "say": "Qaysi biri hayratlantirdi? Izohda yoz!"
- }
+ },
+ "_voice_edges": [
+  0,
+  2.85,
+  6.04,
+  8.6,
+  11.32,
+  14.62,
+  17.95,
+  23.5
+ ]
 }

@@ -1,0 +1,7 @@
+// Yorug'lik Quyoshdan Yerga uchadi, hisoblagich 0 dan 8 daqiqagacha sanaydi
+import * as S from '/e/space.js';
+export default async({T,G,P})=>{const st=S.stars(G,50),s=S.sun(.68);s.position.set(-1.15,.05,0);const e=S.earth(.36,await S.loadEarth());e.position.set(1.35,.05,0);G.add(s,e);
+ const beam=[...Array(26)].map((_,i)=>{const o=new T.Mesh(new T.SphereGeometry(.06*(1-i/30),20,14),new T.MeshBasicMaterial({color:i?0xffe27a:0xffffff,transparent:true,opacity:1-i/27,toneMapped:false}));G.add(o);return o});const gl=S.glow(.55,'255,245,180',.9);G.add(gl);
+ const tr=new T.Mesh(new T.CylinderGeometry(.008,.008,1.5,8),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.25}));tr.rotation.z=Math.PI/2;tr.position.set(.27,.05,-.02);G.add(tr);
+ const l=P.label(1.5,.42,()=>{},1);l.position.set(.35,.72,.2);G.add(l);
+ return t=>{st(t);s.tick(t);e.tick(t);const u=Math.max(0,Math.min(1,(t-.3)/3.2));const x=-.5+u*1.55;beam.forEach((o,i)=>{const q=x-i*.035;o.position.set(q,.05,.05);o.visible=q>-.52&&u<1});gl.position.set(x,.05,.06);gl.visible=u<1;const hit=P.ease(t,3.5,.3)-P.ease(t,3.9,.7);e.scale.setScalar(1+.16*hit);const n=Math.round(u*8);l.redraw((c,w,h)=>{c.fillStyle='#fff';c.font=`900 ${h*.72}px Arial`;c.textAlign='center';c.textBaseline='middle';c.lineWidth=10;c.strokeStyle='rgba(5,20,60,.6)';c.strokeText('~'+n+' daqiqa',w/2,h/2);c.fillText('~'+n+' daqiqa',w/2,h/2)});l.scale.setScalar(1+.1*hit)}}
