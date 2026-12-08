@@ -2,8 +2,8 @@
  "rubric": "Kiberxavfsizlik",
  "theme": "pushti",
  "seed": 2,
- "chip_t": 1.5,
- "chip_step": 0.5,
+ "chip_t": 0.9,
+ "chip_step": 0.3,
  "hook": {
   "line1": "ONANG",
   "line2": "OVOZIMI?",
@@ -74,5 +74,13 @@
     "#FFFFFF"
    ]
   ]
- }
+ },
+ "edges": [
+  0,
+  4.1,
+  7.88,
+  10.8,
+  14.5,
+  20
+ ]
 }

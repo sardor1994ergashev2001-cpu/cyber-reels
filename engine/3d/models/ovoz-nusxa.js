@@ -1,0 +1,7 @@
+// Mikrofon -> AI chip -> nusxa ovoz
+export default({T,G,P})=>{const st=P.steel(),m=new T.Group();const hd=P.mesh(new T.CapsuleGeometry(.3,.3,16,40),P.mat(0xdfe5ee,.35,.8),0,.35,0);m.add(hd);for(let i=0;i<9;i++){const o=P.mesh(new T.TorusGeometry(i==0||i==8?.22:.305,.012,10,48),P.dark(),0,.02+i*.082,0);o.rotation.x=Math.PI/2;m.add(o)}for(let i=0;i<14;i++){const a=i*Math.PI/7;m.add(P.mesh(new T.CylinderGeometry(.009,.009,.62,8),P.dark(),Math.sin(a)*.3,.35,Math.cos(a)*.3))}
+ m.add(P.mesh(new T.CylinderGeometry(.33,.3,.12,40),P.gold(),0,-.08,0));const u=P.mesh(new T.TorusGeometry(.43,.04,16,40,Math.PI),st,0,.22,0);u.rotation.z=Math.PI;m.add(u,P.mesh(new T.CylinderGeometry(.04,.04,.5,20),st,0,-.45,0),P.mesh(new T.CylinderGeometry(.34,.36,.08,40),P.dark(),0,-.72,0));m.position.set(-1.4,.02,0);m.scale.setScalar(1.05);
+ const c=P.chip('AI');c.position.set(.2,.05,0);c.scale.setScalar(1.0);G.add(m,c);
+ const bar=(x0,col,n)=>[...Array(n)].map((_,i)=>{const o=P.mesh(new T.CapsuleGeometry(.04,1,8,16),new T.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.55,roughness:.3}),x0+i*.115,.05,.05);G.add(o);return o});
+ const a=bar(-.9,0x4fe3ff,4),b=bar(.92,0xffc21f,9);const hs=(i,t)=>.12+.5*Math.abs(Math.sin(i*1.7+t*5)*Math.sin(i*.6+t*2.1));
+ return t=>{a.forEach((o,i)=>o.scale.y=hs(i,t)*.75);b.forEach((o,i)=>o.scale.y=Math.max(.04,hs(i,t-.4)*P.ease(t,.8+i*.1,.4)));m.rotation.y=t*.5;c.rotation.set(0,.25*Math.sin(t*1.4),0);c.scale.setScalar(1+.05*Math.sin(t*8))}}

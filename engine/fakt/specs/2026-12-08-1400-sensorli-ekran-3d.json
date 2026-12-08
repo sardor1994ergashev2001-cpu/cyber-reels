@@ -2,8 +2,8 @@
  "rubric": "Texnika qanday ishlaydi",
  "theme": "toq-sariq",
  "seed": 0,
- "chip_t": 1.5,
- "chip_step": 0.5,
+ "chip_t": 0.9,
+ "chip_step": 0.3,
  "hook": {
   "line1": "EKRAN SENI",
   "line2": "SEZADI",
@@ -74,5 +74,13 @@
     "#FFFFFF"
    ]
   ]
- }
+ },
+ "edges": [
+  0,
+  2.95,
+  6.1,
+  10.8,
+  13.45,
+  19.2
+ ]
 }
