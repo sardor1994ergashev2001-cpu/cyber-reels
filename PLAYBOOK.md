@@ -21,7 +21,7 @@ ESKI `tools/reel.py` (matnli kartochkalar) ISHLATILMAYDI — Sardorga yoqmagan.
 6. Anatomiya (odam tanasi): `engine/fakt/anatomiya/README.md`, manbasi caption da ko'rsatiladi. Boshqa tayyor modeldan faqat litsenziyasi ruxsat bersa foydalan. Brend logotipi va film/multfilm qahramonlari chizilmaydi.
 
 ## !!! OVOZ (Sardor, 2026-12-07): OVOZSIZ ROLIK JOYLANMAYDI !!!
-Hamma ruknda diktor ovozi bo'lishi shart. O'zing yasay olsang (ElevenLabs, Farruh) — yasa. Yuklab bo'lmasa yoki kredit yetmasa — joylama: matnni Sardorga oldindan (bir kun avval kechqurun) yubor, u ovozni yasab chatga tashlaydi, shundan keyin render qilib joyla. Matn qisqa: bir rolikka ≤ 350 belgi. Boshqa joydagi "ovozsiz davom et" degan ko'rsatmalar BEKOR.
+Hamma ruknda diktor ovozi bo'lishi shart. O'zing yasay olsang (ElevenLabs, Farruh) — yasa. Yuklab bo'lmasa yoki kredit yetmasa — joylama: matnni Sardorga oldindan (bir kun avval kechqurun) yubor, u ovozni yasab chatga tashlaydi, shundan keyin render qilib joyla. Matn qisqa: bir rolikka ≤ 350 belgi. Bulutdagi seansdan ElevenLabs/HeyGen fayllarini yuklab bo'lmaydi (tarmoq ruxsati yo'q) — shuning uchun Sardor tayyor mp3 ni repoga `audio/SPECNOMI.mp3` qilib yuklaydi (masalan `audio/2026-12-09-1400-sensorli-ekran-3d.mp3`); har seans boshida `audio/` ni tekshir, fayl bo'lsa `--voice audio/...mp3` bilan render qilib joyla. Boshqa joydagi "ovozsiz davom et" degan ko'rsatmalar BEKOR.
 
 ## Kunlik jadval (Asia/Samarkand)
 | Vaqt | Rukn | Uslub | Holat fayli |
