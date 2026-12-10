@@ -1,0 +1,87 @@
+{
+ "rubric": "Qiziqarli ma'lumotlar",
+ "theme": "yashil",
+ "seed": 2,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "IXTIROLAR",
+  "line2": "QACHON?",
+  "pill": "Taxmin qilib ko'r!",
+  "model3d": "ixtirolar",
+  "say": "Bu ixtirolar qachon paydo bo'lgan?"
+ },
+ "scenes": [
+  {
+   "big": "MIL.AVV 3500",
+   "name": "G'ILDIRAK",
+   "desc": "Avval kulolchilik uchun,\nkeyin aravaga qo'yilgan",
+   "chips": [
+    "Mesopotamiya",
+    "Kulol charxi",
+    "Arava"
+   ],
+   "model3d": "gildirak-3500",
+   "dur": 6.5,
+   "say": "G'ildirak besh ming yildan ham avval paydo bo'lgan."
+  },
+  {
+   "big": "1440-YILLAR",
+   "name": "BOSMA DASTGOH",
+   "desc": "Gutenberg kitoblarni\ntez chop eta boshladi",
+   "chips": [
+    "Gutenberg",
+    "Yevropa",
+    "Kitoblar"
+   ],
+   "model3d": "bosma-dastgoh",
+   "dur": 6.5,
+   "say": "Bosma dastgoh — ming to'rt yuz qirqinchi yillarda."
+  },
+  {
+   "big": "1876",
+   "name": "TELEFON",
+   "desc": "Aleksandr Bell telefon\nuchun patent oldi",
+   "chips": [
+    "Bell",
+    "7-mart",
+    "Ovoz simda"
+   ],
+   "model3d": "telefon-1876",
+   "dur": 6.5,
+   "say": "Telefon patenti — ming sakkiz yuz yetmish oltida."
+  },
+  {
+   "big": "1879",
+   "name": "LAMPOCHKA",
+   "desc": "Edison lampasi 14,5\nsoat uzluksiz yondi",
+   "chips": [
+    "Edison",
+    "Ko'mir tola",
+    "14,5 soat"
+   ],
+   "model3d": "lampochka-1879",
+   "dur": 6.5,
+   "say": "Edison lampasi o'n to'rt yarim soat yondi."
+  },
+  {
+   "big": "12 SONIYA",
+   "name": "ILK PARVOZ",
+   "desc": "1903-yil aka-uka Raytlar\nsamolyoti 12 s uchdi",
+   "chips": [
+    "1903-yil",
+    "12 soniya",
+    "37 metr"
+   ],
+   "model3d": "ilk-parvoz",
+   "dur": 6.5,
+   "say": "Birinchi samolyot atigi o'n ikki soniya uchgan!"
+  }
+ ],
+ "outro": {
+  "question": "Qaysi biri eng muhim?",
+  "cta": "Izohda yoz",
+  "sub": "Obuna bo'lishni unutma",
+  "say": "Qaysi biri eng muhim? Izohda yoz!"
+ }
+}

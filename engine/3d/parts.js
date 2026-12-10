@@ -35,3 +35,49 @@ export function hand(sleeve=0x2456c7){const sk=mat(0xe2a47e,.5,0,{sheen:.4}),g=n
  g.add(box(.86,.8,.34,.16,sk,.35,-1.4,0));const a=mesh(new T.CylinderGeometry(.3,.33,.9,40),sk,.36,-2.0,0);a.scale.z=.7;const c=mesh(new T.CylinderGeometry(.42,.5,1.6,40),mat(sleeve,.7),.36,-2.95,0);c.scale.z=.75;g.add(a,c);return g}
 // mikrochip
 export function chip(s='CHIP',n=7){const g=grp(box(.9,.9,.14,.04,dark()));const st=gold();for(let i=0;i<n;i++)for(const k of[-1,1]){const q=(i-(n-1)/2)*.8/n;g.add(box(.14,.05,.05,.015,st,k*.5,q,-.03),box(.05,.14,.05,.015,st,q,k*.5,-.03))}const l=label(.8,.4,text(s,'#e8edf5',.55),1);l.position.z=.076;g.add(l);return g}
+// ---- Ixtirolar (2026-12-10) ----
+export const wood=(c=0x9a6332)=>mat(c,.72,0,{sheen:.2});
+const vcyl=(r1,r2,h,m,x=0,y=0,z=0,s=48)=>mesh(new T.CylinderGeometry(r1,r2,h,s),m,x,y,z);
+// yog'och yaxlit g'ildirak (taxtalardan), yuzi +z ga qaragan; aylantirish: o.rotation.z
+export function woodWheel(r=.6){const g=new T.Group(),w=wood();g.add(cyl(r,.16,w,0,0,0));g.add(mesh(new T.TorusGeometry(r,.035,14,64),wood(0x6e4220)));
+ for(const s of[-1,1]){for(const x of[-r*.36,r*.36]){const L=2*Math.sqrt(r*r-x*x)*.98;g.add(box(.025,L,.02,.008,wood(0x4a2a12),x,0,s*.085))}g.add(box(r*1.5,.11,.05,.02,wood(0x7a4a22),0,r*.42,s*.1),box(r*1.5,.11,.05,.02,wood(0x7a4a22),0,-r*.42,s*.1))}
+ g.add(cyl(r*.2,.3,wood(0x5a3518),0,0,0));for(let i=0;i<6;i++){const a=i*Math.PI/3;g.add(cyl(.025,.32,dark(),Math.cos(a)*r*.12,Math.sin(a)*r*.12,0))}return g}
+// lampochka: o.on(0..1)
+export function bulb(){const g=new T.Group();const pts=[[.2,-.18],[.2,-.02],[.27,.14],[.46,.36],[.56,.6],[.52,.84],[.38,1.0],[.2,1.08],[.001,1.1]].map(([x,y])=>new T.Vector2(x,y));
+ const gm=new T.MeshPhysicalMaterial({color:0xfff6dd,roughness:.04,transparent:true,opacity:.22,clearcoat:1,depthWrite:false,side:T.DoubleSide,emissive:0xffb63a,emissiveIntensity:0});
+ const glass=mesh(new T.LatheGeometry(pts,64),gm);
+ const base=new T.Group();base.add(vcyl(.21,.21,.36,mat(0xd6dbe2,.22,.95),0,-.36,0));for(let i=0;i<5;i++){const o=mesh(new T.TorusGeometry(.212,.022,12,48),mat(0xd6dbe2,.22,.95),0,-.24-i*.065,0);o.rotation.x=Math.PI/2;base.add(o)}
+ base.add(vcyl(.17,.08,.08,dark(),0,-.58,0),vcyl(.05,.05,.04,gold(),0,-.63,0));
+ const wm=mat(0x8a8f96,.3,.9);const st=vcyl(.07,.1,.36,new T.MeshPhysicalMaterial({color:0xeef3f5,roughness:.1,transparent:true,opacity:.5}),0,0,0);
+ const sup=[-.13,.13].map(x=>{const cu=new T.CatmullRomCurve3([new T.Vector3(x*.4,-.1,0),new T.Vector3(x,.2,0),new T.Vector3(x,.55,0)]);return mesh(new T.TubeGeometry(cu,20,.01,8),wm)});
+ const fm=new T.MeshStandardMaterial({color:0x3a2a1a,emissive:0xffa62a,emissiveIntensity:0,toneMapped:false});
+ const fc=new T.CatmullRomCurve3([[-.13,.55],[-.09,.68],[-.045,.56],[0,.69],[.045,.56],[.09,.68],[.13,.55]].map(p=>new T.Vector3(p[0],p[1],0)));const fil=mesh(new T.TubeGeometry(fc,60,.014,8),fm);
+ const hm=new T.MeshBasicMaterial({color:0xffc04a,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false});const halo=[1,1.4,1.8].map((s,i)=>{const o=mesh(new T.SphereGeometry(.42*s,32,24),hm.clone(),0,.6,0);o.k=[.35,.17,.08][i];return o});
+ const pl=new T.PointLight(0xffb84d,0,6,1.5);pl.position.set(0,.62,.2);
+ g.add(base,st,...sup,fil,glass,...halo,pl);g.on=k=>{fm.emissiveIntensity=k*6;fm.color.setRGB(.23+.77*k,.17+.6*k,.1+.3*k);gm.emissiveIntensity=k*.5;halo.forEach(o=>o.material.opacity=o.k*k);pl.intensity=k*4};g.on(0);return g}
+// eski (stol) telefon: o.receiver
+export function oldPhone(){const g=new T.Group(),bk=mat(0x15171c,.25,.4,{clearcoat:1}),br=gold();
+ g.add(vcyl(.5,.58,.16,bk,0,-.92,0),vcyl(.3,.48,.1,bk,0,-.8,0),vcyl(.07,.07,1.25,bk,0,-.15,0),vcyl(.12,.07,.12,br,0,-.72,0));
+ const dial=new T.Group();dial.add(cyl(.2,.03,mat(0xf2ead8,.4),0,0,0));for(let i=0;i<10;i++){const a=i*.55-1.2;dial.add(mesh(new T.TorusGeometry(.03,.008,8,20),br,Math.cos(a)*.13,Math.sin(a)*.13,.02))}dial.position.set(0,-.82,.42);dial.rotation.x=-.9;g.add(dial);
+ const mp=new T.Group();mp.add(vcyl(.09,.06,.18,bk,0,0,0),vcyl(.2,.09,.2,bk,0,.17,0),vcyl(.15,.15,.025,mat(0x050506,.9),0,.27,0),(()=>{const o=mesh(new T.TorusGeometry(.19,.02,12,48),br,0,.27,0);o.rotation.x=Math.PI/2;return o})());mp.rotation.x=Math.PI/2.3;mp.position.set(0,.5,.12);g.add(mp,vcyl(.08,.1,.12,br,0,.47,0));
+ g.add(box(.08,.06,.25,.02,br,.14,.15,0));const rc=new T.Group();rc.add(vcyl(.065,.065,.55,bk,0,0,0),vcyl(.07,.17,.16,bk,0,.33,0),vcyl(.17,.17,.02,br,0,.41,0),vcyl(.07,.07,.04,br,0,-.29,0));const rg=new T.Group();rc.position.set(0,-.18,0);rg.add(rc);rg.position.set(.27,.2,0);g.add(rg);
+ const cu=new T.CatmullRomCurve3([[0,-.95,.1],[.35,-.9,.35],[.6,-.7,.25],[.42,-.45,.05],[.27,-.32,0]].map(p=>new T.Vector3(...p)));g.add(mesh(new T.TubeGeometry(cu,40,.02,8),mat(0x3a2a1c,.6)));g.receiver=rg;return g}
+// eski samolyot (ikki qanotli, itaruvchi parraklar): burni +z, qanot x bo'ylab; o.props
+export function biplane(){const g=new T.Group(),cl=mat(0xf3e7c9,.6,0,{sheen:.5}),wd=wood(0x8a5a2b),wire=mat(0x2a2a2a,.4,.6);
+ for(const y of[-.22,.22])g.add(box(2.6,.035,.42,.015,cl,0,y,0));
+ for(const x of[-1.25,-.85,-.45,.45,.85,1.25])for(const z of[-.17,.17])g.add(vcyl(.012,.012,.44,wd,x,0,z,8));
+ for(const y of[-.06,.06])g.add(box(.42,.025,.025,.006,wd,0,y,.9));g.add(box(.035,.035,.75,.01,wd,-.1,-.22,.55),box(.035,.035,.75,.01,wd,.1,-.22,.55));
+ for(const y of[-.03,.03])g.add(box(.6,.02,.22,.008,cl,0,y*4,.95));
+ for(const x of[-.12,.12])g.add(box(.02,.36,.2,.006,cl,x,0,-1.05));g.add(box(.035,.035,.75,.01,wd,-.12,.0,-.7),box(.035,.035,.75,.01,wd,.12,0,-.7));
+ g.add(box(.22,.16,.22,.03,mat(0x4a4f57,.4,.6),.25,-.12,-.05),box(.12,.08,.38,.04,mat(0x3a2a1c,.7),-.1,-.17,.0));
+ g.props=[-.5,.5].map(x=>{const p=new T.Group();for(const s of[-1,1]){const b=box(.06,.36,.025,.01,wd,0,s*.18,0);b.rotation.y=.4*s;p.add(b)}p.add(cyl(.035,.06,dark(),0,0,0));p.position.set(x,0,-.28);g.add(p);return p});
+ for(const x of[-.5,.5]){const cu=new T.LineCurve3(new T.Vector3(.2,-.08,-.05),new T.Vector3(x,0,-.26));g.add(mesh(new T.TubeGeometry(cu,4,.006,6),wire))}
+ return g}
+// vintli bosma dastgoh: o.set(k: 0 yuqori..1 bosilgan), o.paper (label)
+export function press(){const g=new T.Group(),wd=wood(0x7a4a22),dk=wood(0x5a3518);
+ for(const x of[-.75,.75])g.add(box(.18,2.2,.3,.03,wd,x,0,0));g.add(box(1.85,.22,.36,.04,dk,0,1.0,0),box(1.85,.16,.36,.04,dk,0,.45,0),box(1.95,.2,.9,.04,dk,0,-.95,.15));
+ g.add(box(1.25,.06,.75,.02,mat(0x2a2d33,.5,.6),0,-.82,.15));const paper=label(1.0,.62,()=>{},0);paper.rotation.x=-Math.PI/2;paper.position.set(0,-.785,.15);g.add(paper);
+ const sc=new T.Group();sc.add(vcyl(.07,.07,.8,mat(0xb8bec6,.25,.95)));const hx=new T.Curve();hx.getPoint=(t,o=new T.Vector3())=>o.set(Math.cos(t*44)*.075,-.38+t*.76,Math.sin(t*44)*.075);sc.add(mesh(new T.TubeGeometry(hx,300,.018,8),mat(0x9aa1aa,.25,.95)));
+ const bar=new T.Group();bar.add(vcyl(.035,.035,1.3,mat(0x3a3f46,.3,.8)));bar.children[0].rotation.z=Math.PI/2;bar.children[0].position.x=.45;bar.add(mesh(new T.SphereGeometry(.07,20,16),dk,1.1,0,0));bar.position.y=-.3;sc.add(bar);
+ const pl=box(1.1,.12,.62,.03,mat(0x6b5236,.6),0,-.5,0);sc.add(pl);g.add(sc);
+ g.set=k=>{sc.position.y=.68-.42*k;sc.rotation.y=-k*Math.PI*1.4};g.paper=paper;g.screw=sc;g.set(0);return g}
