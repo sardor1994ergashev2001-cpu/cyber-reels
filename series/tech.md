@@ -3,3 +3,4 @@
 - 2026-12-06 11:00 — Muzlatgich qanday ishlaydi (kompressor, kondensator, bug'latkich)
 - 2026-12-06 14:00 — Mikroto'lqinli pech qanday ishlaydi (magnetron, suv molekulalari, ishqalanish-issiqlik)
 - 2026-12-07 11:00 — Wi-Fi router qanday ishlaydi (kabel → radio to'lqin 2.4/5 GHz → qurilmalar) + joylash maslahati
+- 2026-12-10 14:00 — Sensorli ekran qanday ishlaydi (shaffof elektrodlar to'ri, barmoq elektr maydonni o'zgartiradi, chip nuqtani topadi) + qo'lqop maslahati [3D, ovozsiz]

@@ -5,3 +5,4 @@
 - 2026-12-06 18:00 — E'lon saytlarida soxta xaridor: "pulni o'tkazdim" havolasi, soxta "pul olish" sahifasi (CVV/SMS kod)
 - 2026-12-07 10:00 — Messenjerda kelgan .APK fayl ("rasmlar"): o'rnatilsa SMS kodlarni o'g'irlaydi, kartadan pul ketadi
 - 2026-12-07 20:00 — Kuchli parol: 123456, bir xil parol, 12+ belgi, 2 bosqichli himoya [3D]
+- 2026-12-10 18:00 — Sun'iy intellekt soxta ovozi: "onang" qo'ng'irog'i, vahima, qayta terib tekshirish, oilaviy maxfiy so'z [3D, ovozsiz]
