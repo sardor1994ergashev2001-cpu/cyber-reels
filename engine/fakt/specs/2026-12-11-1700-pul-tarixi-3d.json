@@ -1,0 +1,16 @@
+{
+ "rubric": "Qiziqarli ma'lumotlar",
+ "theme": "feruza",
+ "seed": 1,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {"line1": "PUL TARIXI", "line2": "5 FAKT", "pill": "Bilasizmi?", "model3d": "pul-tarixi", "say": "Pul tarixidan beshta fakt!"},
+ "scenes": [
+  {"big": "2600 YIL", "name": "ILK TANGA", "desc": "Lidiyada 2600 yilcha\navval zarb etilgan", "chips": ["Lidiya", "Elektrum", "Oltin+kumush"], "model3d": "tanga-lidiya", "dur": 6.5, "say": "Ilk tanga qariyb ikki ming olti yuz yil avval zarb etilgan."},
+  {"big": "1023", "name": "QOG'OZ PUL", "desc": "Xitoyda Song davlati\nilk qog'oz pul chiqardi", "chips": ["Xitoy", "Sichuan", "Jiaozi"], "model3d": "qogoz-pul", "dur": 6.5, "say": "Ilk davlat qog'oz puli — Xitoyda, ming yigirma uchinchi yil."},
+  {"big": "1950", "name": "KREDIT KARTA", "desc": "Ilk universal karta\nAQShda chiqarilgan", "chips": ["AQSh", "1950-yil", "Universal"], "model3d": "kredit-karta", "dur": 6.5, "say": "Ilk universal karta — ming to'qqiz yuz elliginchi yil."},
+  {"big": "1967", "name": "BANKOMAT", "desc": "Londonda ochildi, bir\nsafar 10 funt berardi", "chips": ["Barclays", "27-iyun", "10 funt"], "model3d": "bankomat", "dur": 6.5, "say": "Ilk bankomat bir martada atigi o'n funt berardi."},
+  {"big": "14 TA NOL", "name": "100 TRILLION", "desc": "2008-yil Zimbabveda\nshunday pul chiqqan", "chips": ["2008-yil", "14 ta nol", "Giperinflyatsiya"], "model3d": "zimbabve-pul", "dur": 6.5, "say": "Zimbabve pulida o'n to'rtta nol bo'lgan!"}
+ ],
+ "outro": {"question": "Qaysi biri hayratlantirdi?", "cta": "Izohda yoz", "sub": "Obuna bo'lishni unutma", "say": "Qaysi biri hayron qoldirdi? Izohda yoz!"}
+}

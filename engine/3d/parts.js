@@ -81,3 +81,12 @@ export function press(){const g=new T.Group(),wd=wood(0x7a4a22),dk=wood(0x5a3518
  const bar=new T.Group();bar.add(vcyl(.035,.035,1.3,mat(0x3a3f46,.3,.8)));bar.children[0].rotation.z=Math.PI/2;bar.children[0].position.x=.45;bar.add(mesh(new T.SphereGeometry(.07,20,16),dk,1.1,0,0));bar.position.y=-.3;sc.add(bar);
  const pl=box(1.1,.12,.62,.03,mat(0x6b5236,.6),0,-.5,0);sc.add(pl);g.add(sc);
  g.set=k=>{sc.position.y=.68-.42*k;sc.rotation.y=-k*Math.PI*1.4};g.paper=paper;g.screw=sc;g.set(0);return g}
+// tanga: yuzi +z ga qaragan; draw(ctx,w,h) yuz rasmi; o.rotation.y bilan aylantiriladi
+export function coin(r=.5,c=0xe0a526,draw,th=.07,hole=0){const m=mat(c,.3,.9),g=new T.Group();
+ let geo;if(hole){const s=new T.Shape();s.absarc(0,0,r,0,Math.PI*2);const h=new T.Path();const q=r*hole;h.moveTo(-q,-q);h.lineTo(q,-q);h.lineTo(q,q);h.lineTo(-q,q);h.lineTo(-q,-q);s.holes.push(h);geo=new T.ExtrudeGeometry(s,{depth:th,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,curveSegments:48});geo.translate(0,0,-th/2)}
+ else{geo=new T.CylinderGeometry(r,r,th,64);geo.rotateX(Math.PI/2)}g.add(new T.Mesh(geo,m));
+ const rim=mesh(new T.TorusGeometry(r*.97,th*.28,10,64),m);rim.scale.z=1.4;g.add(rim);
+ if(draw)for(const s of[1,-1]){const l=label(r*1.86,r*1.86,draw);l.material=new T.MeshPhysicalMaterial({map:l.material.map,transparent:true,roughness:.35,metalness:.35,color:0xffffff});l.position.z=s*(th/2+.004);if(s<0)l.rotation.y=Math.PI;g.add(l)}
+ return g}
+// qog'oz pul: draw(ctx,w,h) old tomoni; o.rotation bilan egiladi
+export function banknote(w=1.6,h=.75,c='#d9e6c9',draw){const g=new T.Group();const l=label(w,h,(x,W,H)=>{x.fillStyle=c;x.fillRect(0,0,W,H);draw&&draw(x,W,H)});l.material=new T.MeshStandardMaterial({map:l.material.map,roughness:.8,side:T.DoubleSide});g.add(l);g.face=l;return g}
