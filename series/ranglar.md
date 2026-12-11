@@ -7,3 +7,4 @@ Har yangi rolikdan oldin shu ro'yxatga qara, oxirgi 7 rolikda ishlatilmagan rang
 - 2026-12-10 18:00 — pushti (soxta ovoz, ovozsiz — Sardor ruxsati)
 - 2026-12-10 17:00 — yashil (ixtirolar, ovozsiz)
 - 2026-12-11 14:00 — kulrang (konditsioner, ovozsiz)
+- 2026-12-11 18:00 — kok (ovoz berish firibgarligi, ovozsiz)

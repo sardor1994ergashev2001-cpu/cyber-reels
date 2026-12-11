@@ -6,3 +6,4 @@
 - 2026-12-07 10:00 — Messenjerda kelgan .APK fayl ("rasmlar"): o'rnatilsa SMS kodlarni o'g'irlaydi, kartadan pul ketadi
 - 2026-12-07 20:00 — Kuchli parol: 123456, bir xil parol, 12+ belgi, 2 bosqichli himoya [3D]
 - 2026-12-10 18:00 — Sun'iy intellekt soxta ovozi: "onang" qo'ng'irog'i, vahima, qayta terib tekshirish, oilaviy maxfiy so'z [3D, ovozsiz]
+- 2026-12-11 18:00 — "Ovoz ber" firibgarligi: tanishning o'g'irlangan akkauntidan havola, soxta kirish sahifasi kod so'raydi, akkaunt firibgarga o'tadi [3D, ovozsiz — ElevenLabs krediti tugagan]
