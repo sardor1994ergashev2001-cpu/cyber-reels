@@ -117,3 +117,36 @@ export const qrDraw=(seed=1,fg='#111',bg='#fff')=>(x,w,h)=>{const n=25,c=Math.mi
 export function qrPlate(title='TO\'LOV',seed=1,col='#1e6fd9'){const g=new T.Group();g.add(box(1.25,1.65,.08,.05,mat(0xdfe4ea,.3,.7)));
  const f=label(1.12,1.52,(x,w,h)=>{x.fillStyle=col;x.beginPath();x.roundRect(0,0,w,h,30);x.fill();x.fillStyle='#fff';x.font='900 '+w*.13+'px Arial';x.textAlign='center';x.fillText(title,w/2,h*.13);x.fillStyle='#fff';x.beginPath();x.roundRect(w*.1,h*.2,w*.8,w*.8,18);x.fill();x.save();x.translate(w*.13,h*.2+w*.03);qrDraw(seed)(x,w*.74,w*.74);x.restore();x.font='700 '+w*.07+'px Arial';x.fillText('Skanerlang',w/2,h*.93)});
  f.position.z=.045;g.add(f);g.face=f;return g}
+// ---- Ovqat (2026-12-12) ----
+// asal bankasi: o.lid (qopqoq), o.honey; balandligi ~1.3, markazi 0
+export function honeyJar(){const g=new T.Group();const pr=[[.001,-.62],[.5,-.62],[.56,-.55],[.58,-.3],[.58,.3],[.52,.46],[.44,.52],[.44,.62]].map(([x,y])=>new T.Vector2(x,y));
+ const gl=new T.MeshPhysicalMaterial({color:0xffffff,roughness:.05,transmission:.0,transparent:true,opacity:.14,clearcoat:1,depthWrite:false,side:T.DoubleSide});
+ const hp=[[.001,-.6],[.53,-.6],[.555,-.3],[.555,.28],[.5,.4],[.001,.4]].map(([x,y])=>new T.Vector2(x,y));
+ const hm=new T.MeshPhysicalMaterial({color:0xd47a00,roughness:.1,clearcoat:1,emissive:0x7a3200,emissiveIntensity:.45});
+ const honey=new T.Mesh(new T.LatheGeometry(hp,64),hm);const jar=new T.Mesh(new T.LatheGeometry(pr,64),gl);
+ const lid=new T.Group();lid.add(vcyl(.5,.5,.18,mat(0xc8902a,.35,.85),0,0,0));for(let i=0;i<24;i++){const a=i/24*Math.PI*2,o=box(.03,.16,.03,.01,mat(0xa0701a,.35,.85),Math.cos(a)*.5,0,Math.sin(a)*.5);lid.add(o)}lid.position.y=.71;
+ const lb=label(.9,.42,(x,w,h)=>{x.fillStyle='#fff3d1';x.beginPath();x.roundRect(4,4,w-8,h-8,24);x.fill();x.strokeStyle='#8a4a00';x.lineWidth=8;x.stroke();x.fillStyle='#8a4a00';x.font='900 '+h*.5+'px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText('ASAL',w/2,h/2+4)});
+ lb.geometry=new T.CylinderGeometry(.585,.585,.42,48,1,true,-.7,1.4);lb.material.side=T.DoubleSide;
+ g.add(honey,jar,lid,lb);g.lid=lid;g.honey=honey;return g}
+// banan: egri, 5 qirrali, uchlari jigarrang; uzunligi ~1.5, x bo'ylab
+export function banana(c=0xf5cf2a,len=1.5){const cu=new T.CatmullRomCurve3([[-len/2,.18,0],[-len/4,-.04,0],[0,-.1,0],[len/4,-.04,0],[len/2,.2,0]].map(p=>new T.Vector3(...p)));
+ const ts=60,rs=5,geo=new T.TubeGeometry(cu,ts,.17,rs,false);const p=geo.attributes.position,v=new T.Vector3();
+ for(let k=0;k<p.count;k++){const i=Math.floor(k/(rs+1)),u=i/ts,c0=cu.getPointAt(u);v.fromBufferAttribute(p,k).sub(c0);const tp=Math.pow(Math.sin(Math.PI*Math.min(1,Math.max(0,(u*.94+.03)))),.55);v.multiplyScalar(.15+.85*tp);v.add(c0);p.setXYZ(k,v.x,v.y,v.z)}geo.computeVertexNormals();
+ const g=grp(new T.Mesh(geo,mat(c,.45,0,{clearcoat:.3,flatShading:false})));
+ const st=vcyl(.045,.06,.22,mat(0x6b8a2a,.6),len/2+.06,.3,0);st.rotation.z=-.7;const tip=mesh(new T.SphereGeometry(.05,12,10),mat(0x3a2a14,.8),-len/2-.01,.17,0);g.add(st,tip);return g}
+// qulupnay: o'tkir uchi pastga; urug'lar sirtida
+export function strawberry(s=1){const g=new T.Group();const pts=[];for(let i=0;i<=24;i++){const u=i/24;pts.push(new T.Vector2(Math.max(.001,.48*Math.sin(Math.PI*u*.92)*Math.pow(u,.35)*1.05),-.6+1.0*u))}
+ const body=new T.Mesh(new T.LatheGeometry(pts,64),mat(0xd8142a,.28,0,{clearcoat:1,clearcoatRoughness:.15,sheen:.3}));g.add(body);
+ const sm=mat(0xf6d55a,.4,.1);for(let i=1;i<20;i++){const u=i/22,y=-.6+u,r=Math.max(.001,.48*Math.sin(Math.PI*u*.92)*Math.pow(u,.35)*1.05);const n=Math.max(3,Math.round(r*26));for(let j=0;j<n;j++){const a=j/n*Math.PI*2+i*.4;const sd=mesh(new T.SphereGeometry(.018,8,6),sm,Math.cos(a)*r*1.0,y,Math.sin(a)*r*1.0);sd.scale.set(1,1.6,1);g.add(sd)}}
+ const lm=mat(0x2f8a2a,.5,0,{side:T.DoubleSide});for(let i=0;i<7;i++){const a=i/7*Math.PI*2;const lf=new T.Mesh(new T.ConeGeometry(.09,.42,8),lm);lf.scale.z=.25;lf.position.set(Math.cos(a)*.17,.36,Math.sin(a)*.17);lf.rotation.set(Math.sin(a)*1.25,0,-Math.cos(a)*1.25);lf.rotateY(a);g.add(lf)}
+ g.add(vcyl(.03,.04,.25,mat(0x3f7a22,.6),0,.48,0));g.scale.setScalar(s);return g}
+// yeryong'oq po'stlog'i: x bo'ylab, ikki "bo'g'in"li
+export function peanutPod(s=1){const pts=[];for(let i=0;i<=30;i++){const u=i/30,y=-.5+u;const r=.2*Math.sqrt(Math.max(0,Math.sin(Math.PI*u)))*(1-.28*Math.exp(-Math.pow((u-.5)/.09,2)))+.001;pts.push(new T.Vector2(r,y))}
+ const geo=new T.LatheGeometry(pts,40);const p=geo.attributes.position,v=new T.Vector3();for(let k=0;k<p.count;k++){v.fromBufferAttribute(p,k);const a=Math.atan2(v.z,v.x),f=1+.035*Math.sin(a*12)+.03*Math.sin(v.y*40);p.setXYZ(k,v.x*f,v.y,v.z*f)}geo.computeVertexNormals();
+ const o=new T.Mesh(geo,mat(0xd9b27a,.85,0,{sheen:.4}));o.rotation.z=Math.PI/2;const g=grp(o);g.scale.setScalar(s);return g}
+// pomidor: bo'lakli shar + yashil kosacha
+export function tomato(s=1,c=0xe0261b){const geo=new T.SphereGeometry(.5,64,48);const p=geo.attributes.position,v=new T.Vector3();
+ for(let k=0;k<p.count;k++){v.fromBufferAttribute(p,k);const a=Math.atan2(v.z,v.x),h=v.y/.5;const f=1+.05*Math.cos(a*6)*(1-h*h);v.x*=f;v.z*=f;v.y*=.78;if(h>.85)v.y-= .06*(h-.85)/.15;p.setXYZ(k,v.x,v.y,v.z)}geo.computeVertexNormals();
+ const g=grp(new T.Mesh(geo,mat(c,.2,0,{clearcoat:1,clearcoatRoughness:.1})));const lm=mat(0x2f7d24,.55,0,{side:T.DoubleSide});
+ for(let i=0;i<6;i++){const a=i/6*Math.PI*2;const lf=new T.Mesh(new T.ConeGeometry(.06,.32,6),lm);lf.scale.z=.22;lf.position.set(Math.cos(a)*.13,.37,Math.sin(a)*.13);lf.rotation.set(Math.sin(a)*1.45,0,-Math.cos(a)*1.45);lf.rotateY(a);g.add(lf)}
+ g.add(vcyl(.03,.035,.16,mat(0x3a7a22,.6),0,.45,0));g.scale.setScalar(s);return g}

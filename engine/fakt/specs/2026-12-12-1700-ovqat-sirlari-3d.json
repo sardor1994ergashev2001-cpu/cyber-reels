@@ -1,0 +1,87 @@
+{
+ "rubric": "Qiziqarli ma'lumotlar",
+ "theme": "binafsha",
+ "seed": 2,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "OVQATNING",
+  "line2": "5 TA SIRI",
+  "pill": "Bilasizmi?",
+  "model3d": "ovqat",
+  "say": "Ovqatning beshta siri!"
+ },
+ "scenes": [
+  {
+   "big": "MING YILLAB",
+   "name": "ASAL",
+   "desc": "Misr maqbaralaridagi asal\nhali ham buzilmagan",
+   "chips": [
+    "Suvi juda kam",
+    "Nordon",
+    "Mikrobsiz"
+   ],
+   "model3d": "asal-misr",
+   "dur": 6.5,
+   "say": "Misr maqbaralaridagi asal ming yillar o'tib ham buzilmagan."
+  },
+  {
+   "big": "REZAVOR",
+   "name": "BANAN",
+   "desc": "Botanik jihatdan banan\nhaqiqiy rezavor meva",
+   "chips": [
+    "Bitta gul",
+    "Bitta tuguncha",
+    "Ichida urug'"
+   ],
+   "model3d": "banan-rezavor",
+   "dur": 6.5,
+   "say": "Banan — haqiqiy rezavor."
+  },
+  {
+   "big": "EMAS!",
+   "name": "QULUPNAY",
+   "desc": "Nomi rezavor bo'lsa ham,\nhaqiqiy rezavor emas",
+   "chips": [
+    "Urug' tashqarida",
+    "Ko'p tugunchali",
+    "To'plangan meva"
+   ],
+   "model3d": "qulupnay",
+   "dur": 6.5,
+   "say": "Qulupnay esa rezavor emas."
+  },
+  {
+   "big": "YER OSTIDA",
+   "name": "YERYONG'OQ",
+   "desc": "Yong'oq emas, no'xat va\nloviyaga qarindosh",
+   "chips": [
+    "Dukkakli",
+    "Ostida pishadi",
+    "Yong'oq emas"
+   ],
+   "model3d": "yeryongoq",
+   "dur": 6.5,
+   "say": "Yeryong'oq yong'oq emas, dukkakli va yer ostida pishadi."
+  },
+  {
+   "big": "MEVA",
+   "name": "POMIDOR",
+   "desc": "Guldan o'sadi va ichida\nurug' bor — demak meva",
+   "chips": [
+    "Botanikada: meva",
+    "Taomda: sabzavot",
+    "Ichida urug'"
+   ],
+   "model3d": "pomidor",
+   "dur": 6.5,
+   "say": "Pomidor — meva, chunki ichida urug'i bor."
+  }
+ ],
+ "outro": {
+  "question": "Qaysi biri hayratlantirdi?",
+  "cta": "Izohda yoz",
+  "sub": "Obuna bo'lishni unutma",
+  "say": "Qaysi biri hayron qoldirdi? Izohda yoz!"
+ }
+}
