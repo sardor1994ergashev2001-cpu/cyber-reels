@@ -9,3 +9,4 @@ Har yangi rolikdan oldin shu ro'yxatga qara, oxirgi 7 rolikda ishlatilmagan rang
 - 2026-12-11 14:00 — kulrang (konditsioner, ovozsiz)
 - 2026-12-11 18:00 — kok (ovoz berish firibgarligi, ovozsiz)
 - 2026-12-11 17:00 — feruza (pul tarixi, ovozsiz)
+- 2026-12-12 14:00 — osmon (powerbank, ovozsiz)

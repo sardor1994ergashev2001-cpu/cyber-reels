@@ -1,0 +1,54 @@
+{
+ "rubric": "Texnika qanday ishlaydi",
+ "theme": "osmon",
+ "seed": 1,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "POWERBANK",
+  "line2": "SIRI",
+  "pill": "Cho'ntakdagi elektr!",
+  "model3d": "powerbank",
+  "say": "Powerbank ichida nima bor va u qanday ishlaydi?"
+ },
+ "scenes": [
+  {
+   "big": "1-QADAM",
+   "name": "BATAREYALAR",
+   "desc": "Ichida litiy-ion\nelementlar turadi",
+   "chips": ["Litiy-ion", "Boshqaruv plata", "Ionlar"],
+   "model3d": "pb-ichki",
+   "dur": 6.5,
+   "say": "Ichida litiy-ion batareyalar va kichik boshqaruv platasi bor."
+  },
+  {
+   "big": "2-QADAM",
+   "name": "ZARYAD YIG'ADI",
+   "desc": "Rozetkadan tok kelib,\nionlar bir tomonga o'tadi",
+   "chips": ["Rozetka", "Kabel", "Chiroqlar yonadi"],
+   "model3d": "pb-zaryad",
+   "dur": 6.5,
+   "say": "Zaryadlaganda tok ionlarni bir tomonga yig'adi, energiya saqlanadi."
+  },
+  {
+   "big": "3-QADAM",
+   "name": "TELEFONGA",
+   "desc": "Ionlar qaytib, tok\ntelefonga oqib o'tadi",
+   "chips": ["Kabel ulang", "Tok oqadi", "Foiz o'sadi"],
+   "model3d": "pb-telefon",
+   "dur": 6.5,
+   "say": "Telefonga ulasangiz, ionlar qaytadi va tok telefonga o'tadi."
+  }
+ ],
+ "outro": {
+  "question": "Issiqda qoldirma!",
+  "cta": "Saqlab qo'y",
+  "sub": "Obuna bo'lishni unutma",
+  "say": "Maslahat: powerbankni issiq mashinada qoldirmang!",
+  "rows": [
+   ["Energiya saqlaydi", "litiy-ion", "#FFFFFF"],
+   ["Zaryad yig'adi", "rozetkadan", "#FFFFFF"],
+   ["Tok beradi", "telefonga", "#FFFFFF"]
+  ]
+ }
+}

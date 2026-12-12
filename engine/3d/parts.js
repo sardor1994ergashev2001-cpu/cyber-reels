@@ -90,3 +90,21 @@ export function coin(r=.5,c=0xe0a526,draw,th=.07,hole=0){const m=mat(c,.3,.9),g=
  return g}
 // qog'oz pul: draw(ctx,w,h) old tomoni; o.rotation bilan egiladi
 export function banknote(w=1.6,h=.75,c='#d9e6c9',draw){const g=new T.Group();const l=label(w,h,(x,W,H)=>{x.fillStyle=c;x.fillRect(0,0,W,H);draw&&draw(x,W,H)});l.material=new T.MeshStandardMaterial({map:l.material.map,roughness:.8,side:T.DoubleSide});g.add(l);g.face=l;return g}
+// ---- Powerbank (2026-12-12) ----
+// powerbank: old yuzi +z, USB porti tepada; o.level(0..1) chiroqlar; o.shell (korpus, shaffof qilish mumkin)
+export function powerbank(c=0x1f6fd6){const g=new T.Group(),sm=mat(c,.3,.25,{clearcoat:1,clearcoatRoughness:.15,transparent:true});
+ const sh=box(1.0,1.85,.34,.14,sm);g.add(sh);g.add(box(.94,1.79,.02,.08,mat(0x0e1a2e,.25,.3,{transparent:true}),0,0,.165));
+ const leds=[0,1,2,3].map(i=>{const l=mesh(new T.CylinderGeometry(.045,.045,.02,20),new T.MeshBasicMaterial({color:0x1d3a2a,toneMapped:false}),-.27+i*.18,-.6,.18);l.rotation.x=Math.PI/2;g.add(l);return l});
+ for(const x of[-.18,.18])g.add(box(.22,.06,.1,.02,mat(0x0b0d12,.6),x,.93,0));
+ const btn=cyl(.06,.04,steel(),.38,-.6,.17);g.add(btn);
+ const lg=label(.6,.22,text('POWER','#cfe3ff',.55),1);lg.position.set(0,.45,.18);g.add(lg);
+ g.level=k=>leds.forEach((l,i)=>l.material.color.setHex(k>i/4+.01?0x3dff8a:0x1d3a2a));g.shell=[sh,g.children[1]];g.leds=leds;g.level(0);return g}
+// litiy-ion element (18650): uzunligi y bo'ylab
+export function cell(c=0x2b9a4a){const g=new T.Group();const b=mesh(new T.CylinderGeometry(.16,.16,1.0,40),mat(c,.35,.1,{clearcoat:.8}));g.add(b);
+ for(const s of[-1,1])g.add(mesh(new T.CylinderGeometry(.155,.155,.04,40),steel(),0,s*.51,0));g.add(mesh(new T.CylinderGeometry(.06,.06,.04,20),steel(),0,.55,0));
+ const l=label(.3,.5,(x,w,h)=>{x.fillStyle='#fff';x.font='900 '+w*.32+'px Arial';x.textAlign='center';x.save();x.translate(w/2,h/2);x.rotate(-Math.PI/2);x.fillText('Li-ion',0,w*.1);x.restore()},1);l.position.z=.165;g.add(l);return g}
+// USB kabel: from->to (Vector3 massivlari), o.curve; o.flow(t) zarrachalar
+export function cable(pts,col=0x22262e,glow=0xffd84d,n=10){const cu=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p)));const g=grp(mesh(new T.TubeGeometry(cu,80,.045,14),mat(col,.45,.1)));
+ const pm=new T.MeshBasicMaterial({color:glow,toneMapped:false});const ps=[...Array(n)].map(()=>{const o=mesh(new T.SphereGeometry(.05,12,10),pm);g.add(o);return o});
+ for(const e of[0,1]){const p=cu.getPoint(e),q=cu.getTangent(e);const h=box(.14,.26,.09,.03,mat(0xdfe3e8,.3,.4),p.x,p.y,p.z);h.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),q.clone().multiplyScalar(e?1:-1));g.add(h)}
+ g.flow=(t,on=1)=>ps.forEach((o,i)=>{o.visible=on>0;o.position.copy(cu.getPoint((t*.45+i/n)%1))});g.curve=cu;return g}
