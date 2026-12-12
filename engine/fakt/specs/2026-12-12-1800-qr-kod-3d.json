@@ -1,0 +1,54 @@
+{
+ "rubric": "Kiberxavfsizlik",
+ "theme": "qizil",
+ "seed": 3,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "QR-KOD",
+  "line2": "TUZOG'I",
+  "pill": "Skanerlashdan oldin ko'r!",
+  "model3d": "qr-skaner",
+  "say": "QR-kodni skanerlab to'layapsizmi? Ehtiyot bo'ling!"
+ },
+ "scenes": [
+  {
+   "big": "1-QADAM",
+   "name": "SOXTA STIKER",
+   "desc": "Firibgar haqiqiy QR ustiga\no'z stikerini yopishtiradi",
+   "chips": ["To'lov stendi", "Parkovka", "Kafe stoli"],
+   "model3d": "qr-stiker",
+   "dur": 6.5,
+   "say": "Firibgar haqiqiy QR-kod ustiga o'z stikerini yopishtiradi."
+  },
+  {
+   "big": "2-QADAM",
+   "name": "SOXTA SAHIFA",
+   "desc": "Skanerlasangiz, karta va\nSMS kod so'raladi",
+   "chips": ["Karta raqami", "CVV kod", "SMS kod"],
+   "model3d": "qr-sahifa",
+   "dur": 6.5,
+   "say": "Skanerlasangiz, soxta sahifa karta raqami va SMS kodni so'raydi."
+  },
+  {
+   "big": "HIMOYA",
+   "name": "MANZILNI KO'R",
+   "desc": "Havolani o'qing, rasmiy\nilovadan to'lang",
+   "chips": ["Stikerni ko'ring", "Manzilni o'qing", "SMS kod bermang"],
+   "model3d": "qr-tekshir",
+   "dur": 6.5,
+   "say": "Havola manzilini o'qing, to'lovni rasmiy ilovadan qiling."
+  }
+ ],
+ "outro": {
+  "question": "SMS kodni hech kimga bermang!",
+  "cta": "Yaqinlarga ulash",
+  "sub": "Obuna bo'lishni unutma",
+  "say": "Esda tuting: SMS kodni hech kimga bermang!",
+  "rows": [
+   ["Stiker yopishganmi?", "qarab ko'ring", "#FFFFFF"],
+   ["Havola manzili", "o'qib chiqing", "#FFFFFF"],
+   ["SMS kod", "hech kimga", "#FFFFFF"]
+  ]
+ }
+}

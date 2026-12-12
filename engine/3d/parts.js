@@ -108,3 +108,12 @@ export function cable(pts,col=0x22262e,glow=0xffd84d,n=10){const cu=new T.Catmul
  const pm=new T.MeshBasicMaterial({color:glow,toneMapped:false});const ps=[...Array(n)].map(()=>{const o=mesh(new T.SphereGeometry(.05,12,10),pm);g.add(o);return o});
  for(const e of[0,1]){const p=cu.getPoint(e),q=cu.getTangent(e);const h=box(.14,.26,.09,.03,mat(0xdfe3e8,.3,.4),p.x,p.y,p.z);h.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),q.clone().multiplyScalar(e?1:-1));g.add(h)}
  g.flow=(t,on=1)=>ps.forEach((o,i)=>{o.visible=on>0;o.position.copy(cu.getPoint((t*.45+i/n)%1))});g.curve=cu;return g}
+// ---- QR-kod (2026-12-12) ----
+// qrDraw(seed)(ctx,w,h): 25x25 QR-ga o'xshash naqsh (haqiqiy havola emas)
+export const qrDraw=(seed=1,fg='#111',bg='#fff')=>(x,w,h)=>{const n=25,c=Math.min(w,h)/(n+2),ox=(w-c*n)/2,oy=(h-c*n)/2;x.fillStyle=bg;x.fillRect(0,0,w,h);let s=seed*9301+49297;const r=()=>(s=(s*9301+49297)%233280)/233280;x.fillStyle=fg;
+ const fin=(i,j)=>i<7&&j<7||i>=n-7&&j<7||i<7&&j>=n-7;for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(!fin(i,j)&&r()>.52)x.fillRect(ox+i*c,oy+j*c,c+.5,c+.5);
+ for(const[i,j]of[[0,0],[n-7,0],[0,n-7]]){x.fillRect(ox+i*c,oy+j*c,7*c,7*c);x.fillStyle=bg;x.fillRect(ox+(i+1)*c,oy+(j+1)*c,5*c,5*c);x.fillStyle=fg;x.fillRect(ox+(i+2)*c,oy+(j+2)*c,3*c,3*c)}};
+// to'lov taxtachasi (stend): yuzi +z; o.face label
+export function qrPlate(title='TO\'LOV',seed=1,col='#1e6fd9'){const g=new T.Group();g.add(box(1.25,1.65,.08,.05,mat(0xdfe4ea,.3,.7)));
+ const f=label(1.12,1.52,(x,w,h)=>{x.fillStyle=col;x.beginPath();x.roundRect(0,0,w,h,30);x.fill();x.fillStyle='#fff';x.font='900 '+w*.13+'px Arial';x.textAlign='center';x.fillText(title,w/2,h*.13);x.fillStyle='#fff';x.beginPath();x.roundRect(w*.1,h*.2,w*.8,w*.8,18);x.fill();x.save();x.translate(w*.13,h*.2+w*.03);qrDraw(seed)(x,w*.74,w*.74);x.restore();x.font='700 '+w*.07+'px Arial';x.fillText('Skanerlang',w/2,h*.93)});
+ f.position.z=.045;g.add(f);g.face=f;return g}

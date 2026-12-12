@@ -7,3 +7,4 @@
 - 2026-12-07 20:00 — Kuchli parol: 123456, bir xil parol, 12+ belgi, 2 bosqichli himoya [3D]
 - 2026-12-10 18:00 — Sun'iy intellekt soxta ovozi: "onang" qo'ng'irog'i, vahima, qayta terib tekshirish, oilaviy maxfiy so'z [3D, ovozsiz]
 - 2026-12-11 18:00 — "Ovoz ber" firibgarligi: tanishning o'g'irlangan akkauntidan havola, soxta kirish sahifasi kod so'raydi, akkaunt firibgarga o'tadi [3D, ovozsiz — ElevenLabs krediti tugagan]
+- 2026-12-12 18:00 — QR-kod firibgarligi: haqiqiy QR ustiga soxta stiker, soxta to'lov sahifasi karta/CVV/SMS kod so'raydi, havola manzilini o'qib rasmiy ilovadan to'lash [3D, ovozsiz]
