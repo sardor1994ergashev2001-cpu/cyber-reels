@@ -1,0 +1,11 @@
+// 2-qadam: motor tasma orqali barabanni u yoq-bu yoqqa aylantiradi, kiyim ag'anaydi
+export default({T,G,P})=>{const A=new T.Group();G.add(A);const d=P.drum(.62,1.0);A.add(d);d.position.y=.28;
+ const pul=P.grp(P.cyl(.55,.06,P.mat(0x8b939e,.3,.9)),P.cyl(.1,.14,P.steel()));for(let i=0;i<5;i++){const s=P.box(.95,.07,.04,.02,P.mat(0x707884,.3,.9));s.position.z=-.045;s.rotation.z=i*Math.PI/5;pul.add(s)}const mk=P.box(.4,.1,.03,.02,P.mat(0xffc928,.3,.2,{emissive:0xffa000,emissiveIntensity:.4}),.25,0,-.065);pul.add(mk);pul.position.z=-.56;d.spin.add(pul);
+ const mot=new T.Group();mot.position.set(0,-.72,-.56);A.add(mot);const mb=P.cyl(.26,.55,P.mat(0x2b3440,.35,.6));mb.position.z=.28;mot.add(mb);for(let i=0;i<8;i++){const f=P.box(.03,.58,.5,.01,P.mat(0x3d4856,.4,.6),0,0,.28);f.rotation.z=i*Math.PI/8;mot.add(f)}
+ const mp=P.grp(P.cyl(.13,.08,P.steel()),P.box(.2,.05,.03,.01,P.mat(0xffc928,.3,.2),.06,0,-.05));mot.add(mp);const cu=P.cyl(.2,.3,P.mat(0xc8742c,.35,.9));cu.position.z=.62;mot.add(cu);
+ const bm=P.mat(0x15171b,.7);const yT=.28,yB=-.72,a=Math.asin((.55-.13)/(yT-yB));for(const s of[-1,1]){const x1=s*.55*Math.cos(a),x2=s*.13*Math.cos(a),y1=yT+.55*Math.sin(a)*0,yy1=yT-.55*Math.sin(a)*0;const L=Math.hypot(x1-x2,yT-yB);const b=P.box(.04,L,.05,.01,bm);b.position.set((x1+x2)/2,(yT+yB)/2,-.56);b.rotation.z=Math.atan2(x1-x2,yT-yB)*-1;A.add(b)}
+ const cs=[0xe8443a,0x2f7fe0,0xf2c230,0x3cbf6a,0xff8fb1].map(c=>{const o=P.cloth(c);o.scale.setScalar(1.3);d.add(o);return o});
+ const arr=P.label(.8,.3,P.text('⟲  ⟳','#ffd23d',.9),1);arr.position.set(-.1,1.12,.3);G.add(arr);const ml=P.label(.75,.24,(x,w,h)=>{x.fillStyle='rgba(10,14,20,.85)';x.beginPath();x.roundRect(4,4,w-8,h-8,h/2-4);x.fill();x.fillStyle='#ffd23d';x.font='900 '+h*.55+'px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText('MOTOR',w/2,h/2+3)},1);ml.position.set(-.95,-.75,.4);G.add(ml);
+ return t=>{const u=t%6,ang=1.6*Math.sin(t*1.7);d.spin.rotation.z=ang;mp.rotation.z=ang*.55/.13;
+  cs.forEach((o,i)=>{const b=ang*.8+i*1.26,r=.36;o.position.set(Math.cos(b-1.57)*r*.9,Math.min(.1,Math.sin(b-1.57)*r)+.05*Math.sin(t*3+i),-.3+.15*i);o.rotation.set(t+i,t*.7+i,i)});
+  A.rotation.set(.15,Math.PI+.6+.12*Math.sin(t*.5),0);A.position.set(.05,.0,0);A.scale.setScalar(.95)}}

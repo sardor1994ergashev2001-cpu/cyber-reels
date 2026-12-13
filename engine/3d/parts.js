@@ -44,7 +44,7 @@ export function woodWheel(r=.6){const g=new T.Group(),w=wood();g.add(cyl(r,.16,w
  g.add(cyl(r*.2,.3,wood(0x5a3518),0,0,0));for(let i=0;i<6;i++){const a=i*Math.PI/3;g.add(cyl(.025,.32,dark(),Math.cos(a)*r*.12,Math.sin(a)*r*.12,0))}return g}
 // lampochka: o.on(0..1)
 export function bulb(){const g=new T.Group();const pts=[[.2,-.18],[.2,-.02],[.27,.14],[.46,.36],[.56,.6],[.52,.84],[.38,1.0],[.2,1.08],[.001,1.1]].map(([x,y])=>new T.Vector2(x,y));
- const gm=new T.MeshPhysicalMaterial({color:0xfff6dd,roughness:.04,transparent:true,opacity:.22,clearcoat:1,depthWrite:false,side:T.DoubleSide,emissive:0xffb63a,emissiveIntensity:0});
+ const gm=new T.MeshPhysicalMaterial({color:0xfff6dd,roughness:.04,transparent:true,opacity:.12,clearcoat:1,depthWrite:false,side:T.DoubleSide,emissive:0xffb63a,emissiveIntensity:0});
  const glass=mesh(new T.LatheGeometry(pts,64),gm);
  const base=new T.Group();base.add(vcyl(.21,.21,.36,mat(0xd6dbe2,.22,.95),0,-.36,0));for(let i=0;i<5;i++){const o=mesh(new T.TorusGeometry(.212,.022,12,48),mat(0xd6dbe2,.22,.95),0,-.24-i*.065,0);o.rotation.x=Math.PI/2;base.add(o)}
  base.add(vcyl(.17,.08,.08,dark(),0,-.58,0),vcyl(.05,.05,.04,gold(),0,-.63,0));
@@ -150,3 +150,45 @@ export function tomato(s=1,c=0xe0261b){const geo=new T.SphereGeometry(.5,64,48);
  const g=grp(new T.Mesh(geo,mat(c,.2,0,{clearcoat:1,clearcoatRoughness:.1})));const lm=mat(0x2f7d24,.55,0,{side:T.DoubleSide});
  for(let i=0;i<6;i++){const a=i/6*Math.PI*2;const lf=new T.Mesh(new T.ConeGeometry(.06,.32,6),lm);lf.scale.z=.22;lf.position.set(Math.cos(a)*.13,.37,Math.sin(a)*.13);lf.rotation.set(Math.sin(a)*1.45,0,-Math.cos(a)*1.45);lf.rotateY(a);g.add(lf)}
  g.add(vcyl(.03,.035,.16,mat(0x3a7a22,.6),0,.45,0));g.scale.setScalar(s);return g}
+// ---- Kir yuvish mashinasi (2026-12-13) ----
+// teshikli po'lat baraban: o'qi z bo'ylab, old tomoni ochiq. g.spin = aylanadigan qism
+export function drum(r=.52,d=.85){const g=new T.Group(),sp=new T.Group();g.add(sp);g.spin=sp;
+ const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');x.fillStyle='#b9c1cb';x.fillRect(0,0,512,256);x.fillStyle='#2a3038';for(let i=0;i<24;i++)for(let j=0;j<10;j++){x.beginPath();x.arc(10+i*21.3+(j%2)*10,13+j*25,5,0,7);x.fill()}
+ const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(2,1);
+ const wm=new T.MeshPhysicalMaterial({map:tx,roughness:.3,metalness:.85,side:T.DoubleSide});const w=mesh(new T.CylinderGeometry(r,r,d,64,1,true),wm);w.rotation.x=Math.PI/2;sp.add(w);
+ const bk=mesh(new T.CircleGeometry(r,64),mat(0x9aa3ad,.3,.9,{side:T.DoubleSide}),0,0,-d/2);sp.add(bk);
+ const lip=mesh(new T.TorusGeometry(r,.035,14,64),steel(),0,0,d/2);sp.add(lip);
+ for(let i=0;i<3;i++){const a=i*Math.PI*2/3,l=box(.12,.16,d*.9,.04,steel());l.position.set(Math.cos(a)*(r-.07),Math.sin(a)*(r-.07),0);l.rotation.z=a+Math.PI/2;sp.add(l)}
+ return g}
+// old tomondan yuklanadigan kir mashina: g.drum, g.door, g.water(k 0..1), g.screen
+export function washer(){const g=new T.Group(),wh=mat(0xf4f6f9,.3,0,{clearcoat:.8,clearcoatRoughness:.2});
+ const W=1.5,H=1.85,D=1.1,rr=.1,s=new T.Shape();s.moveTo(-W/2+rr,-H/2);s.lineTo(W/2-rr,-H/2);s.quadraticCurveTo(W/2,-H/2,W/2,-H/2+rr);s.lineTo(W/2,H/2-rr);s.quadraticCurveTo(W/2,H/2,W/2-rr,H/2);s.lineTo(-W/2+rr,H/2);s.quadraticCurveTo(-W/2,H/2,-W/2,H/2-rr);s.lineTo(-W/2,-H/2+rr);s.quadraticCurveTo(-W/2,-H/2,-W/2+rr,-H/2);
+ const cy=-.15,hole=new T.Path();hole.absarc(0,cy,.56,0,Math.PI*2,true);s.holes.push(hole);
+ const body=mesh(new T.ExtrudeGeometry(s,{depth:D,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:4,curveSegments:64}),wh,0,0,-D/2);g.add(body);
+ g.add(mesh(new T.CircleGeometry(.6,64),mat(0x1a1e25,.6),0,cy,-D/2+.01));
+ const dr=drum(.53,.9);dr.position.set(0,cy,-.02);g.add(dr);g.drum=dr;
+ // suv: old tekislikdagi segment
+ const wm=new T.MeshPhysicalMaterial({color:0x3aa7ff,roughness:.1,transparent:true,opacity:.55,side:T.DoubleSide});const wa=mesh(new T.BufferGeometry(),wm,0,cy,.38);g.add(wa);
+ g.water=k=>{wa.visible=k>.01;if(!wa.visible)return;const r=.52,y=-r+2*r*Math.min(.98,k),a=Math.asin(y/r);const sh=new T.Shape();sh.absarc(0,0,r,-Math.PI-a,a,false);sh.lineTo(-Math.cos(a)*r,y);wa.geometry.dispose();wa.geometry=new T.ShapeGeometry(sh,48)};
+ // eshik
+ const door=new T.Group();door.position.set(-.58,cy,D/2+.06);const dd=new T.Group();dd.position.x=.58;door.add(dd);
+ dd.add(mesh(new T.TorusGeometry(.55,.075,24,80),mat(0xd6dce3,.2,.9)));dd.add(mesh(new T.TorusGeometry(.47,.03,16,80),dark()));
+ dd.add(mesh(new T.SphereGeometry(.48,48,24,0,Math.PI*2,0,.55),new T.MeshPhysicalMaterial({color:0xbfe3ff,roughness:.05,transmission:.0,transparent:true,opacity:.12,clearcoat:1,depthWrite:false}),0,0,-.38));
+ dd.children[2].rotation.x=Math.PI/2;dd.add(box(.1,.3,.1,.03,mat(0xd6dce3,.2,.9),.6,0,.02));g.add(door);g.door=door;
+ // panel
+ const pz=D/2+.035;g.add(box(1.4,.36,.03,.02,mat(0xe3e8ee,.3),0,.68,pz));
+ const kn=cyl(.13,.1,steel(),-.45,.68,pz+.05);g.add(kn);g.knob=kn;g.add(box(.1,.04,.02,.01,dark(),-.45,.75,pz+.11));
+ const scr=label(.5,.2,text('40°  1:20','#7dffb0',.6),1);scr.position.set(.22,.68,pz+.02);g.add(scr);g.screen=scr;
+ const sl=box(.3,.16,.03,.02,mat(0xd9dee5,.3),.58,.82,pz);g.add(sl);
+ for(const x of[-.55,.55])g.add(box(.18,.06,.3,.02,dark(),x,-H/2-.03,.2));
+ return g}
+// kiyim bo'lagi (yumshoq)
+export function cloth(c){const geo=new T.IcosahedronGeometry(.13,3),p=geo.attributes.position,v=new T.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);v.multiply(new T.Vector3(1.4,.7,1)).multiplyScalar(1+.15*Math.sin(v.x*20+v.y*13));p.setXYZ(i,v.x,v.y,v.z)}geo.computeVertexNormals();return mesh(geo,mat(c,.85,0,{sheen:1,sheenColor:new T.Color(0xffffff)}))}
+// ---- Wi-Fi (2026-12-13) ----
+// Wi-Fi belgisi: 3 yoy + nuqta; g.pulse(t) yoylar navbat bilan yonadi
+export function wifiSign(c=0x39d0ff){const g=new T.Group(),ms=[];for(let i=0;i<3;i++){const m=new T.MeshBasicMaterial({color:c,transparent:true,toneMapped:false});const a=mesh(new T.TorusGeometry(.22+i*.2,.05,14,48,Math.PI/2),m);a.rotation.z=Math.PI/4;g.add(a);ms.push(m)}
+ const dm=new T.MeshBasicMaterial({color:c,toneMapped:false});g.add(mesh(new T.SphereGeometry(.07,20,14),dm));g.pulse=t=>ms.forEach((m,i)=>m.opacity=.25+.75*Math.max(0,Math.sin(t*4-i*.9)));return g}
+// ma'lumot paketi: yozuvli kubik
+export function packet(s,bg='#ffd23d',fg='#111'){const g=grp(box(.5,.3,.12,.04,mat(0xf3f5f8,.35)));const l=label(.46,.26,(x,w,h)=>{x.fillStyle=bg;x.beginPath();x.roundRect(0,0,w,h,20);x.fill();x.fillStyle=fg;x.font='900 '+h*.45+'px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(s,w/2,h/2+2)},1);l.position.z=.065;g.add(l);return g}
+// yumaloq yorliq (tag)
+export const pill=(s,w=1,h=.3,col='#ffd23d',bg='rgba(10,14,20,.88)')=>label(w,h,(x,W,H)=>{x.fillStyle=bg;x.beginPath();x.roundRect(4,4,W-8,H-8,H/2-4);x.fill();x.fillStyle=col;x.font='900 '+H*.5+'px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(s,W/2,H/2+3)},1);

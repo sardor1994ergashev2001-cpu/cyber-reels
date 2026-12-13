@@ -1,0 +1,54 @@
+{
+ "rubric": "Texnika qanday ishlaydi",
+ "theme": "pushti",
+ "seed": 2,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "KIR MASHINA",
+  "line2": "SIRI",
+  "pill": "Qanday yuvadi?",
+  "model3d": "kir-mashina",
+  "say": "Kir yuvish mashinasi ichida nima bo'ladi?"
+ },
+ "scenes": [
+  {
+   "big": "1-QADAM",
+   "name": "SUV KIRADI",
+   "desc": "Klapan ochilib, barabanga\nsuv to'ladi",
+   "chips": ["Suv klapani", "Kukun eriydi", "Suv isiydi"],
+   "model3d": "kir-suv",
+   "dur": 6.5,
+   "say": "Avval klapan ochiladi va barabanga suv to'ladi, suv isiydi."
+  },
+  {
+   "big": "2-QADAM",
+   "name": "AYLANADI",
+   "desc": "Motor barabanni goh u,\ngoh bu tomonga buradi",
+   "chips": ["Motor", "Tasma", "Kiyim ag'anaydi"],
+   "model3d": "kir-motor",
+   "dur": 6.5,
+   "say": "Motor barabanni u yoq-bu yoqqa aylantiradi, kiyim ag'anab yuviladi."
+  },
+  {
+   "big": "3-QADAM",
+   "name": "SIQADI",
+   "desc": "Tez aylanishda suv\nteshiklardan otiladi",
+   "chips": ["Markazdan qochma", "Teshiklar", "Nasos"],
+   "model3d": "kir-siqish",
+   "dur": 6.5,
+   "say": "Oxirida baraban juda tez aylanadi va suv teshiklardan otilib chiqadi."
+  }
+ ],
+ "outro": {
+  "question": "Barabanni to'ldirib yuborma!",
+  "cta": "Saqlab qo'y",
+  "sub": "Obuna bo'lishni unutma",
+  "say": "Maslahat: barabanga kiyimni haddan tashqari to'ldirmang!",
+  "rows": [
+   ["Suv to'ladi", "klapan", "#FFFFFF"],
+   ["Aylantiradi", "motor", "#FFFFFF"],
+   ["Siqadi", "tez aylanish", "#FFFFFF"]
+  ]
+ }
+}

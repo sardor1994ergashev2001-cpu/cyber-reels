@@ -1,0 +1,54 @@
+{
+ "rubric": "Kiberxavfsizlik",
+ "theme": "qora-oltin",
+ "seed": 0,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "BEPUL WI-FI",
+  "line2": "XAVFI",
+  "pill": "Kafeda ulanmang!",
+  "model3d": "wifi-ochiq",
+  "say": "Kafedagi bepul Wi-Fi xavfli bo'lishi mumkin!"
+ },
+ "scenes": [
+  {
+   "big": "1-QADAM",
+   "name": "PAROLSIZ",
+   "desc": "Ochiq tarmoqda ma'lumot\nhimoyasiz uchadi",
+   "chips": ["Parol yo'q", "Hamma ulanadi", "Shifrlanmagan"],
+   "model3d": "wifi-tutish",
+   "dur": 6.5,
+   "say": "Parolsiz tarmoqda firibgar sizning ma'lumotlaringizni tutib olishi mumkin."
+  },
+  {
+   "big": "2-QADAM",
+   "name": "SOXTA NUQTA",
+   "desc": "Firibgar xuddi shu nomli\nsoxta Wi-Fi ochadi",
+   "chips": ["Kafe_WiFi", "Bir xil nom", "Ulandingiz"],
+   "model3d": "wifi-egizak",
+   "dur": 6.5,
+   "say": "Firibgar kafe nomi bilan soxta Wi-Fi ochadi, siz bilmay ulanasiz."
+  },
+  {
+   "big": "HIMOYA",
+   "name": "MOBIL INTERNET",
+   "desc": "Bank ilovasini faqat\nmobil internetda oching",
+   "chips": ["4G / 5G", "Avto-ulanish o'chiq", "VPN"],
+   "model3d": "wifi-himoya",
+   "dur": 6.5,
+   "say": "Bank ilovasini faqat mobil internetda oching, avto-ulanishni o'chiring."
+  }
+ ],
+ "outro": {
+  "question": "Ochiq Wi-Fi'da bank yo'q!",
+  "cta": "Yaqinlarga ulash",
+  "sub": "Obuna bo'lishni unutma",
+  "say": "Esda tuting: ochiq Wi-Fi da bank ilovasini ochmang!",
+  "rows": [
+   ["Parolsiz tarmoq", "ehtiyot bo'l", "#FFFFFF"],
+   ["Nomi bir xil", "soxta bo'lishi mumkin", "#FFFFFF"],
+   ["Bank ilovasi", "mobil internetda", "#FFFFFF"]
+  ]
+ }
+}

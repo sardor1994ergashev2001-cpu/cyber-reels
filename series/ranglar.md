@@ -12,3 +12,4 @@ Har yangi rolikdan oldin shu ro'yxatga qara, oxirgi 7 rolikda ishlatilmagan rang
 - 2026-12-12 14:00 — osmon (powerbank, ovozsiz)
 - 2026-12-12 18:00 — qizil (QR-kod firibgarligi, ovozsiz)
 - 2026-12-12 17:00 — binafsha (ovqat sirlari, ovozsiz)
+- 2026-12-13 14:00 — pushti (kir yuvish mashinasi, ovozsiz)
