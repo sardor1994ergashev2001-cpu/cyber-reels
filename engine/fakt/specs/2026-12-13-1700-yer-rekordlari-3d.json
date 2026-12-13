@@ -1,0 +1,92 @@
+{
+ "rubric": "Qiziqarli ma'lumotlar",
+ "theme": "toq-sariq",
+ "seed": 1,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "YERNING",
+  "line2": "5 REKORDI",
+  "pill": "Bilasizmi?",
+  "model3d": "yer-rekord",
+  "say": "Yer sayyorasining beshta rekordi!"
+ },
+ "scenes": [
+  {
+   "big": "8 849 m",
+   "name": "EVEREST",
+   "desc": "Yer yuzidagi eng baland\ncho'qqi — Himolayda",
+   "chips": [
+    "8 848,86 m",
+    "2020-yil o'lchov",
+    "Nepal va Xitoy"
+   ],
+   "model3d": "everest",
+   "dur": 6.5,
+   "say": "Everest — sakkiz ming sakkiz yuz qirq to'qqiz metr.",
+   "watermark": "8849"
+  },
+  {
+   "big": "10 935 m",
+   "name": "MARIANA",
+   "desc": "Okeanning eng chuqur joyi\n— Challenjer chuqurligi",
+   "chips": [
+    "Tinch okeani",
+    "Everest sig'adi",
+    "Deyarli 11 km"
+   ],
+   "model3d": "mariana",
+   "dur": 6.5,
+   "say": "Mariana botig'iga Everestni tushirsangiz ham, suv ostida qoladi.",
+   "watermark": "10935"
+  },
+  {
+   "big": "20%",
+   "name": "BAYKAL",
+   "desc": "Dunyodagi muzlamagan\nchuchuk suvning 20% i",
+   "chips": [
+    "Eng chuqur ko'l",
+    "25 mln yosh",
+    "Rossiya"
+   ],
+   "model3d": "baikal",
+   "dur": 6.5,
+   "say": "Baykal ko'lida dunyo chuchuk suvining beshdan biri bor.",
+   "watermark": "20%"
+  },
+  {
+   "big": "979 m",
+   "name": "ANXEL",
+   "desc": "Dunyodagi eng baland\nsharshara — Venesuelada",
+   "chips": [
+    "Venesuela",
+    "807 m bir sakrash",
+    "Kanayma bog'i"
+   ],
+   "model3d": "anxel",
+   "dur": 6.5,
+   "say": "Anxel sharsharasi — to'qqiz yuz yetmish to'qqiz metr.",
+   "watermark": "979"
+  },
+  {
+   "big": "-89,2°C",
+   "name": "VOSTOK",
+   "desc": "Yerdagi eng past harorat\n21-iyul 1983, Antarktida",
+   "chips": [
+    "WMO tasdiqlagan",
+    "Antarktida",
+    "1983-yil"
+   ],
+   "model3d": "vostok",
+   "dur": 6.5,
+   "say": "Eng past harorat — minus sakson to'qqiz daraja.",
+   "watermark": "-89"
+  }
+ ],
+ "outro": {
+  "question": "Qaysi biri hayratlantirdi?",
+  "cta": "Izohda yoz",
+  "sub": "Obuna bo'lishni unutma",
+  "say": "Qaysi biri hayron qoldirdi? Izohda yoz!"
+ }
+}

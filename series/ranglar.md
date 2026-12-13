@@ -14,3 +14,4 @@ Har yangi rolikdan oldin shu ro'yxatga qara, oxirgi 7 rolikda ishlatilmagan rang
 - 2026-12-12 17:00 — binafsha (ovqat sirlari, ovozsiz)
 - 2026-12-13 14:00 — pushti (kir yuvish mashinasi, ovozsiz)
 - 2026-12-13 18:00 — qora-oltin (ochiq Wi-Fi, ovozsiz)
+- 2026-12-13 17:00 — toq-sariq (Yerning 5 rekordi, ovozsiz)
