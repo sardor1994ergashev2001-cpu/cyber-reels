@@ -8,7 +8,7 @@ export default({T,G,P})=>{const dr=(x,w,h)=>{const g=x.createLinearGradient(0,0,
  hk.position.set(0,-.92,.1);hk.scale.setScalar(.55);hk.rotation.set(.35,0,0);G.add(hk);
  const pk=['PAROL','KARTA','SMS'].map((s,i)=>{const o=P.packet(s);o.scale.setScalar(.8);o.u=i/3;G.add(o);return o});
  const gm=new T.MeshBasicMaterial({color:0xff3b30,transparent:true,opacity:.55,toneMapped:false});const beam=P.mesh(new T.CylinderGeometry(.02,.06,1,12),gm);G.add(beam);
- const thf=P.pill('FIRIBGAR',.9,.26,'#ff5a4f');thf.position.set(.95,-.98,.5);G.add(thf);
+ const thf=P.pill('FIRIBGAR',.9,.26,'#ff5a4f');thf.position.set(1.05,-.72,.5);G.add(thf);
  return t=>{let best=null;pk.forEach(o=>{const k=(o.u+t*.22)%1;o.position.set(-1.0+2.1*k,.5+.3*Math.sin(k*Math.PI),.3);o.rotation.y=.2*Math.sin(t*2+o.u*6);if(Math.abs(k-.5)<.2)best=o});
   beam.visible=!!best;if(best){const a=new T.Vector3(0,-.6,.2),b=best.position.clone(),d=b.clone().sub(a);beam.position.copy(a.clone().add(b).multiplyScalar(.5));beam.scale.set(1,d.length(),1);beam.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());gm.opacity=.4+.3*Math.sin(t*20)}
   r.leds.forEach((l,i)=>l.visible=Math.sin(t*9+i*2)>-.3)}}
