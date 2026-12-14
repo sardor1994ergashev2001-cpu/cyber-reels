@@ -16,3 +16,4 @@ Har yangi rolikdan oldin shu ro'yxatga qara, oxirgi 7 rolikda ishlatilmagan rang
 - 2026-12-13 18:00 — qora-oltin (ochiq Wi-Fi, ovozsiz)
 - 2026-12-13 17:00 — toq-sariq (Yerning 5 rekordi, ovozsiz)
 - 2026-12-14 14:00 — krem (quyosh paneli, ovozsiz)
+- 2026-12-14 18:00 — yashil (telefon yo'qolsa, ovozsiz)

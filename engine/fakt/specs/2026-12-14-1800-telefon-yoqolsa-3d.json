@@ -1,0 +1,49 @@
+{
+ "rubric": "Kiberxavfsizlik",
+ "theme": "yashil",
+ "seed": 3,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "TELEFON",
+  "line2": "YO'QOLSA",
+  "pill": "Birinchi 3 qadam",
+  "model3d": "tel-yoqol"
+ },
+ "scenes": [
+  {
+   "big": "1-QADAM",
+   "name": "QULFLANG",
+   "desc": "\"Qurilmani topish\" orqali\ntelefonni masofadan qulflang",
+   "chips": ["Xaritada ko'ring", "Qulflash", "Ma'lumotni o'chirish"],
+   "model3d": "tel-topish",
+   "dur": 6.5
+  },
+  {
+   "big": "2-QADAM",
+   "name": "SIM BLOK",
+   "desc": "Operatorga qo'ng'iroq qilib\nSIM kartani bloklating",
+   "chips": ["Operator", "SMS kodlar", "Raqamni tiklash"],
+   "model3d": "sim-blok",
+   "dur": 6.5
+  },
+  {
+   "big": "3-QADAM",
+   "name": "KARTA BLOK",
+   "desc": "Bank kartani bloklang,\nparollarni almashtiring",
+   "chips": ["Bank ilovasi", "Yangi parol", "Telegram seanslar"],
+   "model3d": "karta-blok",
+   "dur": 6.5
+  }
+ ],
+ "outro": {
+  "question": "Hozirdan \"Topish\"ni yoqing!",
+  "cta": "Yaqinlarga ulash",
+  "sub": "Obuna bo'lishni unutma",
+  "rows": [
+   ["Qulflang", "masofadan", "#FFFFFF"],
+   ["SIM blok", "operator orqali", "#FFFFFF"],
+   ["Karta blok", "parollarni almashtiring", "#FFFFFF"]
+  ]
+ }
+}
