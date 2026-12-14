@@ -1,0 +1,49 @@
+{
+ "rubric": "Texnika qanday ishlaydi",
+ "theme": "krem",
+ "seed": 1,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "QUYOSH",
+  "line2": "PANELI",
+  "pill": "Nurdan tok qanday?",
+  "model3d": "quyosh-panel"
+ },
+ "scenes": [
+  {
+   "big": "1-QADAM",
+   "name": "NUR TUSHADI",
+   "desc": "Nur zarrasi kremniyga\nurilib elektron uradi",
+   "chips": ["Foton", "Kremniy", "Elektron"],
+   "model3d": "quyosh-foton",
+   "dur": 6.5
+  },
+  {
+   "big": "2-QADAM",
+   "name": "TOK HOSIL",
+   "desc": "Elektronlar simdan oqib\ndoimiy tok beradi",
+   "chips": ["Doimiy tok", "DC", "Kuchlanish"],
+   "model3d": "quyosh-tok",
+   "dur": 6.5
+  },
+  {
+   "big": "3-QADAM",
+   "name": "INVERTER",
+   "desc": "Doimiy tokni uydagi\n220 V tokka aylantiradi",
+   "chips": ["DC → AC", "220 V", "Uyda chiroq"],
+   "model3d": "quyosh-inverter",
+   "dur": 6.5
+  }
+ ],
+ "outro": {
+  "question": "Panelni changdan tozala!",
+  "cta": "Saqlab qo'y",
+  "sub": "Obuna bo'lishni unutma",
+  "rows": [
+   ["Nur tushadi", "kremniy", "#3A2208"],
+   ["Tok hosil", "doimiy tok", "#3A2208"],
+   ["Uyga beradi", "inverter", "#3A2208"]
+  ]
+ }
+}

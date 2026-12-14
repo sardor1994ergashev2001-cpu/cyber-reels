@@ -192,3 +192,21 @@ export function wifiSign(c=0x39d0ff){const g=new T.Group(),ms=[];for(let i=0;i<3
 export function packet(s,bg='#ffd23d',fg='#111'){const g=grp(box(.5,.3,.12,.04,mat(0xf3f5f8,.35)));const l=label(.46,.26,(x,w,h)=>{x.fillStyle=bg;x.beginPath();x.roundRect(0,0,w,h,20);x.fill();x.fillStyle=fg;x.font='900 '+h*.45+'px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(s,w/2,h/2+2)},1);l.position.z=.065;g.add(l);return g}
 // yumaloq yorliq (tag)
 export const pill=(s,w=1,h=.3,col='#ffd23d',bg='rgba(10,14,20,.88)')=>label(w,h,(x,W,H)=>{x.fillStyle=bg;x.beginPath();x.roundRect(4,4,W-8,H-8,H/2-4);x.fill();x.fillStyle=col;x.font='900 '+H*.5+'px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(s,W/2,H/2+3)},1);
+// ---- Quyosh paneli (2026-12-14) ----
+// solarPanel(cols,rows): alyumin ramka, shisha ostida ko'k kremniy elementlar; o.glow(k) — nurda yaltiraydi
+export function solarPanel(cols=6,rows=4){const g=new T.Group(),w=cols*.3+.1,h=rows*.3+.1;g.add(box(w+.08,h+.08,.08,.025,mat(0xc9d0d8,.28,.9)));
+ const cm=label(w,h,(x,W,H)=>{x.fillStyle='#d9dee5';x.fillRect(0,0,W,H);const cw=(W-12)/cols,ch=(H-12)/rows;for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){const X=6+i*cw+3,Y=6+j*ch+3,gr=x.createLinearGradient(X,Y,X+cw,Y+ch);gr.addColorStop(0,'#1d3f8f');gr.addColorStop(.5,'#132c6b');gr.addColorStop(1,'#0c1f52');x.fillStyle=gr;x.fillRect(X,Y,cw-6,ch-6);
+  x.strokeStyle='rgba(200,215,240,.55)';x.lineWidth=1.2;for(let k=1;k<4;k++){x.beginPath();x.moveTo(X+k*(cw-6)/4,Y);x.lineTo(X+k*(cw-6)/4,Y+ch-6);x.stroke()}x.lineWidth=2.5;x.beginPath();x.moveTo(X,Y+(ch-6)/2);x.lineTo(X+cw-6,Y+(ch-6)/2);x.stroke()}});
+ cm.material=new T.MeshPhysicalMaterial({map:cm.material.map,roughness:.18,metalness:.3,clearcoat:1,clearcoatRoughness:.05,emissive:0x2a5cff,emissiveIntensity:0});cm.position.z=.045;g.add(cm);
+ const lg=mat(0x9aa3ad,.35,.8);const l1=box(.06,.9,.06,.02,lg,-w*.35,-.45,-.35),l2=box(.06,.9,.06,.02,lg,w*.35,-.45,-.35);l1.rotation.x=l2.rotation.x=-.5;g.add(l1,l2);
+ g.glow=k=>{cm.material.emissiveIntensity=.35*k};g.W=w;g.H=h;return g}
+// SIM karta: kesilgan burchak, oltin kontaktlar
+export function simCard(c=0xf3f5f8){const s=new T.Shape(),w=.62,h=.82,cc=.16;s.moveTo(-w/2,-h/2);s.lineTo(w/2,-h/2);s.lineTo(w/2,h/2-cc);s.lineTo(w/2-cc,h/2);s.lineTo(-w/2,h/2);s.closePath();
+ const g=grp(mesh(new T.ExtrudeGeometry(s,{depth:.03,bevelEnabled:true,bevelSize:.012,bevelThickness:.01,bevelSegments:3}),mat(c,.3,0,{clearcoat:.8})));
+ const ct=label(.36,.3,(x,W,H)=>{const gr=x.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#f6d36b');gr.addColorStop(1,'#b8851f');x.fillStyle=gr;x.beginPath();x.roundRect(0,0,W,H,30);x.fill();x.strokeStyle='#7a5512';x.lineWidth=6;x.beginPath();x.moveTo(W/2,0);x.lineTo(W/2,H);x.moveTo(0,H/3);x.lineTo(W*.4,H/3);x.moveTo(0,H*2/3);x.lineTo(W*.4,H*2/3);x.moveTo(W*.6,H/3);x.lineTo(W,H/3);x.moveTo(W*.6,H*2/3);x.lineTo(W,H*2/3);x.stroke()});
+ ct.material=new T.MeshPhysicalMaterial({map:ct.material.map,roughness:.25,metalness:.8});ct.position.set(0,-.08,.045);g.add(ct);return g}
+// uy: devor, tom, deraza (o.light(k) — derazada chiroq yonadi)
+export function house(){const g=new T.Group();g.add(box(1.1,.75,.8,.03,mat(0xf1e6d2,.6),0,0,0));const rs=new T.Shape();rs.moveTo(-.68,0);rs.lineTo(0,.5);rs.lineTo(.68,0);rs.closePath();
+ const rf=mesh(new T.ExtrudeGeometry(rs,{depth:.9,bevelEnabled:false}),mat(0xb5432c,.55),0,.37,-.45);g.add(rf);g.add(box(.24,.42,.03,.01,mat(0x7a4a22,.6),-.25,-.16,.41));
+ const wm=new T.MeshStandardMaterial({color:0x2b3442,emissive:0xffc85a,emissiveIntensity:0});const wi=box(.28,.24,.03,.01,wm,.22,.05,.41);g.add(wi,box(.32,.03,.04,.01,mat(0xffffff,.5),.22,.05,.42),box(.03,.28,.04,.01,mat(0xffffff,.5),.22,.05,.42));
+ g.light=k=>{wm.emissiveIntensity=4*k;wm.emissive.setHex(0xffb020);wm.color.setRGB(.17+.83*k,.2+.7*k,.26+.2*k)};return g}
