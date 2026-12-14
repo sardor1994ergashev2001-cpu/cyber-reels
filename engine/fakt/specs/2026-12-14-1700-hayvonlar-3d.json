@@ -1,0 +1,72 @@
+{
+ "rubric": "Qiziqarli ma'lumotlar",
+ "theme": "yalpiz",
+ "seed": 2,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "HAYVONLAR",
+  "line2": "5 REKORDI",
+  "pill": "Bilasizmi?",
+  "model3d": "hayvon-hook",
+  "say": "Hayvonot olamining beshta rekordi!"
+ },
+ "scenes": [
+  {
+   "big": "110 km/soat",
+   "name": "GEPARD",
+   "desc": "Quruqlikdagi eng tez\nhayvon — 100–110 km/soat",
+   "chips": ["Eng tez yuguruvchi", "2,5 s da 0→72", "Afrika"],
+   "model3d": "gepard",
+   "dur": 6.5,
+   "say": "Gepard soatiga yuz o'n kilometrgacha yuguradi.",
+   "watermark": "110"
+  },
+  {
+   "big": "320 km/soat",
+   "name": "LOCHIN",
+   "desc": "Pastga sho'ng'iganda —\nYerdagi eng tez jonzot",
+   "chips": ["Sho'ng'ish tezligi", "Qanotini yig'adi", "Ov paytida"],
+   "model3d": "lochin",
+   "dur": 6.5,
+   "say": "Lochin sho'ng'iganda soatiga uch yuz yigirma kilometrga yetadi.",
+   "watermark": "320"
+  },
+  {
+   "big": "33 m",
+   "name": "KO'K KIT",
+   "desc": "Yer tarixidagi eng katta\nhayvon — 150 tonnagacha",
+   "chips": ["Barcha davrlarda", "150 tonna", "Okeanlarda"],
+   "model3d": "kok-kit",
+   "dur": 6.5,
+   "say": "Ko'k kit — Yer tarixidagi eng katta hayvon.",
+   "watermark": "33"
+  },
+  {
+   "big": "5,8 m",
+   "name": "JIRAFA",
+   "desc": "Eng baland sutemizuvchi\n— oyog'i odamdan uzun",
+   "chips": ["4,3–5,8 m", "Oyog'i ~1,8 m", "Afrika"],
+   "model3d": "jirafa",
+   "dur": 6.5,
+   "say": "Jirafaning bo'yi besh metr sakson santimetrgacha boradi.",
+   "watermark": "5,8"
+  },
+  {
+   "big": "272+ yil",
+   "name": "AKULA",
+   "desc": "Grenlandiya akulasi —\neng uzoq yashovchi umurtqali",
+   "chips": ["~392 yil taxmin", "Yiliga 1 sm o'sadi", "Muzli okean"],
+   "model3d": "akula",
+   "dur": 6.5,
+   "say": "Grenlandiya akulasi kamida ikki yuz yetmish ikki yil yashaydi.",
+   "watermark": "272"
+  }
+ ],
+ "outro": {
+  "question": "Qaysi biri hayratlantirdi?",
+  "cta": "Izohda yoz",
+  "sub": "Obuna bo'lishni unutma",
+  "say": "Qaysi biri hayron qoldirdi? Izohda yoz!"
+ }
+}
