@@ -1,0 +1,72 @@
+{
+ "rubric": "Qiziqarli ma'lumotlar",
+ "theme": "feruza",
+ "seed": 3,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "MIYANGNING",
+  "line2": "5 TA SIRI",
+  "pill": "Bilasizmi?",
+  "model3d": "miya",
+  "say": "Miyangning beshta siri!"
+ },
+ "scenes": [
+  {
+   "big": "86 mlrd",
+   "name": "NEYRONLAR",
+   "desc": "Miyangda 86 milliardga\nyaqin nerv hujayrasi bor",
+   "chips": ["86 000 000 000", "Signal uzatadi", "O'zaro ulangan"],
+   "model3d": "miya-neyron",
+   "dur": 6.5,
+   "say": "Miyangda sakson olti milliardga yaqin neyron bor.",
+   "watermark": "86"
+  },
+  {
+   "big": "1,4 kg",
+   "name": "VAZNI",
+   "desc": "Katta odam miyasi\no'rtacha ~1,4 kg (3 funt)",
+   "chips": ["~3 funt", "Bosh suyagi ichida", "Eng murakkab a'zo"],
+   "model3d": "miya-tarozi",
+   "dur": 6.5,
+   "say": "Katta odam miyasi o'rtacha bir yarim kilogrammga yaqin.",
+   "watermark": "1,4"
+  },
+  {
+   "big": "430 km/soat",
+   "name": "SIGNAL TEZLIGI",
+   "desc": "Eng tez nerv tolasida\nsignal 430 km/soatgacha",
+   "chips": ["268 mil/soat", "Miyelin qobiq", "Orqa miya tolasi"],
+   "model3d": "miya-signal",
+   "dur": 6.5,
+   "say": "Eng tez nerv tolasida signal soatiga to'rt yuz o'ttiz kilometr yuguradi.",
+   "watermark": "430"
+  },
+  {
+   "big": "20 vatt",
+   "name": "QUVVATI",
+   "desc": "Miya kichik lampochkadek\n~20 vatt quvvat sarflaydi",
+   "chips": ["Kecha-kunduz", "Uxlaganda ham", "Juda tejamkor"],
+   "model3d": "miya-lampa",
+   "dur": 6.5,
+   "say": "Miya taxminan yigirma vatt quvvat sarflaydi — xuddi lampochkadek.",
+   "watermark": "20"
+  },
+  {
+   "big": "OG'RIQSIZ",
+   "name": "MIYA TO'QIMASI",
+   "desc": "Miyaning o'zida og'riq\nretseptori yo'q",
+   "chips": ["Uyg'oq operatsiya", "Nosiseptor yo'q", "Teri uxlatiladi"],
+   "model3d": "miya-ogriq",
+   "dur": 6.5,
+   "say": "Miyaning o'zi og'riqni sezmaydi, shuning uchun uyg'oq holda operatsiya qilish mumkin.",
+   "watermark": "0"
+  }
+ ],
+ "outro": {
+  "question": "Qaysi biri hayratlantirdi?",
+  "cta": "Izohda yoz",
+  "sub": "Obuna bo'lishni unutma",
+  "say": "Qaysi biri hayron qoldirdi? Izohda yoz!"
+ }
+}
