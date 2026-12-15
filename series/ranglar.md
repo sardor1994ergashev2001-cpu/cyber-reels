@@ -18,3 +18,4 @@ Har yangi rolikdan oldin shu ro'yxatga qara, oxirgi 7 rolikda ishlatilmagan rang
 - 2026-12-14 14:00 — krem (quyosh paneli, ovozsiz)
 - 2026-12-14 18:00 — yashil (telefon yo'qolsa, ovozsiz)
 - 2026-12-14 17:00 — yalpiz (hayvonlar rekordlari, ovozsiz)
+- 2026-12-15 14:00 — kok (changyutgich, ovozsiz)

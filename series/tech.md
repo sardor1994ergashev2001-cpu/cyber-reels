@@ -8,3 +8,4 @@
 - 2026-12-12 14:00 — Powerbank qanday ishlaydi (litiy-ion elementlar, zaryad yig'adi, telefonga tok beradi) + issiqda qoldirmaslik maslahati [3D, ovozsiz]
 - 2026-12-13 14:00 — Kir yuvish mashinasi qanday ishlaydi (klapan suv beradi, motor tasma orqali barabanni u yoq-bu yoqqa buradi, tez aylanishda suv teshiklardan otiladi) + barabanni to'ldirib yubormaslik maslahati [3D, ovozsiz]
 - 2026-12-14 14:00 — Quyosh paneli qanday ishlaydi (nur zarrasi kremniyda elektronni uradi, simda doimiy tok hosil bo'ladi, inverter uni 220 V o'zgaruvchan tokka aylantiradi) + changdan tozalash maslahati [3D, ovozsiz]
+- 2026-12-15 14:00 — Changyutgich qanday ishlaydi (motor ventilyatori havoni otib past bosim hosil qiladi, tashqi havo cho'tkadan changni olib kiradi, chang idish/filtrda qoladi, toza havo chiqadi) + idishni to'lmasdan bo'shatish maslahati [3D, ovozsiz]

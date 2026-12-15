@@ -1,0 +1,49 @@
+{
+ "rubric": "Texnika qanday ishlaydi",
+ "theme": "kok",
+ "seed": 2,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "CHANGYUTGICH",
+  "line2": "SIRI",
+  "pill": "Changni nima tortadi?",
+  "model3d": "changyutgich"
+ },
+ "scenes": [
+  {
+   "big": "1-QADAM",
+   "name": "MOTOR",
+   "desc": "Ventilyator juda tez aylanib\nhavoni tashqariga otadi",
+   "chips": ["Ventilyator", "Havo chiqadi", "Past bosim"],
+   "model3d": "chang-motor",
+   "dur": 6.5
+  },
+  {
+   "big": "2-QADAM",
+   "name": "SO'RISH",
+   "desc": "Tashqi havo bo'shliqqa\notilib, changni olib kiradi",
+   "chips": ["Bosim farqi", "Havo oqimi", "Cho'tka"],
+   "model3d": "chang-sorish",
+   "dur": 6.5
+  },
+  {
+   "big": "3-QADAM",
+   "name": "FILTR",
+   "desc": "Chang idishda qoladi,\ntoza havo chiqib ketadi",
+   "chips": ["Idish/xalta", "Filtr", "Toza havo"],
+   "model3d": "chang-filtr",
+   "dur": 6.5
+  }
+ ],
+ "outro": {
+  "question": "Idishni to'lmasdan bo'shat!",
+  "cta": "Saqlab qo'y",
+  "sub": "Obuna bo'lishni unutma",
+  "rows": [
+   ["Motor", "havoni otadi", "#FFFFFF"],
+   ["So'rish", "bosim farqi", "#FFFFFF"],
+   ["Filtr", "changni ushlaydi", "#FFFFFF"]
+  ]
+ }
+}

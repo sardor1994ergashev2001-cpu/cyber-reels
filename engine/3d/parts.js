@@ -210,3 +210,22 @@ export function house(){const g=new T.Group();g.add(box(1.1,.75,.8,.03,mat(0xf1e
  const rf=mesh(new T.ExtrudeGeometry(rs,{depth:.9,bevelEnabled:false}),mat(0xb5432c,.55),0,.37,-.45);g.add(rf);g.add(box(.24,.42,.03,.01,mat(0x7a4a22,.6),-.25,-.16,.41));
  const wm=new T.MeshStandardMaterial({color:0x2b3442,emissive:0xffc85a,emissiveIntensity:0});const wi=box(.28,.24,.03,.01,wm,.22,.05,.41);g.add(wi,box(.32,.03,.04,.01,mat(0xffffff,.5),.22,.05,.42),box(.03,.28,.04,.01,mat(0xffffff,.5),.22,.05,.42));
  g.light=k=>{wm.emissiveIntensity=4*k;wm.emissive.setHex(0xffb020);wm.color.setRGB(.17+.83*k,.2+.7*k,.26+.2*k)};return g}
+// ---- Changyutgich (2026-12-15) ----
+// gofra shlang: pts bo'ylab trubka + halqalar
+export function hose(pts,r=.07,c=0x3a3f48){const cu=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p)));const m=mat(c,.5,.1),g=grp(mesh(new T.TubeGeometry(cu,90,r,18),m));
+ const L=cu.getLength(),n=Math.floor(L/.07);for(let i=1;i<n;i++){const u=i/n,o=mesh(new T.TorusGeometry(r*1.02,r*.22,8,24),m);o.position.copy(cu.getPointAt(u));o.lookAt(cu.getPointAt(u).add(cu.getTangentAt(u)));g.add(o)}g.curve=cu;return g}
+// changyutgich korpusi: g.dust — shaffof idishdagi chang (aylantirish mumkin), g.inlet — shlang ulanadigan nuqta
+export function vacuum(c=0xd9302b){const g=new T.Group(),bm=mat(c,.22,.15,{clearcoat:1,clearcoatRoughness:.08});
+ const b=mesh(new T.SphereGeometry(.5,64,48),bm);b.scale.set(1.35,.72,.9);g.add(b);g.add(mesh(new T.SphereGeometry(.5,64,48),dark()).translateY(-.06));g.children[1].scale.set(1.3,.62,.86);
+ const bin=mesh(new T.CylinderGeometry(.27,.29,.36,48),mat(0xcfefff,.05,0,{transparent:true,opacity:.35,clearcoat:1}),-.12,.43,0);g.add(bin);g.add(mesh(new T.CylinderGeometry(.29,.29,.05,48),dark(),-.12,.63,0));
+ const d=new T.Group();d.position.set(-.12,.38,0);g.add(d);const dm=mat(0x8a7a66,.9);for(let i=0;i<70;i++){const a=i*2.4,r=.05+.17*((i*37)%100)/100;d.add(mesh(new T.SphereGeometry(.018+.012*((i*13)%7)/7,8,6),dm,Math.cos(a)*r,-.14+.12*((i*53)%100)/100,Math.sin(a)*r))}g.dust=d;
+ const hd=mesh(new T.TorusGeometry(.2,.045,16,40,Math.PI),dark(),-.12,.66,0);g.add(hd);
+ for(const z of[-.42,.42]){const w=cyl(.22,.09,dark(),-.25,-.24,z);g.add(w,cyl(.1,.1,steel(),-.25,-.24,z*1.04))}
+ const inl=mesh(new T.CylinderGeometry(.11,.13,.22,32),dark(),.68,.02,0);inl.rotation.z=Math.PI/2;g.add(inl);g.inlet=new T.Vector3(.78,.02,0);
+ for(let i=0;i<4;i++)g.add(box(.03,.18,.02,.01,mat(0x22262e,.6),-.62+i*.06,-.02,.43));return g}
+// pol cho'tkasi (nasadka): og'zi pastda, ustida quvur ulagichi
+export function vacHead(){const g=new T.Group();g.add(box(1.0,.12,.36,.05,mat(0x2a2f37,.35,.3,{clearcoat:.6})));g.add(box(.94,.04,.06,.01,mat(0xf2a33a,.6),0,-.07,.1));g.add(box(.94,.04,.06,.01,mat(0xf2a33a,.6),0,-.07,-.1));
+ const n=mesh(new T.CylinderGeometry(.075,.1,.22,32),mat(0x3a3f48,.4,.4),0,.14,-.02);g.add(n);return g}
+// ventilyator g'ildiragi (yuzi kameraga qaragan): egilgan parraklar
+export function impeller(r=.6,n=9){const g=new T.Group(),m=steel();g.add(cyl(r,.04,mat(0xaab3bf,.25,.95),0,0,-.06));g.add(cyl(r*.22,.2,gold(),0,0,0));
+ for(let i=0;i<n;i++){const a=i/n*Math.PI*2,bl=box(r*.62,.04,.16,.015,m);bl.position.set(Math.cos(a)*r*.58,Math.sin(a)*r*.58,.04);bl.rotation.z=a+.6;g.add(bl)}return g}
