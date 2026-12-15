@@ -10,3 +10,4 @@
 - 2026-12-12 18:00 — QR-kod firibgarligi: haqiqiy QR ustiga soxta stiker, soxta to'lov sahifasi karta/CVV/SMS kod so'raydi, havola manzilini o'qib rasmiy ilovadan to'lash [3D, ovozsiz]
 - 2026-12-13 18:00 — Bepul/ochiq Wi-Fi xavfi: parolsiz tarmoqda ma'lumotni tutib olish, bir xil nomli soxta Wi-Fi nuqtasi, bank ilovasini faqat mobil internetda ochish, avto-ulanishni o'chirish [3D, ovozsiz]
 - 2026-12-14 18:00 — Telefon yo'qolsa: "Qurilmani topish" orqali masofadan qulflash, operator orqali SIM kartani bloklatish, bank kartani bloklash va parollarni almashtirish + oldindan "Topish"ni yoqish [3D, ovozsiz]
+- 2026-12-15 18:00 — SIM-swap: firibgar sizning nomingizdan operatordan yangi SIM oladi, telefoningizda tarmoq yo'qoladi, SMS kodlar unga boradi (bank, messenjer); himoya — aloqa sababsiz yo'qolsa boshqa telefondan darhol operatorga, 2 bosqichli parol, pasport ma'lumotini bermaslik [3D, ovozsiz]

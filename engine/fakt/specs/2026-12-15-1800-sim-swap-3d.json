@@ -1,0 +1,57 @@
+{
+ "rubric": "Kiberxavfsizlik",
+ "theme": "qizil",
+ "seed": 0,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "SIM-SWAP",
+  "line2": "XAVFI",
+  "pill": "Raqamingizni o'g'irlashadi",
+  "model3d": "sim-swap"
+ },
+ "scenes": [
+  {
+   "big": "1-QADAM",
+   "name": "YANGI SIM",
+   "desc": "Firibgar sizning nomingizdan\noperatordan yangi SIM oladi",
+   "chips": ["Soxta hujjat", "Sizning raqam", "Yangi SIM"],
+   "model3d": "sim-hujjat",
+   "dur": 6.5
+  },
+  {
+   "big": "2-QADAM",
+   "name": "TARMOQ YO'Q",
+   "desc": "Telefoningizda aloqa\nto'satdan yo'qoladi",
+   "chips": ["Faqat SOS", "Qo'ng'iroq yo'q", "SMS yo'q"],
+   "model3d": "sim-tarmoq",
+   "dur": 6.5
+  },
+  {
+   "big": "3-QADAM",
+   "name": "KODLAR UNGA",
+   "desc": "SMS kodlar firibgarga boradi:\nbank va messenjer xavfda",
+   "chips": ["Bank ilovasi", "Telegram", "Pochta"],
+   "model3d": "sim-kod",
+   "dur": 6.5
+  },
+  {
+   "big": "HIMOYA",
+   "name": "TEZ HARAKAT",
+   "desc": "Aloqa sababsiz yo'qolsa,\ndarhol operatorga qo'ng'iroq",
+   "chips": ["Boshqa telefondan", "2 bosqichli parol", "Ma'lumot berma"],
+   "model3d": "sim-himoya",
+   "dur": 6.5
+  }
+ ],
+ "outro": {
+  "question": "Telegramga bulut parol qo'y!",
+  "cta": "Yaqinlarga ulash",
+  "sub": "Obuna bo'lishni unutma",
+  "rows": [
+   ["Aloqa yo'qoldi?", "darhol operatorga", "#FFFFFF"],
+   ["2 bosqichli parol", "SMS kodga tayanma", "#FFFFFF"],
+   ["Pasport ma'lumoti", "hech kimga berma", "#FFFFFF"]
+  ]
+ }
+}
