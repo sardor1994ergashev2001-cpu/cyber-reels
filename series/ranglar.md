@@ -21,3 +21,4 @@ Har yangi rolikdan oldin shu ro'yxatga qara, oxirgi 7 rolikda ishlatilmagan rang
 - 2026-12-15 14:00 — kok (changyutgich, ovozsiz)
 - 2026-12-15 18:00 — qizil (SIM-swap, ovozsiz)
 - 2026-12-15 17:00 — feruza (miyaning 5 siri, ovozsiz)
+- 2026-12-16 14:00 — binafsha (GPS, ovozsiz)

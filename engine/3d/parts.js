@@ -229,3 +229,18 @@ export function vacHead(){const g=new T.Group();g.add(box(1.0,.12,.36,.05,mat(0x
 // ventilyator g'ildiragi (yuzi kameraga qaragan): egilgan parraklar
 export function impeller(r=.6,n=9){const g=new T.Group(),m=steel();g.add(cyl(r,.04,mat(0xaab3bf,.25,.95),0,0,-.06));g.add(cyl(r*.22,.2,gold(),0,0,0));
  for(let i=0;i<n;i++){const a=i/n*Math.PI*2,bl=box(r*.62,.04,.16,.015,m);bl.position.set(Math.cos(a)*r*.58,Math.sin(a)*r*.58,.04);bl.rotation.z=a+.6;g.add(bl)}return g}
+// GPS sun'iy yo'ldoshi: oltin folgali korpus, ikki tomonda quyosh qanotlari, pastda antenna. g.panels — qanotlar
+export function satellite(s=1){const g=new T.Group();const foil=mat(0xd9a63a,.35,.95,{clearcoat:.4}),wh=mat(0xe8ecf2,.35,.2);
+ g.add(box(.42,.42,.5,.04,foil));g.add(box(.44,.08,.52,.02,wh,0,.24,0));g.add(cyl(.06,.24,steel(),0,-.3,0).rotateX(Math.PI/2));
+ const dish=mesh(new T.SphereGeometry(.16,32,16,0,Math.PI*2,0,Math.PI/2.4),mat(0xf3f5f8,.3,.3,{side:T.DoubleSide}),0,-.44,0);dish.rotation.x=Math.PI;g.add(dish);
+ g.panels=[];for(const k of[-1,1]){const p=new T.Group();p.add(mesh(new T.CylinderGeometry(.02,.02,.3,12),steel(),k*.36,0,0).rotateZ(Math.PI/2));
+  const pn=grp(box(.92,.44,.03,.01,mat(0xc9d0d8,.3,.9)));for(const z of[.017,-.017]){const l=label(.88,.4,(x,W,H)=>{x.fillStyle='#cfd6df';x.fillRect(0,0,W,H);for(let i=0;i<6;i++)for(let j=0;j<3;j++){const gr=x.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#2a55b8');gr.addColorStop(1,'#0e2460');x.fillStyle=gr;x.fillRect(4+i*W/6,4+j*H/3,W/6-6,H/3-6)}},1);l.material=new T.MeshPhysicalMaterial({map:l.material.map,roughness:.2,metalness:.3,clearcoat:1,side:T.DoubleSide});l.position.z=z;if(z<0)l.rotation.y=Math.PI;pn.add(l)}pn.position.x=k*.97;p.add(pn);g.add(p);g.panels.push(p)}
+ g.scale.setScalar(s);return g}
+// signal halqasi (kengayuvchi): r o'zgartiriladi, opacity bilan so'nadi
+export function ring(c=0x5ee7ff,th=.025){const m=new T.MeshBasicMaterial({color:c,transparent:true,toneMapped:false,side:T.DoubleSide});return mesh(new T.TorusGeometry(1,th,10,96),m)}
+// sovg'a qutisi: g.lid — qopqoq (ochiladi), g.body
+export function giftBox(c=0xd8263a,rb=0xffd23d){const g=new T.Group(),bm=mat(c,.3,.1,{clearcoat:1,clearcoatRoughness:.15}),rm=mat(rb,.25,.85);
+ const body=grp(box(1.1,.85,1.1,.05,bm),box(.18,.86,1.12,.02,rm),box(1.12,.86,.18,.02,rm));body.position.y=-.2;g.add(body);
+ const lid=new T.Group();lid.add(box(1.2,.22,1.2,.05,bm),box(.19,.23,1.22,.02,rm),box(1.22,.23,.19,.02,rm));
+ for(const k of[-1,1]){const b=mesh(new T.TorusGeometry(.17,.055,16,40),rm,k*.17,.26,0);b.rotation.set(0,k*.5,k*.6);b.scale.set(1,.75,1);lid.add(b)}lid.add(mesh(new T.SphereGeometry(.08,20,14),rm,0,.16,0));
+ const lw=new T.Group();lw.position.set(0,.25,-.55);lid.position.set(0,0,.55);lw.add(lid);g.add(lw);g.lid=lw;g.body=body;return g}

@@ -9,3 +9,4 @@
 - 2026-12-13 14:00 — Kir yuvish mashinasi qanday ishlaydi (klapan suv beradi, motor tasma orqali barabanni u yoq-bu yoqqa buradi, tez aylanishda suv teshiklardan otiladi) + barabanni to'ldirib yubormaslik maslahati [3D, ovozsiz]
 - 2026-12-14 14:00 — Quyosh paneli qanday ishlaydi (nur zarrasi kremniyda elektronni uradi, simda doimiy tok hosil bo'ladi, inverter uni 220 V o'zgaruvchan tokka aylantiradi) + changdan tozalash maslahati [3D, ovozsiz]
 - 2026-12-15 14:00 — Changyutgich qanday ishlaydi (motor ventilyatori havoni otib past bosim hosil qiladi, tashqi havo cho'tkadan changni olib kiradi, chang idish/filtrda qoladi, toza havo chiqadi) + idishni to'lmasdan bo'shatish maslahati [3D, ovozsiz]
+- 2026-12-16 14:00 — GPS qanday ishlaydi (yo'ldoshlar atom soat vaqtini signal qiladi, telefon kamida 4 ta yo'ldosh signalini tutadi, masofalar kesishgan nuqta — joy) + internetsiz ishlashi, oflayn xarita maslahati [3D, ovozsiz]

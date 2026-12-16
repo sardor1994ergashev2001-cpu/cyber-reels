@@ -1,0 +1,57 @@
+{
+ "rubric": "Texnika qanday ishlaydi",
+ "theme": "binafsha",
+ "seed": 3,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "GPS",
+  "line2": "SIRI",
+  "pill": "Telefon joyingizni qanday biladi?",
+  "model3d": "gps"
+ },
+ "scenes": [
+  {
+   "big": "1-QADAM",
+   "name": "YO'LDOSH",
+   "desc": "Yo'ldoshlar aniq vaqt va\no'z joyini signal qiladi",
+   "chips": ["Atom soat", "~20 200 km", "Radio signal"],
+   "model3d": "gps-yoldosh",
+   "dur": 6.5
+  },
+  {
+   "big": "2-QADAM",
+   "name": "QABUL",
+   "desc": "Telefon kamida 4 ta\nyo'ldosh signalini tutadi",
+   "chips": ["4+ yo'ldosh", "Faqat qabul", "Vaqt farqi"],
+   "model3d": "gps-qabul",
+   "dur": 6.5
+  },
+  {
+   "big": "3-QADAM",
+   "name": "HISOB",
+   "desc": "Masofalar kesishgan nuqta\n— siz turgan joy",
+   "chips": ["Masofa", "Kesishuv", "Bir necha metr"],
+   "model3d": "gps-hisob",
+   "dur": 6.5
+  },
+  {
+   "big": "MASLAHAT",
+   "name": "OFLAYN XARITA",
+   "desc": "GPS internetsiz ishlaydi —\nxaritani oldindan yuklab ol",
+   "chips": ["Oflayn xarita", "Ochiq osmon", "Tog'da asqatadi"],
+   "model3d": "gps-oflayn",
+   "dur": 6.5
+  }
+ ],
+ "outro": {
+  "question": "Xaritani oflayn saqlab qo'y!",
+  "cta": "Saqlab qo'y",
+  "sub": "Obuna bo'lishni unutma",
+  "rows": [
+   ["Yo'ldosh", "vaqtni yuboradi", "#FFFFFF"],
+   ["Telefon", "4+ signal tutadi", "#FFFFFF"],
+   ["Hisob", "joyni topadi", "#FFFFFF"]
+  ]
+ }
+}
