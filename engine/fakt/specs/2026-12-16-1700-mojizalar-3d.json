@@ -1,0 +1,72 @@
+{
+ "rubric": "Qiziqarli ma'lumotlar",
+ "theme": "osmon",
+ "seed": 3,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "INSON QURGAN",
+  "line2": "5 MO'JIZA",
+  "pill": "Bilasizmi?",
+  "model3d": "mojiza-hook",
+  "say": "Inson qo'li bilan qurilgan beshta mo'jiza!"
+ },
+ "scenes": [
+  {
+   "big": "146 m",
+   "name": "PIRAMIDA",
+   "desc": "Giza piramidasi 3000 yildan\nko'proq eng baland bo'lgan",
+   "chips": ["2 mln+ tosh blok", "Misr", "~4500 yil avval"],
+   "model3d": "piramida",
+   "dur": 6.5,
+   "say": "Giza piramidasi uch ming yildan ko'proq eng baland inshoot bo'lgan.",
+   "watermark": "146"
+  },
+  {
+   "big": "21 196 km",
+   "name": "XITOY DEVORI",
+   "desc": "2012-yilgi o'lchov bo'yicha\nbarcha qismlari uzunligi",
+   "chips": ["Barcha tarmoqlari", "5 yillik o'lchov", "Xitoy"],
+   "model3d": "xitoy-devori",
+   "dur": 6.5,
+   "say": "Buyuk Xitoy devorining uzunligi yigirma bir ming kilometrdan oshadi.",
+   "watermark": "21K"
+  },
+  {
+   "big": "2,5 mln",
+   "name": "EYFEL",
+   "desc": "Minora 2,5 million parchin\nmix bilan biriktirilgan",
+   "chips": ["1889-yil", "18 ming qism", "41 yil 1-o'rin"],
+   "model3d": "eyfel",
+   "dur": 6.5,
+   "say": "Eyfel minorasi ikki yarim million parchin mix bilan biriktirilgan.",
+   "watermark": "1889"
+  },
+  {
+   "big": "828 m",
+   "name": "BURJ XALIFA",
+   "desc": "Dunyodagi eng baland bino\n— 160 qavatdan ko'p",
+   "chips": ["Dubay", "Bulutdan baland", "160+ qavat"],
+   "model3d": "burj-xalifa",
+   "dur": 6.5,
+   "say": "Burj Xalifa sakkiz yuz yigirma sakkiz metr — dunyodagi eng baland bino.",
+   "watermark": "828"
+  },
+  {
+   "big": "164,8 km",
+   "name": "UZUN KO'PRIK",
+   "desc": "Danyang–Kunshan — dunyodagi\neng uzun ko'prik",
+   "chips": ["2011-yil", "Tezyurar poyezd", "Xitoy"],
+   "model3d": "uzun-koprik",
+   "dur": 6.5,
+   "say": "Dunyodagi eng uzun ko'prik bir yuz oltmish to'rt kilometr.",
+   "watermark": "165"
+  }
+ ],
+ "outro": {
+  "question": "Qaysi birini ko'rmoqchisiz?",
+  "cta": "Izohda yoz",
+  "sub": "Obuna bo'lishni unutma",
+  "say": "Qaysi birini ko'rgingiz keladi? Izohda yozing!"
+ }
+}
