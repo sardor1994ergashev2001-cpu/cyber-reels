@@ -1,0 +1,7 @@
+// 1-qadam: kutilmagan "yutuq" xabari keladi — siz hech qanday o'yinda qatnashmagansiz
+import {msgScr,confetti} from '/e/models/yutuq-lib.js';
+export default({T,G,P})=>{const ph=P.phone(msgScr([['TABRIKLAYMIZ!\n50 000 000 so\'m\nyutdingiz!','#e0a526','900 60px Arial'],['Muddati: 1 soat!','#ff3b3b','900 56px Arial']],'Noma\'lum raqam','#5b6472'));ph.scale.setScalar(.9);ph.position.set(-.55,-.05,0);G.add(ph);
+ const bell=new T.Group(),bm=P.mat(0xffd23d,.25,.85);bell.add(P.mesh(new T.SphereGeometry(.3,32,16,0,Math.PI*2,0,Math.PI/2),bm,0,0,0));bell.add(P.mesh(new T.CylinderGeometry(.3,.4,.3,32,1,true),bm,0,-.15,0));bell.add(P.mesh(new T.SphereGeometry(.08,16,12),bm,0,-.33,0));bell.position.set(1.15,.55,0);G.add(bell);
+ const bd=P.label(.36,.36,(x,w,h)=>{x.fillStyle='#ff3b3b';x.beginPath();x.arc(w/2,h/2,w/2-4,0,7);x.fill();x.fillStyle='#fff';x.font='900 '+h*.6+'px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText('1',w/2,h/2+4)},1);bd.position.set(1.4,.82,.3);G.add(bd);
+ const cf=confetti(T,P,G,24);const l=P.pill('Qatnashmagansiz-ku!',1.6,.28,'#ff4d6d');l.position.set(1.0,-.65,.5);G.add(l);
+ return t=>{cf(t);bell.rotation.z=.35*Math.sin(t*12)*Math.max(0,Math.sin(t*1.6));ph.rotation.y=.28+.06*Math.sin(t);ph.position.y=-.05+.03*Math.sin(t*12)*Math.max(0,Math.sin(t*1.6));bd.scale.setScalar(1+.15*Math.abs(Math.sin(t*3)));l.scale.setScalar(Math.max(.001,P.ease(t%6,1.2,.4)))}}

@@ -1,0 +1,57 @@
+{
+ "rubric": "Kiberxavfsizlik",
+ "theme": "qora-oltin",
+ "seed": 1,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "SOXTA",
+  "line2": "YUTUQ",
+  "pill": "\"Siz yutdingiz!\" — tuzoq",
+  "model3d": "yutuq"
+ },
+ "scenes": [
+  {
+   "big": "1-QADAM",
+   "name": "XABAR",
+   "desc": "Qatnashmagan o'yiningizdan\n\"katta yutuq\" xabari keladi",
+   "chips": ["SMS / Telegram", "Shoshiltiradi", "Noma'lum raqam"],
+   "model3d": "yutuq-xabar",
+   "dur": 6.5
+  },
+  {
+   "big": "2-QADAM",
+   "name": "AVVAL TO'LOV",
+   "desc": "Yutuqni olish uchun \"soliq\"\nyoki yetkazish puli so'raydi",
+   "chips": ["Karta raqami", "CVV kod", "SMS kod"],
+   "model3d": "yutuq-tolov",
+   "dur": 6.5
+  },
+  {
+   "big": "3-QADAM",
+   "name": "BO'SH QUTI",
+   "desc": "Sovg'a kelmaydi, pul ketadi,\nfiribgar raqami o'chadi",
+   "chips": ["Pul ketdi", "Sovg'a yo'q", "Aloqa uzildi"],
+   "model3d": "yutuq-yoq",
+   "dur": 6.5
+  },
+  {
+   "big": "HIMOYA",
+   "name": "QOIDA",
+   "desc": "Qatnashmagan o'yindan\nyutuq bo'lmaydi — o'chir",
+   "chips": ["Havolani ochma", "Hech narsa to'lama", "Spam deb belgila"],
+   "model3d": "yutuq-himoya",
+   "dur": 6.5
+  }
+ ],
+ "outro": {
+  "question": "Yutuq uchun to'lov — firibgarlik!",
+  "cta": "Yaqinlarga ulash",
+  "sub": "Obuna bo'lishni unutma",
+  "rows": [
+   ["\"Siz yutdingiz\"", "shubha qil", "#FFFFFF"],
+   ["Avval to'lov?", "bu firibgarlik", "#FFFFFF"],
+   ["Karta va SMS kod", "hech kimga berma", "#FFFFFF"]
+  ]
+ }
+}
