@@ -26,3 +26,4 @@ Har yangi rolikdan oldin shu ro'yxatga qara, oxirgi 7 rolikda ishlatilmagan rang
 - 2026-12-16 17:00 — osmon (inson qurgan 5 mo'jiza, ovozsiz)
 - 2026-12-17 14:00 — pushti (elektr choynak, ovozsiz)
 - 2026-12-17 18:00 — yashil (soxta ish, ovozsiz)
+- 2026-12-17 17:00 — kulrang (sayyoralarning 5 siri, ovozsiz)

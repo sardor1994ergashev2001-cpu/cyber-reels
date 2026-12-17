@@ -1,0 +1,72 @@
+{
+ "rubric": "Qiziqarli ma'lumotlar",
+ "theme": "kulrang",
+ "seed": 1,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "SAYYORALAR",
+  "line2": "5 TA SIRI",
+  "pill": "Bilasizmi?",
+  "model3d": "sayyora-hook",
+  "say": "Quyosh tizimi sayyoralarining beshta hayratlanarli siri!"
+ },
+ "scenes": [
+  {
+   "big": "1 000 Yer",
+   "name": "YUPITER",
+   "desc": "Ichi bo'sh bo'lsa, unga\n1 000 ta Yer sig'ardi",
+   "chips": ["Eng katta sayyora", "Yerdan 11x keng", "Gaz gigant"],
+   "model3d": "yupiter",
+   "dur": 6.5,
+   "say": "Yupiter ichiga ming dona Yer sig'ib ketardi.",
+   "watermark": "1000"
+  },
+  {
+   "big": "SUZADI",
+   "name": "SATURN",
+   "desc": "Zichligi suvdan kam — ulkan\nvanna bo'lsa, suzib yurardi",
+   "chips": ["Suvdan yengil", "Yagona sayyora", "Halqali gigant"],
+   "model3d": "saturn-suv",
+   "dur": 6.5,
+   "say": "Saturn suvdan yengil — ulkan vanna bo'lsa, unda suzib yurardi.",
+   "watermark": "H2O"
+  },
+  {
+   "big": "~22 km",
+   "name": "OLIMP TOG'I",
+   "desc": "Marsdagi vulqon Everestdan\ndeyarli 3 barobar baland",
+   "chips": ["Mars", "Eng katta tog'", "Everest 8,8 km"],
+   "model3d": "olimp",
+   "dur": 6.5,
+   "say": "Marsdagi Olimp tog'i Everestdan deyarli uch barobar baland.",
+   "watermark": "3x"
+  },
+  {
+   "big": "2000 km/soat",
+   "name": "NEPTUN",
+   "desc": "Shamoli soatiga 2 000 km\ndan tez esadi",
+   "chips": ["Eng shamolli", "Yerdan 9x kuchli", "Muzli bulutlar"],
+   "model3d": "neptun",
+   "dur": 6.5,
+   "say": "Neptunda shamol soatiga ikki ming kilometrdan tez esadi.",
+   "watermark": "2000"
+  },
+  {
+   "big": "97,77°",
+   "name": "URAN",
+   "desc": "Yonboshlab aylanadi — o'qi\ndeyarli 90° ga og'gan",
+   "chips": ["1 kun ~17 soat", "1 yil ~84 yil", "Muz gigant"],
+   "model3d": "uran",
+   "dur": 6.5,
+   "say": "Uran yonboshlab aylanadi — uning o'qi deyarli to'qson gradusga og'gan.",
+   "watermark": "98°"
+  }
+ ],
+ "outro": {
+  "question": "Qaysi biri sizni hayratlantirdi?",
+  "cta": "Izohda yoz",
+  "sub": "Obuna bo'lishni unutma",
+  "say": "Qaysi biri sizni ko'proq hayratlantirdi? Izohda yozing!"
+ }
+}
