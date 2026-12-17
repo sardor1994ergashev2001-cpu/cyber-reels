@@ -1,0 +1,20 @@
+{
+ "rubric": "Kiberxavfsizlik",
+ "theme": "yashil",
+ "seed": 0,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {"line1": "SOXTA", "line2": "ISH", "pill": "\"Uydan ish, katta maosh\" — tuzoq", "model3d": "ish"},
+ "scenes": [
+  {"big": "1-QADAM", "name": "TAKLIF", "desc": "Oson ish va haddan tashqari\nkatta maosh va'da qilinadi", "chips": ["Tajriba shart emas", "Layk bosish", "Shoshiltiradi"], "model3d": "ish-taklif", "dur": 6.5},
+  {"big": "2-QADAM", "name": "AVVAL TO'LOV", "desc": "Ro'yxat, o'qish yoki forma\nuchun pul so'raladi", "chips": ["Ro'yxat puli", "Karta raqami", "SMS kod"], "model3d": "ish-tolov", "dur": 6.5},
+  {"big": "3-QADAM", "name": "PASPORT", "desc": "Pasport nusxasi va karta\nma'lumoti firibgarga o'tadi", "chips": ["Pul ketdi", "Ish yo'q", "Raqam o'chdi"], "model3d": "ish-pasport", "dur": 6.5},
+  {"big": "HIMOYA", "name": "QOIDA", "desc": "Haqiqiy ish beruvchi\nsizdan pul so'ramaydi", "chips": ["Oldindan to'lama", "Firmani tekshir", "Pasport yuborma"], "model3d": "ish-himoya", "dur": 6.5}
+ ],
+ "outro": {
+  "question": "Ish uchun pul so'rasa — firibgar!",
+  "cta": "Yaqinlarga ulash",
+  "sub": "Obuna bo'lishni unutma",
+  "rows": [["Juda katta maosh", "shubha qil", "#FFFFFF"], ["Avval to'lov?", "bu firibgarlik", "#FFFFFF"], ["Pasport, SMS kod", "hech kimga berma", "#FFFFFF"]]
+ }
+}
