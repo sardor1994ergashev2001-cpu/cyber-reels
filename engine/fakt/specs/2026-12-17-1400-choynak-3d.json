@@ -1,0 +1,20 @@
+{
+ "rubric": "Texnika qanday ishlaydi",
+ "theme": "pushti",
+ "seed": 2,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {"line1": "ELEKTR", "line2": "CHOYNAK", "pill": "Suvni qanday qaynatadi?", "model3d": "choynak"},
+ "scenes": [
+  {"big": "1-QADAM", "name": "QIZDIRGICH", "desc": "Tok tagidagi metall\nqizdirgichni qizdiradi", "chips": ["Tok → issiqlik", "~2 kVt quvvat", "Tagida spiral"], "model3d": "choynak-qizdirgich", "dur": 6.5},
+  {"big": "2-QADAM", "name": "QAYNASH", "desc": "Issiq suv tepaga chiqadi,\n100 °C da qaynaydi", "chips": ["Issiq suv tepaga", "100 °C", "Bug' chiqadi"], "model3d": "choynak-qaynash", "dur": 6.5},
+  {"big": "3-QADAM", "name": "AVTO O'CHISH", "desc": "Bug' bimetall diskni\nqizdiradi — tok uziladi", "chips": ["Bug' kanali", "Bimetall disk", "Chiq — o'chdi"], "model3d": "choynak-termostat", "dur": 6.5},
+  {"big": "MASLAHAT", "name": "OHAKNI TOZALA", "desc": "Ohak qatlami suvni sekin\nisitadi, tokni ko'p yeydi", "chips": ["Limon kislotasi", "Muntazam tozala", "Tok tejaladi"], "model3d": "choynak-ohak", "dur": 6.5}
+ ],
+ "outro": {
+  "question": "Choynagingni ohakdan tozala!",
+  "cta": "Saqlab qo'y",
+  "sub": "Obuna bo'lishni unutma",
+  "rows": [["Qizdirgich", "tokni issiqlikka", "#FFFFFF"], ["Suv", "100 °C da qaynaydi", "#FFFFFF"], ["Bimetall disk", "o'zi o'chiradi", "#FFFFFF"]]
+ }
+}

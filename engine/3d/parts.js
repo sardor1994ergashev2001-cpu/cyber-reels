@@ -244,3 +244,29 @@ export function giftBox(c=0xd8263a,rb=0xffd23d){const g=new T.Group(),bm=mat(c,.
  const lid=new T.Group();lid.add(box(1.2,.22,1.2,.05,bm),box(.19,.23,1.22,.02,rm),box(1.22,.23,.19,.02,rm));
  for(const k of[-1,1]){const b=mesh(new T.TorusGeometry(.17,.055,16,40),rm,k*.17,.26,0);b.rotation.set(0,k*.5,k*.6);b.scale.set(1,.75,1);lid.add(b)}lid.add(mesh(new T.SphereGeometry(.08,20,14),rm,0,.16,0));
  const lw=new T.Group();lw.position.set(0,.25,-.55);lid.position.set(0,0,.55);lw.add(lid);g.add(lw);g.lid=lw;g.body=body;return g}
+// ---- Elektr choynak (2026-12-17) ----
+// shisha choynak: g.water (suv), g.coil (spiral qizdirgich, heat(k) bilan qizaradi), g.led (yoniq chiroq materiali), g.spout (jo'mrak uchi), g.base
+export function kettle(){const g=new T.Group(),st=steel(),bk=mat(0x15171c,.35,.2,{clearcoat:.8});
+ const base=new T.Group();base.add(vcyl(.66,.7,.1,bk,0,-.86,0,64));base.add(vcyl(.4,.4,.03,mat(0x9aa3ad,.3,.8),0,-.8,0,48));g.add(base);g.base=base;
+ g.add(vcyl(.57,.6,.18,st,0,-.69,0,64));
+ const pr=[[.57,-.6],[.56,-.3],[.53,.1],[.49,.5],[.47,.56]].map(([x,y])=>new T.Vector2(x,y));
+ g.add(mesh(new T.LatheGeometry(pr,64),mat(0xd2f1ff,.04,0,{transparent:true,opacity:.26,clearcoat:1,side:T.DoubleSide,depthWrite:false})));
+ const wm=mat(0x5fc0ff,.1,0,{transparent:true,opacity:.42,clearcoat:.6,depthWrite:false}),water=vcyl(.545,.5,.78,wm,0,-.21,0,64);g.add(water);g.water=water;
+ g.add(vcyl(.48,.5,.1,st,0,.6,0,64));const lid=mesh(new T.SphereGeometry(.47,48,16,0,Math.PI*2,0,Math.PI/2),bk,0,.64,0);lid.scale.y=.28;g.add(lid);g.add(vcyl(.1,.12,.08,st,0,.8,0,24));
+ const sp=new T.Shape();sp.moveTo(0,-.16);sp.lineTo(.34,.06);sp.lineTo(.3,.12);sp.lineTo(0,.14);sp.closePath();const sg=mesh(new T.ExtrudeGeometry(sp,{depth:.26,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:4}),st,.4,.48,-.13);g.add(sg);g.spout=new T.Vector3(.76,.62,0);
+ const hc=new T.CatmullRomCurve3([[-.47,.5,0],[-.78,.48,0],[-.92,.2,0],[-.9,-.25,0],[-.72,-.55,0],[-.57,-.6,0]].map(p=>new T.Vector3(...p)));g.add(mesh(new T.TubeGeometry(hc,60,.075,20),bk));
+ g.add(box(.2,.14,.16,.04,bk,-.84,-.5,0));const lm=new T.MeshBasicMaterial({color:0x3aa8ff,toneMapped:false});g.add(mesh(new T.SphereGeometry(.045,16,12),lm,-.84,-.5,.085));g.led=lm;
+ const cp=[];for(let i=0;i<=160;i++){const u=i/160,a=u*Math.PI*2*3.2,r=.1+.33*u;cp.push(new T.Vector3(Math.cos(a)*r,-.55+.012*Math.sin(u*40),Math.sin(a)*r))}
+ const cm=mat(0x8d949d,.35,.85,{emissive:0xff2a00,emissiveIntensity:0});const cg=new T.TubeGeometry(new T.CatmullRomCurve3(cp),300,.035,10);g.add(mesh(cg,cm));g.coil=cm;const gm=new T.MeshBasicMaterial({color:0xff4a1a,transparent:true,opacity:0,toneMapped:false,depthWrite:false});const gl=mesh(cg,gm);gl.scale.set(1,1,1);gl.renderOrder=2;g.add(gl);
+ g.heat=k=>{cm.emissiveIntensity=1.6*k;cm.color.setRGB(.55*(1-k)+.35*k,.58*(1-k)+.05*k,.62*(1-k));cm.metalness=.85*(1-k);gm.opacity=Math.min(1,k*1.1);gm.color.setRGB(1,.25+.25*k,.05)};return g}
+// pufakchalar: n ta shar, upd(t,kuch) — pastdan suv yuzasigacha ko'tariladi
+export function bubbles(G,n=30,r=.45,y0=-.5,y1=.15){const m=mat(0xffffff,.05,0,{transparent:true,opacity:.7,clearcoat:1});const bs=[...Array(n)].map((_,i)=>{const o=mesh(new T.SphereGeometry(.03+.025*((i*7)%5)/5,12,10),m);G.add(o);return o});
+ return(t,k=1)=>bs.forEach((o,i)=>{const s=Math.sin(i*91.7)*43758.5,q=s-Math.floor(s),f=(t*(.35+.3*q)+q*3)%1,a=i*2.39;const rr=r*Math.sqrt((i*37%100)/100);o.position.set(Math.cos(a)*rr+.03*Math.sin(t*6+i),y0+(y1-y0)*f,Math.sin(a)*rr);o.visible=q<k;o.scale.setScalar(.6+.8*f)})}
+// bug' bulutchalari: upd(t,kuch) — nuqtadan yuqoriga ko'tarilib so'nadi
+export function steam(G,p,n=14){const ms=[];const os=[...Array(n)].map(()=>{const m=new T.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:0,roughness:1,depthWrite:false});ms.push(m);const o=mesh(new T.SphereGeometry(.1,16,12),m);G.add(o);return o});
+ return(t,k=1)=>os.forEach((o,i)=>{const f=(t*.5+i/n)%1;o.position.set(p.x+.25*f+.08*Math.sin(t*2+i),p.y+1.0*f,p.z+.1*Math.sin(i));o.scale.setScalar(.6+2.2*f);ms[i].opacity=.55*k*Math.sin(f*Math.PI)})}
+// ---- Soxta ish (2026-12-17) ----
+// pasport kitobchasi (umumiy, haqiqiy gerb emas): g.cover — ochiladigan muqova (y o'qi atrofida), ichida rasm joyi va qatorlar
+export function passport(c=0x1d4f3a){const g=new T.Group(),cm=mat(c,.55,0,{sheen:.4}),pg=mat(0xf4efe2,.8);
+ g.add(box(1.0,1.36,.05,.03,cm,0,0,-.03));const pl=label(.92,1.28,(x,w,h)=>{x.fillStyle='#f4efe2';x.fillRect(0,0,w,h);x.fillStyle='#c9d6e6';x.fillRect(w*.08,h*.1,w*.36,h*.36);x.fillStyle='#8a9bb0';x.beginPath();x.arc(w*.26,h*.22,w*.08,0,7);x.fill();x.fillRect(w*.13,h*.32,w*.26,h*.14);x.fillStyle='#9aa3ad';for(let i=0;i<4;i++)x.fillRect(w*.5,h*(.12+i*.09),w*.42*(1-i*.12),h*.03);for(let i=0;i<4;i++)x.fillRect(w*.08,h*(.58+i*.09),w*.84*(1-i*.1),h*.03);x.fillStyle='#555';x.font='700 '+h*.035+'px monospace';x.fillText('P<<<<<<<<<<<<<<<<<<<<<<<<',w*.06,h*.95)});pl.position.z=.002;g.add(pl);
+ const cv=new T.Group();cv.position.x=-.5;g.add(cv);const cb=box(1.0,1.36,.05,.03,cm,.5,0,.03);cv.add(cb);const cl=label(.9,1.2,(x,w,h)=>{x.fillStyle='#e8c35a';x.textAlign='center';x.font='900 '+h*.09+'px Arial';x.fillText('PASPORT',w/2,h*.25);x.strokeStyle='#e8c35a';x.lineWidth=w*.02;x.beginPath();x.arc(w/2,h*.55,w*.18,0,7);x.stroke();x.beginPath();x.arc(w/2,h*.55,w*.1,0,7);x.stroke();x.font='700 '+h*.05+'px Arial';x.fillText('* * *',w/2,h*.85)},1);cl.position.set(.5,0,.058);cv.add(cl);g.cover=cv;return g}
