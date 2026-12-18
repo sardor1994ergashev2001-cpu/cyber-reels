@@ -1,0 +1,72 @@
+{
+ "rubric": "Qiziqarli ma'lumotlar",
+ "theme": "binafsha",
+ "seed": 2,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "UYQU",
+  "line2": "NECHA SOAT?",
+  "pill": "Bilasizmi?",
+  "model3d": "uyqu-hook",
+  "say": "Yoshingizga qarab necha soat uxlash kerak? Olimlar javobi!"
+ },
+ "scenes": [
+  {
+   "big": "14-17 soat",
+   "name": "CHAQALOQ",
+   "desc": "0-3 oylik go'dak sutkada\n14-17 soat uxlashi kerak",
+   "chips": ["0-3 oy", "Eng ko'p uyqu", "Kecha-kunduz"],
+   "model3d": "uyqu-chaqaloq",
+   "dur": 6.5,
+   "say": "Chaqaloqqa sutkada o'n to'rt-o'n yetti soat uyqu kerak.",
+   "watermark": "17"
+  },
+  {
+   "big": "11-14 soat",
+   "name": "1-2 YOSH",
+   "desc": "Kunduzgi uyqu bilan birga\nsutkada 11-14 soat",
+   "chips": ["1-2 yosh", "Kunduzgi uyqu", "Har kuni"],
+   "model3d": "uyqu-bola",
+   "dur": 6.5,
+   "say": "Bir-ikki yoshli bolaga kunduzgi uyqu bilan o'n bir-o'n to'rt soat.",
+   "watermark": "14"
+  },
+  {
+   "big": "9-12 soat",
+   "name": "MAKTAB YOSHI",
+   "desc": "6-12 yoshli bola har kecha\n9-12 soat uxlashi kerak",
+   "chips": ["6-12 yosh", "Har kecha", "Erta yotish"],
+   "model3d": "uyqu-maktab",
+   "dur": 6.5,
+   "say": "Maktab o'quvchisiga to'qqiz-o'n ikki soat uyqu kerak.",
+   "watermark": "12"
+  },
+  {
+   "big": "8-10 soat",
+   "name": "O'SMIR",
+   "desc": "13-17 yoshda har kecha\n8-10 soat uyqu kerak",
+   "chips": ["13-17 yosh", "Telefonni qo'y", "Har kecha"],
+   "model3d": "uyqu-osmir",
+   "dur": 6.5,
+   "say": "O'smirlarga sakkiz-o'n soat uyqu kerak.",
+   "watermark": "10"
+  },
+  {
+   "big": "7+ soat",
+   "name": "KATTALAR",
+   "desc": "18-60 yoshda har kecha\nkamida 7 soat uxlang",
+   "chips": ["18-60 yosh", "Kamida 7 soat", "65+ yosh: 7-8 s"],
+   "model3d": "uyqu-katta",
+   "dur": 6.5,
+   "say": "Kattalarga esa kamida yetti soat uyqu kerak.",
+   "watermark": "7+"
+  }
+ ],
+ "outro": {
+  "question": "Siz necha soat uxlaysiz?",
+  "cta": "Izohda yoz",
+  "sub": "Obuna bo'lishni unutma",
+  "say": "Siz necha soat uxlaysiz? Izohda yozing!"
+ }
+}
