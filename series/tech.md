@@ -11,3 +11,4 @@
 - 2026-12-15 14:00 — Changyutgich qanday ishlaydi (motor ventilyatori havoni otib past bosim hosil qiladi, tashqi havo cho'tkadan changni olib kiradi, chang idish/filtrda qoladi, toza havo chiqadi) + idishni to'lmasdan bo'shatish maslahati [3D, ovozsiz]
 - 2026-12-16 14:00 — GPS qanday ishlaydi (yo'ldoshlar atom soat vaqtini signal qiladi, telefon kamida 4 ta yo'ldosh signalini tutadi, masofalar kesishgan nuqta — joy) + internetsiz ishlashi, oflayn xarita maslahati [3D, ovozsiz]
 - 2026-12-17 14:00 — Elektr choynak qanday ishlaydi (tok tagidagi spiral qizdirgichni qizdiradi, issiq suv tepaga chiqib 100 °C da qaynaydi, bug' bimetall diskni egib tokni uzadi) + ohakni limon kislotasi bilan tozalash maslahati [3D, ovozsiz]
+- 2026-12-18 14:00 — Kompyuter sichqonchasi qanday ishlaydi (qizil LED stolni yoritadi, kamera-sensor yuzani soniyasiga minglab marta suratga oladi, chip rasmlarni taqqoslab kursorni suradi) + shisha stolda gilamcha maslahati [3D, ovozsiz]

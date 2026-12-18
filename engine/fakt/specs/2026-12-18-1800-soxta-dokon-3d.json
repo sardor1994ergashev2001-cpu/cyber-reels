@@ -1,0 +1,20 @@
+{
+ "rubric": "Kiberxavfsizlik",
+ "theme": "qizil",
+ "seed": 3,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {"line1": "SOXTA", "line2": "DO'KON", "pill": "Arzon narx — qimmat tuzoq", "model3d": "dokon"},
+ "scenes": [
+  {"big": "1-QADAM", "name": "REKLAMA", "desc": "Tovar bozordagidan ancha\narzon, \"faqat bugun\" deydi", "chips": ["-80% chegirma", "Shoshiltiradi", "Yangi sahifa"], "model3d": "dokon-reklama", "dur": 6.5},
+  {"big": "2-QADAM", "name": "AVVAL TO'LOV", "desc": "Faqat oldindan to'lov:\npulni kartaga o'tkazing", "chips": ["100% oldindan", "Karta raqami", "Chek yo'q"], "model3d": "dokon-tolov", "dur": 6.5},
+  {"big": "3-QADAM", "name": "TOVAR YO'Q", "desc": "Pul tushgach bloklaydi,\nsahifa ham yo'qoladi", "chips": ["Blok", "Sahifa o'chdi", "Pul ketdi"], "model3d": "dokon-quti", "dur": 6.5},
+  {"big": "HIMOYA", "name": "QOIDA", "desc": "Tovarni qo'lga olib,\nko'rib, keyin to'lang", "chips": ["Naqd yetkazish", "Sharhlarni o'qi", "Rasmiy do'kon"], "model3d": "dokon-himoya", "dur": 6.5}
+ ],
+ "outro": {
+  "question": "Juda arzon bo'lsa — shubha qil!",
+  "cta": "Yaqinlarga ulash",
+  "sub": "Obuna bo'lishni unutma",
+  "rows": [["Haddan tashqari arzon", "shubha qil", "#FFFFFF"], ["Faqat oldindan to'lov?", "rad et", "#FFFFFF"], ["Avval tovar", "keyin pul", "#FFFFFF"]]
+ }
+}

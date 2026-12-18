@@ -270,3 +270,20 @@ export function steam(G,p,n=14){const ms=[];const os=[...Array(n)].map(()=>{cons
 export function passport(c=0x1d4f3a){const g=new T.Group(),cm=mat(c,.55,0,{sheen:.4}),pg=mat(0xf4efe2,.8);
  g.add(box(1.0,1.36,.05,.03,cm,0,0,-.03));const pl=label(.92,1.28,(x,w,h)=>{x.fillStyle='#f4efe2';x.fillRect(0,0,w,h);x.fillStyle='#c9d6e6';x.fillRect(w*.08,h*.1,w*.36,h*.36);x.fillStyle='#8a9bb0';x.beginPath();x.arc(w*.26,h*.22,w*.08,0,7);x.fill();x.fillRect(w*.13,h*.32,w*.26,h*.14);x.fillStyle='#9aa3ad';for(let i=0;i<4;i++)x.fillRect(w*.5,h*(.12+i*.09),w*.42*(1-i*.12),h*.03);for(let i=0;i<4;i++)x.fillRect(w*.08,h*(.58+i*.09),w*.84*(1-i*.1),h*.03);x.fillStyle='#555';x.font='700 '+h*.035+'px monospace';x.fillText('P<<<<<<<<<<<<<<<<<<<<<<<<',w*.06,h*.95)});pl.position.z=.002;g.add(pl);
  const cv=new T.Group();cv.position.x=-.5;g.add(cv);const cb=box(1.0,1.36,.05,.03,cm,.5,0,.03);cv.add(cb);const cl=label(.9,1.2,(x,w,h)=>{x.fillStyle='#e8c35a';x.textAlign='center';x.font='900 '+h*.09+'px Arial';x.fillText('PASPORT',w/2,h*.25);x.strokeStyle='#e8c35a';x.lineWidth=w*.02;x.beginPath();x.arc(w/2,h*.55,w*.18,0,7);x.stroke();x.beginPath();x.arc(w/2,h*.55,w*.1,0,7);x.stroke();x.font='700 '+h*.05+'px Arial';x.fillText('* * *',w/2,h*.85)},1);cl.position.set(.5,0,.058);cv.add(cl);g.cover=cv;return g}
+// ---- Kompyuter sichqonchasi (2026-12-18) ----
+// optik sichqoncha: g.shell (korpus materiali), g.led (qizil LED), g.wheel; old tomoni +z
+export function mouse(c=0x23272f,clear=0){const g=new T.Group(),sm=mat(c,.28,.2,{clearcoat:1,clearcoatRoughness:.12,transparent:true,opacity:clear?.28:1,depthWrite:!clear});
+ const shape=geo=>{const p=geo.attributes.position,v=new T.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const z=v.z;v.y*=1-.35*Math.max(0,z)+.08*Math.max(0,-z);v.x*=1-.18*Math.max(0,z);p.setXYZ(i,v.x,v.y,v.z)}geo.computeVertexNormals();return geo};
+ const sh=mesh(shape(new T.SphereGeometry(1,72,48,0,Math.PI*2,0,Math.PI/2)),sm);sh.scale.set(.42,.34,.7);g.add(sh);
+ if(!clear){const ln=mesh(shape(new T.SphereGeometry(1,8,40,0,Math.PI,0,Math.PI/2)),mat(0x0b0c10,.6));ln.scale.set(.012,.342,.702);g.add(ln)}
+ const sk=mesh(new T.CylinderGeometry(1,1,.06,72),mat(0x111318,.6,.1));sk.scale.set(.425,1,.705);sk.position.y=-.03;g.add(sk);
+ const wh=mesh(new T.CylinderGeometry(.075,.075,.06,32),mat(0x3a3f48,.7));wh.rotation.z=Math.PI/2;wh.position.set(0,.215,.25);g.add(wh);if(!clear){const cu=new T.CatmullRomCurve3([[0,0,.66],[0,-.02,.9],[.12,-.03,1.2],[-.08,-.03,1.55]].map(p=>new T.Vector3(...p)));g.add(mesh(new T.TubeGeometry(cu,60,.022,10),mat(0x1b1e25,.5,.1)))}
+ const lm=new T.MeshBasicMaterial({color:0xff2020,toneMapped:false});const led=mesh(new T.SphereGeometry(.04,16,12),lm,0,-.02,.12);g.add(led);
+ g.shell=sm;g.led=led;g.wheel=wh;return g}
+// gilamcha (sichqoncha uchun)
+export function mousePad(w=2.4,d=1.6,c=0x1d3557){return box(w,.05,d,.025,mat(c,.85,0,{sheen:.6}))}
+// karton quti (posilka): g.lid (qopqoq, rotation.x bilan ochiladi)
+export function parcel(w=1,h=.7,d=.8){const g=new T.Group(),cm=mat(0xc08a4e,.8,0),tm=mat(0xe2c58f,.5,0,{clearcoat:.4});
+ g.add(box(w,h,d,.02,cm,0,0,0));g.add(box(w+.01,.08,.2,.005,tm,0,h/2-.03,0));
+ const lw=new T.Group();lw.position.set(0,h/2,-d/2);const lid=box(w+.02,.04,d+.02,.01,cm,0,.02,d/2);lid.add(box(.2,.045,d+.03,.005,tm,0,0,0));lw.add(lid);g.add(lw);g.lid=lw;
+ const st=label(.42,.28,(x,W,H)=>{x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#111';for(let i=0;i<14;i++)x.fillRect(W*.08+i*W*.06,H*.55,W*(.015+.02*(i%3)),H*.35);x.font='800 '+H*.28+'px Arial';x.fillText('POSILKA',W*.08,H*.38)});st.position.set(-w*.2,0,d/2+.006);g.add(st);return g}

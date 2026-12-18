@@ -1,0 +1,20 @@
+{
+ "rubric": "Texnika qanday ishlaydi",
+ "theme": "toq-sariq",
+ "seed": 1,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {"line1": "KOMPYUTER", "line2": "SICHQONCHASI", "pill": "Harakatni qanday sezadi?", "model3d": "sichqoncha"},
+ "scenes": [
+  {"big": "1-QADAM", "name": "QIZIL NUR", "desc": "Ostidagi LED stol yuzasini\nqiya yoritib turadi", "chips": ["LED chiroq", "Linza", "Stol yuzasi"], "model3d": "sichqoncha-nur", "dur": 6.5},
+  {"big": "2-QADAM", "name": "MINI KAMERA", "desc": "Sensor yuzani soniyasiga\nminglab marta suratga oladi", "chips": ["Kamera-sensor", "1000+ rasm/s", "Mayda naqsh"], "model3d": "sichqoncha-kamera", "dur": 6.5},
+  {"big": "3-QADAM", "name": "KURSOR", "desc": "Chip rasmlarni taqqoslab\nsiljishni kursorga beradi", "chips": ["Taqqoslash", "Yo'nalish", "Masofa"], "model3d": "sichqoncha-kursor", "dur": 6.5},
+  {"big": "MASLAHAT", "name": "GILAMCHA", "desc": "Shisha va yaltiroq stolda\nsichqoncha yomon ishlaydi", "chips": ["Shisha — yo'q", "Gilamcha — ha", "Linzani art"], "model3d": "sichqoncha-oyna", "dur": 6.5}
+ ],
+ "outro": {
+  "question": "Sichqonchangga gilamcha ol!",
+  "cta": "Saqlab qo'y",
+  "sub": "Obuna bo'lishni unutma",
+  "rows": [["LED", "stolni yoritadi", "#FFFFFF"], ["Kamera", "minglab rasm oladi", "#FFFFFF"], ["Chip", "kursorni suradi", "#FFFFFF"]]
+ }
+}
