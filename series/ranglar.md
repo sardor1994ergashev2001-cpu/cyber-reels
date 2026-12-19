@@ -32,3 +32,4 @@ Har yangi rolikdan oldin shu ro'yxatga qara, oxirgi 7 rolikda ishlatilmagan rang
 - 2026-12-18 17:00 — binafsha (uyqu necha soat, ovozsiz)
 - 2026-12-19 14:00 — feruza (printer, ovozsiz)
 - 2026-12-19 18:00 — qora-oltin (bankomat skimmer, ovozsiz)
+- 2026-12-19 17:00 — jigarrang (Yer rekordlari 2-qism, ovozsiz)

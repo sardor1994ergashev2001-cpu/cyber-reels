@@ -1,0 +1,72 @@
+{
+ "rubric": "Qiziqarli ma'lumotlar",
+ "theme": "jigarrang",
+ "seed": 3,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "YER REKORDI",
+  "line2": "2-QISM",
+  "pill": "Bilasizmi?",
+  "model3d": "yer-rekord",
+  "say": "Yer sayyorasining yana beshta rekordi!"
+ },
+ "scenes": [
+  {
+   "big": "162 mln km²",
+   "name": "TINCH OKEANI",
+   "desc": "Eng katta okean — barcha\nmateriklar unga sig'adi",
+   "chips": ["Eng katta okean", "½ dan ko'p suv", "Eng chuqur ham"],
+   "model3d": "tinch-okean",
+   "dur": 6.5,
+   "say": "Tinch okeaniga hamma materiklar sig'ib ketadi.",
+   "watermark": "162"
+  },
+  {
+   "big": "9,1 mln km²",
+   "name": "SAHROI KABIR",
+   "desc": "Dunyodagi eng katta\nissiq cho'l — Afrikada",
+   "chips": ["Shimoliy Afrika", "Eng katta issiq", "Qum barxanlari"],
+   "model3d": "sahroi-kabir",
+   "dur": 6.5,
+   "say": "Sahroi Kabir — dunyodagi eng katta issiq cho'l.",
+   "watermark": "9,1"
+  },
+  {
+   "big": "20%",
+   "name": "AMAZONKA",
+   "desc": "Okeanga quyiladigan\nbarcha suvning ~20% i",
+   "chips": ["Eng sersuv daryo", "Janubiy Amerika", "5 tomchidan 1"],
+   "model3d": "amazonka",
+   "dur": 6.5,
+   "say": "Okeanga quyiladigan suvning beshdan biri Amazonkadan keladi.",
+   "watermark": "20%"
+  },
+  {
+   "big": "371 000 km²",
+   "name": "KASPIY",
+   "desc": "Dunyodagi eng katta ko'l\n— uzunligi 1 199 km",
+   "chips": ["Eng katta ko'l", "1 199 km", "5 ta davlat"],
+   "model3d": "kaspiy",
+   "dur": 6.5,
+   "say": "Kaspiy aslida dengiz emas, dunyodagi eng katta ko'l.",
+   "watermark": "371"
+  },
+  {
+   "big": "81%",
+   "name": "GRENLANDIYA",
+   "desc": "Ulkan orolning 81 foizini\nqalin muz qoplagan",
+   "chips": ["2,17 mln km²", "Muz qatlami", "Arktika"],
+   "model3d": "grenlandiya",
+   "dur": 6.5,
+   "say": "Grenlandiyaning beshdan to'rt qismi muz ostida.",
+   "watermark": "81%"
+  }
+ ],
+ "outro": {
+  "question": "Qaysi biri hayratlantirdi?",
+  "cta": "Izohda yoz",
+  "sub": "Obuna bo'lishni unutma",
+  "say": "Qaysi biri hayron qoldirdi? Izohda yoz!"
+ }
+}
