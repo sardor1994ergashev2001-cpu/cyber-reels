@@ -1,0 +1,20 @@
+{
+ "rubric": "Kiberxavfsizlik",
+ "theme": "qora-oltin",
+ "seed": 0,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {"line1": "BANKOMATDAGI", "line2": "TUZOQ", "pill": "Karta va PIN qanday o'g'irlanadi?", "model3d": "skimmer"},
+ "scenes": [
+  {"big": "1-QADAM", "name": "NAKLADKA", "desc": "Karta teshigi ustiga soxta\nqism yopishtiriladi", "chips": ["Skimmer", "Karta nusxasi", "Sezilmaydi"], "model3d": "skimmer-karta", "dur": 6.5},
+  {"big": "2-QADAM", "name": "KAMERA", "desc": "Yashirin kamera yoki soxta\ntugmalar PIN ni yozadi", "chips": ["Mini kamera", "Soxta tugmalar", "PIN kod"], "model3d": "skimmer-kamera", "dur": 6.5},
+  {"big": "3-QADAM", "name": "PUL KETADI", "desc": "Nusxa karta va PIN bilan\npulni boshqa joyda yechadi", "chips": ["Nusxa karta", "PIN ma'lum", "Hisob bo'sh"], "model3d": "skimmer-nusxa", "dur": 6.5},
+  {"big": "HIMOYA", "name": "QOIDA", "desc": "PIN ni kaft bilan yoping,\nteshik qimirlasa, tiqmang", "chips": ["Kaft bilan yop", "Bank ichida", "SMS xabarnoma"], "model3d": "skimmer-himoya", "dur": 6.5}
+ ],
+ "outro": {
+  "question": "PIN ni doim yopib ter!",
+  "cta": "Yaqinlarga ulash",
+  "sub": "Obuna bo'lishni unutma",
+  "rows": [["Teshik qimirlasa", "kartani tiqma", "#FFFFFF"], ["PIN terayotganda", "kaft bilan yop", "#FFFFFF"], ["Shubhali yechim", "bankka qo'ng'iroq", "#FFFFFF"]]
+ }
+}
