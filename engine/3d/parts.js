@@ -287,3 +287,29 @@ export function parcel(w=1,h=.7,d=.8){const g=new T.Group(),cm=mat(0xc08a4e,.8,0
  g.add(box(w,h,d,.02,cm,0,0,0));g.add(box(w+.01,.08,.2,.005,tm,0,h/2-.03,0));
  const lw=new T.Group();lw.position.set(0,h/2,-d/2);const lid=box(w+.02,.04,d+.02,.01,cm,0,.02,d/2);lid.add(box(.2,.045,d+.03,.005,tm,0,0,0));lw.add(lid);g.add(lw);g.lid=lw;
  const st=label(.42,.28,(x,W,H)=>{x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#111';for(let i=0;i<14;i++)x.fillRect(W*.08+i*W*.06,H*.55,W*(.015+.02*(i%3)),H*.35);x.font='800 '+H*.28+'px Arial';x.fillText('POSILKA',W*.08,H*.38)});st.position.set(-w*.2,0,d/2+.006);g.add(st);return g}
+// siyohli printer: g.sheetIn (orqadagi varaq), g.slot (chiqish joyi pozitsiyasi), g.panel (ekran)
+export function printer(c=0xeef1f5){const g=new T.Group(),wh=mat(c,.3,0,{clearcoat:.8,clearcoatRoughness:.2}),gr=mat(0x2c313a,.4,.2,{clearcoat:.4});
+ g.add(box(2.1,.6,1.2,.09,wh,0,0,0));g.add(box(2.0,.05,1.1,.02,mat(0xd5dae1,.35,0,{clearcoat:.6}),0,.31,0));
+ g.add(box(1.5,.08,.1,.03,gr,0,-.06,.58));g.add(box(1.4,.03,.55,.01,mat(0xcfd5dc,.4),0,-.24,.85));
+ g.add(box(1.5,.5,.06,.02,mat(0xdfe4ea,.4),0,.48,-.62));g.children.at(-1).rotation.x=-.3;
+ const sin=box(1.3,.62,.01,.005,mat(0xffffff,.7),0,.58,-.58);sin.rotation.x=-.3;g.add(sin);g.sheetIn=sin;
+ const pn=label(.5,.22,(x,w,h)=>{x.fillStyle='#0f2a3a';x.fillRect(0,0,w,h);x.fillStyle='#5ee7ff';x.font='900 '+h*.45+'px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText('PRINT',w/2,h/2)},1);
+ const pb=grp(box(.6,.3,.05,.03,gr),pn);pn.position.z=.03;pb.position.set(.62,.2,.6);pb.rotation.x=-.5;g.add(pb);g.panel=pn;
+ for(const[x,cc]of[[-.75,0x39ff88],[-.6,0x5ee7ff]]){g.add(mesh(new T.SphereGeometry(.035,16,12),new T.MeshBasicMaterial({color:cc,toneMapped:false}),x,.18,.61))}
+ g.slot=new T.Vector3(0,-.06,.62);return g}
+// printer kallagi: 4 rangli kartrij (C,M,Y,K) + soplolar plastinkasi; g.nozzle (tomchilar chiqadigan nuqta, mahalliy)
+export function printHead(){const g=new T.Group();g.add(box(1.0,.32,.5,.05,mat(0x30353f,.35,.3,{clearcoat:.5}),0,0,0));
+ [0x00b7eb,0xe5007e,0xffd400,0x1a1a1a].forEach((c,i)=>g.add(box(.2,.42,.38,.04,mat(c,.25,.1,{clearcoat:1,clearcoatRoughness:.1}),-.33+i*.22,.36,0)));
+ g.add(box(.8,.04,.3,.01,steel(),0,-.18,0));g.cols=[0x00b7eb,0xe5007e,0xffd400,0x1a1a1a];return g}
+// bankomat (zamonaviy): g.screen (ekran label), g.slotPos, g.keys (tugmalar), g.cashPos
+export function atm(c=0x4a5563){const g=new T.Group(),bd=mat(c,.35,.6,{clearcoat:.4}),dk=dark(),st=steel();
+ g.add(box(1.7,2.3,.7,.08,bd,0,0,0));g.add(box(1.5,.32,.06,.04,mat(0x1d6f5a,.35,.2,{clearcoat:.6}),0,.95,.36));
+ const lt=label(1.3,.22,text('BANKOMAT','#ffffff',.72),1);lt.position.set(0,.95,.395);g.add(lt);
+ g.add(box(1.16,.72,.05,.03,dk,0,.4,.36));const sc=label(1.04,.62,(x,W,H)=>{const gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#1a5bd0');gr.addColorStop(1,'#0b2e6e');x.fillStyle=gr;x.fillRect(0,0,W,H);x.fillStyle='#fff';x.font='800 '+H*.16+'px Arial';x.textAlign='center';x.fillText('Kartani',W/2,H*.4);x.fillText('kiriting',W/2,H*.62)},1);sc.position.set(0,.4,.39);g.add(sc);g.screen=sc;
+ g.add(box(.6,.12,.12,.03,dk,.42,-.12,.38));const gl=mesh(new T.BoxGeometry(.4,.025,.02),new T.MeshBasicMaterial({color:0x39ff88,toneMapped:false}),.42,-.12,.45);g.add(gl);g.slotLight=gl;g.slotPos=new T.Vector3(.42,-.12,.45);
+ g.keys=[];const km=mat(0xe8ebf0,.3,.6);for(let r=0;r<4;r++)for(let k=0;k<3;k++){const o=box(.15,.1,.05,.02,km,-.5+k*.19,-.08-r*.14,.38);g.add(o);g.keys.push(o)}
+ for(const[y,cc]of[[-.08,0xd63b3b],[-.22,0xe8c33a],[-.36,0x2fb35a]]){g.add(box(.17,.1,.05,.02,mat(cc,.35,.2),.1,y,.38))}
+ g.add(box(.5,.04,.1,.01,dk,.42,-.4,.38));g.add(box(1.0,.1,.12,.03,dk,0,-.72,.38));g.cashPos=new T.Vector3(0,-.72,.46);return g}
+// skimmer nakladka (karta teshigi ustiga qo'yiladigan soxta qism)
+export function skimmer(c=0x5a6472){const g=new T.Group();g.add(box(.66,.26,.22,.06,mat(c,.4,.5,{clearcoat:.3})));g.add(box(.44,.04,.03,.01,dark(),0,0,.11));
+ const lm=new T.MeshBasicMaterial({color:0x39ff88,toneMapped:false});g.add(mesh(new T.BoxGeometry(.4,.02,.02),lm,0,-.06,.115));return g}
