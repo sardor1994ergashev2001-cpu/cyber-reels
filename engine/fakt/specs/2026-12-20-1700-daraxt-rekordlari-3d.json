@@ -1,0 +1,119 @@
+{
+ "rubric": "Qiziqarli ma'lumotlar",
+ "theme": "kulrang",
+ "seed": 1,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "DARAXTLAR",
+  "line2": "REKORDLARI",
+  "pill": "Bilasizmi?",
+  "model3d": "daraxt-hook",
+  "say": "Dunyodagi eng hayratlanarli beshta daraxt!"
+ },
+ "scenes": [
+  {
+   "big": "116 m",
+   "name": "HYPERION",
+   "desc": "Dunyodagi eng baland\ntirik daraxt",
+   "chips": [
+    "Sekvoya",
+    "Kaliforniya",
+    "2019 o'lchovi"
+   ],
+   "model3d": "hyperion",
+   "dur": 6.5,
+   "say": "Hyperion — balandligi 116 metr, eng baland tirik daraxt.",
+   "watermark": "116"
+  },
+  {
+   "big": "1 487 m³",
+   "name": "GEN. SHERMAN",
+   "desc": "Hajmi bo'yicha dunyodagi\neng katta daraxt",
+   "chips": [
+    "Ulkan sekvoya",
+    "Bo'yi 84 m",
+    "Tag eni 11 m"
+   ],
+   "model3d": "sherman",
+   "dur": 6.5,
+   "say": "General Sherman — hajmi bo'yicha dunyodagi eng katta daraxt.",
+   "watermark": "1487"
+  },
+  {
+   "big": "4 800+ yil",
+   "name": "METUSELAH",
+   "desc": "Yer yuzidagi eng qari\ndaraxtlardan biri",
+   "chips": [
+    "Qarag'ay",
+    "Piramidadan qari",
+    "Joyi sir"
+   ],
+   "model3d": "metuselah",
+   "dur": 6.5,
+   "say": "Metuselah qarag'ayi to'rt ming sakkiz yuz yoshdan oshgan.",
+   "watermark": "4800"
+  },
+  {
+   "big": "47 000",
+   "name": "PANDO",
+   "desc": "47 000 ta tana — aslida\nbitta daraxt (klon)",
+   "chips": [
+    "Terak",
+    "43 gektar",
+    "~5 800 tonna"
+   ],
+   "model3d": "pando",
+   "dur": 6.5,
+   "say": "Pando o'rmoni aslida bitta daraxt — hamma tanalar bir ildizdan.",
+   "watermark": "47K"
+  },
+  {
+   "big": "91 sm",
+   "name": "BAMBUK",
+   "desc": "Ba'zi turlari bir kunda\n91 sm gacha o'sadi",
+   "chips": [
+    "Eng tez o'simlik",
+    "Soatiga ~4 sm",
+    "Aslida — o't"
+   ],
+   "model3d": "bambuk",
+   "dur": 6.5,
+   "say": "Bambuk bir kunda 91 santimetrgacha o'sishi mumkin.",
+   "watermark": "91"
+  }
+ ],
+ "outro": {
+  "question": "Qaysi biri hayratlantirdi?",
+  "cta": "Izohda yoz",
+  "sub": "Obuna bo'lishni unutma",
+  "say": "Qaysi biri hayron qoldirdi? Izohda yoz!",
+  "rows": [
+   [
+    "Hyperion",
+    "116 m",
+    ""
+   ],
+   [
+    "Gen. Sherman",
+    "1 487 m³",
+    ""
+   ],
+   [
+    "Metuselah",
+    "4 800+ yil",
+    ""
+   ],
+   [
+    "Pando",
+    "47 000",
+    ""
+   ],
+   [
+    "Bambuk",
+    "91 sm",
+    ""
+   ]
+  ]
+ }
+}

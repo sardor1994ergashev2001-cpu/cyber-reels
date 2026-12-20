@@ -35,3 +35,4 @@ Har yangi rolikdan oldin shu ro'yxatga qara, oxirgi 7 rolikda ishlatilmagan rang
 - 2026-12-19 17:00 — jigarrang (Yer rekordlari 2-qism, ovozsiz)
 - 2026-12-20 14:00 — kok (fen, ovozsiz)
 - 2026-12-20 18:00 — pushti (soxta posilka SMS, ovozsiz)
+- 2026-12-20 17:00 — kulrang (daraxtlar rekordlari, ovozsiz)
