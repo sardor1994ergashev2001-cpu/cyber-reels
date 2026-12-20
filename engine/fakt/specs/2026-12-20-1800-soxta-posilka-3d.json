@@ -1,0 +1,20 @@
+{
+ "rubric": "Kiberxavfsizlik",
+ "theme": "pushti",
+ "seed": 3,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {"line1": "POSILKA", "line2": "TUZOG'I", "pill": "\"Posilkangiz qoldi\" SMS keldimi?", "model3d": "posilka"},
+ "scenes": [
+  {"big": "1-QADAM", "name": "SMS HAVOLA", "desc": "\"Posilka qaytariladi\" deb\nshoshiltiruvchi havola", "chips": ["Noma'lum raqam", "Shoshiltirish", "Soxta sayt"], "model3d": "posilka-sms", "dur": 6.5},
+  {"big": "2-QADAM", "name": "KICHIK TO'LOV", "desc": "Yetkazish uchun 3 500 so'm\nso'rab, karta kiritiladi", "chips": ["Karta raqami", "Amal muddati", "SMS kod"], "model3d": "posilka-sahifa", "dur": 6.5},
+  {"big": "3-QADAM", "name": "PUL KETADI", "desc": "Karta va SMS kod bilan\nhisobni bo'shatadi", "chips": ["Karta ma'lumoti", "SMS kod", "Hisob bo'sh"], "model3d": "posilka-pul", "dur": 6.5},
+  {"big": "HIMOYA", "name": "QOIDA", "desc": "Havolani bosmang, trekni\nrasmiy ilovada tekshiring", "chips": ["Havola yo'q", "Rasmiy ilova", "Kod bermang"], "model3d": "posilka-himoya", "dur": 6.5}
+ ],
+ "outro": {
+  "question": "Posilka SMS ga ishonma!",
+  "cta": "Yaqinlarga ulash",
+  "sub": "Obuna bo'lishni unutma",
+  "rows": [["SMS dagi havola", "bosilmaydi", "#FFFFFF"], ["Trek raqam", "rasmiy ilovada", "#FFFFFF"], ["SMS kod", "hech kimga berilmaydi", "#FFFFFF"]]
+ }
+}
