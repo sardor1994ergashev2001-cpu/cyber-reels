@@ -1,0 +1,20 @@
+{
+ "rubric": "Texnika qanday ishlaydi",
+ "theme": "kok",
+ "seed": 1,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {"line1": "FEN", "line2": "QANDAY ISHLAR", "pill": "Issiq havo qayerdan keladi?", "model3d": "fen"},
+ "scenes": [
+  {"big": "1-QADAM", "name": "VENTILYATOR", "desc": "Motor parraklarni aylantirib,\norqadan havo so'radi", "chips": ["Motor", "Parraklar", "Havo oqimi"], "model3d": "fen-motor", "dur": 6.5},
+  {"big": "2-QADAM", "name": "SPIRAL", "desc": "Tok qizdirgan sim spiral\nustidagi havoni isitadi", "chips": ["Nixrom sim", "Qizish", "Issiq havo"], "model3d": "fen-spiral", "dur": 6.5},
+  {"big": "3-QADAM", "name": "HIMOYA", "desc": "Juda qizib ketsa datchik\ntokni uzadi, so'ng yoqadi", "chips": ["Harorat datchigi", "Tok uziladi", "Yong'indan himoya"], "model3d": "fen-termostat", "dur": 6.5},
+  {"big": "MASLAHAT", "name": "TO'RNI TOZALA", "desc": "Orqa to'r chang bilan\ntiqilsa, fen qizib ketadi", "chips": ["Orqa to'r", "Oyda 1 marta", "Uzoq xizmat"], "model3d": "fen-maslahat", "dur": 6.5}
+ ],
+ "outro": {
+  "question": "Fening orqasiga qara!",
+  "cta": "Saqlab qo'y",
+  "sub": "Obuna bo'lishni unutma",
+  "rows": [["Ventilyator", "havoni so'radi", "#FFFFFF"], ["Spiral", "havoni isitadi", "#FFFFFF"], ["Datchik", "qizishdan saqlaydi", "#FFFFFF"]]
+ }
+}

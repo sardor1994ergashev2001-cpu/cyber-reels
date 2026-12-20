@@ -313,3 +313,27 @@ export function atm(c=0x4a5563){const g=new T.Group(),bd=mat(c,.35,.6,{clearcoat
 // skimmer nakladka (karta teshigi ustiga qo'yiladigan soxta qism)
 export function skimmer(c=0x5a6472){const g=new T.Group();g.add(box(.66,.26,.22,.06,mat(c,.4,.5,{clearcoat:.3})));g.add(box(.44,.04,.03,.01,dark(),0,0,.11));
  const lm=new T.MeshBasicMaterial({color:0x39ff88,toneMapped:false});g.add(mesh(new T.BoxGeometry(.4,.02,.02),lm,0,-.06,.115));return g}
+// ---- Soch quritgich (fen, 2026-12-20) ----
+// fen: o'q x bo'ylab (orqa -x, burun +x). g.fan (aylanadi: rotation.x), g.coil.glow(0..1), g.shellMat (cut=1 bo'lsa shaffof), g.grille (orqa to'r guruhi)
+export function hairDryer(c=0x7b2fd0,cut=0){const g=new T.Group(),sm=mat(c,.22,.15,{clearcoat:1,clearcoatRoughness:.1,transparent:true,opacity:cut?.22:1,depthWrite:!cut,side:cut?T.DoubleSide:T.FrontSide});g.shellMat=sm;
+ const bar=mesh(new T.CylinderGeometry(.4,.4,1.3,64,1,!!cut),sm,-.05,0,0);bar.rotation.z=Math.PI/2;g.add(bar);
+ const rr=mesh(new T.TorusGeometry(.4,.045,16,64),mat(0x1b1f27,.35,.3),-.7,0,0);rr.rotation.y=Math.PI/2;g.add(rr);
+ const noz=mesh(new T.CylinderGeometry(.3,.4,.42,64,1,true),sm,.81,0,0);noz.rotation.z=-Math.PI/2;g.add(noz);
+ const nr=mesh(new T.TorusGeometry(.3,.035,14,64),mat(0x1b1f27,.35,.3),1.02,0,0);nr.rotation.y=Math.PI/2;g.add(nr);if(!cut){const fd=mesh(new T.CircleGeometry(.29,48),mat(0x14161b,.6,.3),.96,0,0);fd.rotation.y=Math.PI/2;g.add(fd)}
+ const gr=new T.Group();gr.position.x=-.7;const gm=mat(0x2a2f37,.4,.5);for(const r of[.1,.2,.3])gr.add((()=>{const o=mesh(new T.TorusGeometry(r,.018,8,48),gm);o.rotation.y=Math.PI/2;return o})());
+ for(let i=0;i<8;i++){const o=mesh(new T.BoxGeometry(.02,.78,.025),gm);o.rotation.x=i*Math.PI/8;gr.add(o)}g.add(gr);g.grille=gr;
+ const hm=mat(c,.25,.15,{clearcoat:1});const hd=box(.34,1.05,.3,.14,hm,0,0,0);const H=new T.Group();H.add(hd);H.add(box(.1,.22,.06,.04,mat(0xf2f4f7,.3),0,.18,.16),box(.1,.12,.06,.04,mat(0xff4d6d,.3),0,-.12,.16));H.position.set(-.22,-.75,0);H.rotation.z=-.22;g.add(H);
+ const cu=new T.CatmullRomCurve3([[-.1,-1.25,0],[-.05,-1.45,.05],[.2,-1.6,.1],[.6,-1.62,.05]].map(p=>new T.Vector3(...p)));g.add(mesh(new T.TubeGeometry(cu,40,.04,12),mat(0x1b1f27,.5,.1)));
+ // ichki: motor + ventilyator
+ const fan=new T.Group();fan.position.x=-.52;const hub=mesh(new T.CylinderGeometry(.08,.08,.1,24),gold());hub.rotation.z=Math.PI/2;fan.add(hub);
+ for(let i=0;i<7;i++){const b=mesh(new T.BoxGeometry(.02,.3,.11),mat(0xe8ecf2,.3,.4));b.position.y=.19;const p=new T.Group();p.add(b);b.rotation.y=.5;p.rotation.x=i*Math.PI*2/7;fan.add(p)}g.add(fan);g.fan=fan;
+ const mot=mesh(new T.CylinderGeometry(.13,.13,.24,32),mat(0x8a5a2b,.35,.8),-.32,0,0);mot.rotation.z=Math.PI/2;g.add(mot);g.motor=mot;
+ // ichki: spiral qizdirgich (nixrom)
+ const fm=new T.MeshStandardMaterial({color:0x6b6f75,emissive:0xff5a1a,emissiveIntensity:0,roughness:.4,metalness:.6,toneMapped:false});const pts=[];for(let i=0;i<=400;i++){const u=i/400,a=u*Math.PI*2*16;pts.push(new T.Vector3(-.12+.82*u,Math.cos(a)*.24,Math.sin(a)*.24))}
+ const coil=mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),800,.016,8),fm);g.add(coil);const mica=mat(0xe8d9a8,.6,0,{transparent:true,opacity:.8});for(const r of[0,Math.PI/2]){const o=box(.84,.5,.012,.005,mica,.29,0,0);o.rotation.x=r;g.add(o)}
+ const pl=new T.PointLight(0xff6a2a,0,3,1.5);pl.position.set(.3,0,.3);g.add(pl);g.coil=coil;coil.glow=k=>{fm.emissiveIntensity=k*3.2;fm.color.setRGB(.42+.5*k,.43-.1*k,.46-.3*k);pl.intensity=k*2.5};coil.glow(0);
+ if(!cut){fan.visible=false;mot.visible=false;coil.visible=false;g.children.filter(o=>o.material===mica).forEach(o=>o.visible=false)}
+ return g}
+// havo zarralari: G ga n ta shar; upd(t, from, to, colFn(f)) -> f 0..1 yo'l bo'ylab
+export function airFlow(G,n=40,r=.03){const m=[...Array(n)].map(()=>new T.MeshBasicMaterial({color:0x7fd8ff,transparent:true,opacity:.85,toneMapped:false,depthWrite:false}));const os=m.map(mm=>{const o=mesh(new T.SphereGeometry(r,10,8),mm);G.add(o);return o});
+ return (t,x0,x1,rad,col,sp=.5)=>os.forEach((o,i)=>{const f=((t*sp)+i/n)%1,a=i*2.399,rr=rad*(.3+.7*((i*37)%10)/10);o.position.set(x0+(x1-x0)*f,Math.cos(a)*rr,Math.sin(a)*rr);const c=col(f);o.material.color.setRGB(c[0],c[1],c[2]);o.material.opacity=.9*Math.min(1,f*8,(1-f)*6)})}
