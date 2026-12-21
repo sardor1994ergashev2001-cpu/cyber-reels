@@ -1,0 +1,79 @@
+{
+ "rubric": "Qiziqarli ma'lumotlar",
+ "theme": "binafsha",
+ "seed": 2,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "QOR VA MUZ",
+  "line2": "5 TA SIR",
+  "pill": "Bilasizmi?",
+  "model3d": "qor-hook",
+  "say": "Qor va muz haqida beshta hayratlanarli fakt!"
+ },
+ "scenes": [
+  {
+   "big": "6 QIRRA",
+   "name": "QOR PARCHASI",
+   "watermark": "6",
+   "desc": "Har bir qor parchasi\nolti qirrali bo'ladi",
+   "chips": ["Suv molekulasi", "Olti burchak", "Har biri noyob"],
+   "model3d": "qor-parcha",
+   "dur": 6.5,
+   "say": "Har bir qor parchasi olti qirrali bo'ladi."
+  },
+  {
+   "big": "SHAFFOF",
+   "name": "QOR OQ EMAS",
+   "watermark": "0",
+   "desc": "Muz kristali shaffof,\nnurni sochgani uchun oq",
+   "chips": ["Ko'p qirralar", "Nur sochiladi", "Oq ko'rinadi"],
+   "model3d": "qor-shaffof",
+   "dur": 6.5,
+   "say": "Qor aslida shaffof. Nurni sochgani uchun oq ko'rinadi."
+  },
+  {
+   "big": "~9%",
+   "name": "MUZ YENGIL",
+   "watermark": "9",
+   "desc": "Muzlaganda zichlik ~9%\nkamayadi, muz suzadi",
+   "chips": ["Hajm ortadi", "Muz suzadi", "Shisha yoriladi"],
+   "model3d": "muz-kengayish",
+   "dur": 6.5,
+   "say": "Suv muzlaganda kengayadi, shuning uchun muz suvda suzadi."
+  },
+  {
+   "big": "90%",
+   "name": "AYSBERG",
+   "watermark": "90",
+   "desc": "Aysbergning 90 foizi\nsuv ostida yashiringan",
+   "chips": ["Ustida 10%", "Ostida 90%", "Kemalarga xavf"],
+   "model3d": "aysberg",
+   "dur": 6.5,
+   "say": "Aysbergning to'qson foizi suv ostida yashiringan."
+  },
+  {
+   "big": "4,9 km",
+   "name": "ANTARKTIDA",
+   "watermark": "4,9",
+   "desc": "Muz qatlami eng qalin\njoyida qariyb 4,9 km",
+   "chips": ["14 mln km²", "Eng katta muz", "Pingvinlar uyi"],
+   "model3d": "antarktida",
+   "dur": 6.5,
+   "say": "Antarktida muzi eng qalin joyida qariyb besh kilometr."
+  }
+ ],
+ "outro": {
+  "question": "Qaysi biri yangilik bo'ldi?",
+  "cta": "Izohda yoz",
+  "sub": "Obuna bo'lishni unutma",
+  "say": "Qaysi biri siz uchun yangilik bo'ldi? Izohda yozing!",
+  "rows": [
+   ["Qor parchasi", "6 qirra", ""],
+   ["Qor rangi", "shaffof", ""],
+   ["Muz zichligi", "~9% kam", ""],
+   ["Aysberg", "90% ostida", ""],
+   ["Antarktida", "4,9 km", ""]
+  ]
+ }
+}
