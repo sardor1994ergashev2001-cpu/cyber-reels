@@ -1,0 +1,20 @@
+{
+ "rubric": "Kiberxavfsizlik",
+ "theme": "yashil",
+ "seed": 0,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {"line1": "BEGONA USB", "line2": "XAVFI", "pill": "Aeroportda telefon quvvatlaysizmi?", "model3d": "usb-zaryad"},
+ "scenes": [
+  {"big": "1-QADAM", "name": "IKKI YO'L", "desc": "USB simdan tok ham,\nma'lumot ham o'tadi", "chips": ["Tok", "Ma'lumot", "Bitta sim"], "model3d": "usb-sim", "dur": 6.5},
+  {"big": "2-QADAM", "name": "YASHIRIN CHIP", "desc": "Ommaviy port yoki simga\nqurilma o'rnatilishi mumkin", "chips": ["Vokzal", "Aeroport", "Begona sim"], "model3d": "usb-yashirin", "dur": 6.5},
+  {"big": "3-QADAM", "name": "RUXSAT", "desc": "\"Ruxsat\" bossangiz, rasm va\nkontaktlar ko'chirilishi mumkin", "chips": ["Rasmlar", "Kontaktlar", "Xabarlar"], "model3d": "usb-ruxsat", "dur": 6.5},
+  {"big": "HIMOYA", "name": "QOIDA", "desc": "O'z adapteringiz bilan\nrozetkaga yoki powerbankka", "chips": ["O'z adapter", "Powerbank", "Faqat zaryad"], "model3d": "usb-himoya", "dur": 6.5}
+ ],
+ "outro": {
+  "question": "Begona USB ga ishonma!",
+  "cta": "Yaqinlarga ulash",
+  "sub": "Obuna bo'lishni unutma",
+  "rows": [["Ommaviy USB port", "xavfli bo'lishi mumkin", "#FFFFFF"], ["O'z adapteringiz", "rozetkaga ulanadi", "#FFFFFF"], ["\"Ruxsat\" so'rasa", "rad eting", "#FFFFFF"]]
+ }
+}

@@ -37,3 +37,4 @@ Har yangi rolikdan oldin shu ro'yxatga qara, oxirgi 7 rolikda ishlatilmagan rang
 - 2026-12-20 18:00 — pushti (soxta posilka SMS, ovozsiz)
 - 2026-12-20 17:00 — kulrang (daraxtlar rekordlari, ovozsiz)
 - 2026-12-21 14:00 — toq-sariq (telefon kamerasi, ovozsiz)
+- 2026-12-21 18:00 — yashil (ommaviy USB zaryad, ovozsiz)
