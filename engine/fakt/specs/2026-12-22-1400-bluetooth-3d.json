@@ -1,0 +1,20 @@
+{
+ "rubric": "Texnika qanday ishlaydi",
+ "theme": "feruza",
+ "seed": 1,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {"line1": "BLUETOOTH", "line2": "QANDAY ISHLAR", "pill": "Simsiz quloqchin ovozni qanday oladi?", "model3d": "bt"},
+ "scenes": [
+  {"big": "1-QADAM", "name": "RAQAMGA", "desc": "Telefon ovozni 0 va 1 dan\niborat signalga aylantiradi", "chips": ["Ovoz", "0 va 1", "Siqish"], "model3d": "bt-kodlash", "dur": 6.5},
+  {"big": "2-QADAM", "name": "RADIO TO'LQIN", "desc": "2.4 GHz to'lqin, kanaldan\nkanalga tez sakrab uchadi", "chips": ["2.4 GHz", "~10 metr", "Simsiz"], "model3d": "bt-tolqin", "dur": 6.5},
+  {"big": "3-QADAM", "name": "QULOQCHIN", "desc": "Chip signalni qabul qiladi,\ndinamik uni ovozga aylantiradi", "chips": ["Chip", "Dinamik", "Batareya"], "model3d": "bt-quloqchin", "dur": 6.5},
+  {"big": "MASLAHAT", "name": "YAQIN TUTING", "desc": "Devor va uzoq masofa\nsignalni susaytiradi", "chips": ["Devor", "Masofa", "Uzilish"], "model3d": "bt-maslahat", "dur": 6.5}
+ ],
+ "outro": {
+  "question": "Quloqchin uzilyaptimi?",
+  "cta": "Saqlab qo'y",
+  "sub": "Obuna bo'lishni unutma",
+  "rows": [["Telefon", "ovozni raqamga aylantiradi", "#FFFFFF"], ["Radio to'lqin", "2.4 GHz da uchadi", "#FFFFFF"], ["Quloqchin", "uni ovozga qaytaradi", "#FFFFFF"]]
+ }
+}
