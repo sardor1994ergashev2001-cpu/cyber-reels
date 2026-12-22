@@ -40,3 +40,4 @@ Har yangi rolikdan oldin shu ro'yxatga qara, oxirgi 7 rolikda ishlatilmagan rang
 - 2026-12-21 18:00 — yashil (ommaviy USB zaryad, ovozsiz)
 - 2026-12-21 17:00 — binafsha (qor va muz, ovozsiz)
 - 2026-12-22 14:00 — feruza (Bluetooth, ovozsiz)
+- 2026-12-22 18:00 — qizil (ekranni ulashish firibgarligi, ovozsiz)

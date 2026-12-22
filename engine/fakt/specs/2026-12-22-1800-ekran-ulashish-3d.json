@@ -1,0 +1,20 @@
+{
+ "rubric": "Kiberxavfsizlik",
+ "theme": "qizil",
+ "seed": 3,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {"line1": "EKRANNI", "line2": "ULASHMANG", "pill": "Bank nomidan ilova so'rashdimi?", "model3d": "ekran"},
+ "scenes": [
+  {"big": "1-QADAM", "name": "QO'NG'IROQ", "desc": "\"Bank xodimi\" kartangizda\nshubhali amal bor deydi", "chips": ["Vahima", "Shoshiltirish", "Noma'lum raqam"], "model3d": "ekran-qongiroq", "dur": 6.5},
+  {"big": "2-QADAM", "name": "ILOVA", "desc": "\"Himoya uchun\" ekranni\nulashish ilovasini so'raydi", "chips": ["Ilova", "Ruxsat", "Boshqaruv"], "model3d": "ekran-ilova", "dur": 6.5},
+  {"big": "3-QADAM", "name": "EKRAN OCHIQ", "desc": "Firibgar ekraningizni ko'radi:\nSMS kod, PIN, bank ilovasi", "chips": ["SMS kod", "PIN", "Pul o'tkazma"], "model3d": "ekran-korish", "dur": 6.5},
+  {"big": "HIMOYA", "name": "QOIDA", "desc": "Qo'ng'iroqni uzing, kartadagi\nraqamga o'zingiz qo'ng'iroq qiling", "chips": ["Uzing", "Rad eting", "O'zingiz qo'ng'iroq"], "model3d": "ekran-himoya", "dur": 6.5}
+ ],
+ "outro": {
+  "question": "Ekraningiz faqat sizniki!",
+  "cta": "Yaqinlarga ulash",
+  "sub": "Obuna bo'lishni unutma",
+  "rows": [["Bank", "ilova o'rnatishni so'ramaydi", "#FFFFFF"], ["Ekranni ulashish", "begonaga ruxsat yo'q", "#FFFFFF"], ["SMS kod", "hech kimga aytilmaydi", "#FFFFFF"]]
+ }
+}
