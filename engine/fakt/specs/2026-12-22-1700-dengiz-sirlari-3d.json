@@ -1,0 +1,79 @@
+{
+ "rubric": "Qiziqarli ma'lumotlar",
+ "theme": "kok",
+ "seed": 1,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "DENGIZ",
+  "line2": "5 TA SIR",
+  "pill": "Bilasizmi?",
+  "model3d": "dengiz-hook",
+  "say": "Dengiz jonzotlari haqida beshta hayratlanarli fakt!"
+ },
+ "scenes": [
+  {
+   "big": "3 YURAK",
+   "name": "SAKKIZOYOQ",
+   "watermark": "3",
+   "desc": "Sakkizoyoqning 3 yuragi\nva ko'k qoni bor",
+   "chips": ["2 tasi — jabraga", "1 tasi — tanaga", "Mis — ko'k qon"],
+   "model3d": "sakkizoyoq",
+   "dur": 6.5,
+   "say": "Sakkizoyoqning uchta yuragi bor, qoni esa ko'k."
+  },
+  {
+   "big": "95% SUV",
+   "name": "MEDUZA",
+   "watermark": "95",
+   "desc": "Miyasi, yuragi va qoni\nyo'q — tanasi 95% suv",
+   "chips": ["Miyasiz", "Yuraksiz", "Nerv to'ri bor"],
+   "model3d": "meduza",
+   "dur": 6.5,
+   "say": "Meduzaning miyasi ham, yuragi ham, qoni ham yo'q."
+  },
+  {
+   "big": "OTA TUG'ADI",
+   "name": "DENGIZ OTI",
+   "watermark": "1000",
+   "desc": "Bolalarni ota tug'adi:\n1 000 tagacha bola",
+   "chips": ["Ona tuxum beradi", "Ota xaltasida", "1 000 tagacha"],
+   "model3d": "dengiz-oti",
+   "dur": 6.5,
+   "say": "Dengiz otida bolalarni ota tug'adi."
+  },
+  {
+   "big": "QONSIZ",
+   "name": "DENGIZ YULDUZI",
+   "watermark": "5",
+   "desc": "Qon o'rniga dengiz suvi,\nqo'lini qayta o'stiradi",
+   "chips": ["Baliq emas", "~2 000 tur", "Qo'li o'sadi"],
+   "model3d": "dengiz-yulduzi",
+   "dur": 6.5,
+   "say": "Dengiz yulduzida qon yo'q, uzilgan qo'lini qayta o'stiradi."
+  },
+  {
+   "big": "ISSIQ QUM",
+   "name": "TOSHBAQA",
+   "watermark": "100",
+   "desc": "Bola jinsini qum issig'i\nhal qiladi",
+   "chips": ["~100 tuxum", "Issiq — urg'ochi", "Salqin — erkak"],
+   "model3d": "toshbaqa",
+   "dur": 6.5,
+   "say": "Toshbaqa bolasining jinsini qum harorati hal qiladi."
+  }
+ ],
+ "outro": {
+  "question": "Qaysi biri yangilik bo'ldi?",
+  "cta": "Izohda yoz",
+  "sub": "Obuna bo'lishni unutma",
+  "say": "Qaysi biri siz uchun yangilik bo'ldi? Izohda yozing!",
+  "rows": [
+   ["Sakkizoyoq", "3 yurak", ""],
+   ["Meduza", "95% suv", ""],
+   ["Dengiz oti", "ota tug'adi", ""],
+   ["Dengiz yulduzi", "qonsiz", ""],
+   ["Toshbaqa", "qum hal qiladi", ""]
+  ]
+ }
+}
