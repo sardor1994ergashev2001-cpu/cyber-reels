@@ -1,0 +1,20 @@
+{
+ "rubric": "Texnika qanday ishlaydi",
+ "theme": "yalpiz",
+ "seed": 2,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {"line1": "LIFT", "line2": "QANDAY ISHLAR", "pill": "Kabina qavatma-qavat qanday yuradi?", "model3d": "lift"},
+ "scenes": [
+  {"big": "1-QADAM", "name": "MOTOR VA TROS", "desc": "Motor shkivni aylantiradi,\npo'lat tros kabinani tortadi", "chips": ["Motor", "Shkiv", "Po'lat tros"], "model3d": "lift-motor", "dur": 6.5},
+  {"big": "2-QADAM", "name": "POSANGI", "desc": "Tros uchidagi og'ir yuk\nkabinani muvozanatlaydi", "chips": ["Qarshi yuk", "Kam energiya", "Muvozanat"], "model3d": "lift-posangi", "dur": 6.5},
+  {"big": "3-QADAM", "name": "TO'XTASH", "desc": "Datchik qavatni topadi,\ntormoz kabinani ushlaydi", "chips": ["Datchik", "Tormoz", "Eshik"], "model3d": "lift-tormoz", "dur": 6.5},
+  {"big": "MASLAHAT", "name": "ZINADAN YURING", "desc": "Yong'in yoki zilzilada\nliftga chiqmang", "chips": ["Yong'in", "Zilzila", "Zina"], "model3d": "lift-maslahat", "dur": 6.5}
+ ],
+ "outro": {
+  "question": "Liftda qolib ketganmisiz?",
+  "cta": "Saqlab qo'y",
+  "sub": "Obuna bo'lishni unutma",
+  "rows": [["Motor", "shkiv va trosni tortadi", "#FFFFFF"], ["Posangi", "kabinani muvozanatlaydi", "#FFFFFF"], ["Datchik", "qavatda to'xtatadi", "#FFFFFF"]]
+ }
+}
