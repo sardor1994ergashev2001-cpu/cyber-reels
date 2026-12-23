@@ -1,0 +1,79 @@
+{
+ "rubric": "Qiziqarli ma'lumotlar",
+ "theme": "osmon",
+ "seed": 2,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "ASALARI",
+  "line2": "5 TA SIR",
+  "pill": "Bilasizmi?",
+  "model3d": "ari-hook",
+  "say": "Asalarilar haqida beshta hayratlanarli fakt!"
+ },
+ "scenes": [
+  {
+   "big": "1/12 QOSHIQ",
+   "name": "ISHCHI ARI",
+   "watermark": "12",
+   "desc": "Bir ari butun umrida\n1/12 qoshiq asal yig'adi",
+   "chips": ["12 ari — 1 qoshiq", "50–100 gul", "bir uchishda"],
+   "model3d": "ari-qoshiq",
+   "dur": 6.5,
+   "say": "Bitta ari butun umrida atigi o'n ikkidan bir choy qoshiq asal yig'adi."
+  },
+  {
+   "big": "230 MARTA",
+   "name": "QANOTLAR",
+   "watermark": "230",
+   "desc": "Qanotini soniyasiga\n230 marta qoqadi",
+   "chips": ["4 ta qanot", "G'uv-g'uv ovozi", "~24 km/soat"],
+   "model3d": "ari-qanot",
+   "dur": 6.5,
+   "say": "Ari qanotini bir soniyada ikki yuz o'ttiz marta qoqadi."
+  },
+  {
+   "big": "5 TA KO'Z",
+   "name": "KO'ZLAR",
+   "watermark": "5",
+   "desc": "2 ta katta va 3 ta\nkichik ko'zi bor",
+   "chips": ["2 ta murakkab", "3 ta oddiy", "6 oyoq, 4 qanot"],
+   "model3d": "ari-koz",
+   "dur": 6.5,
+   "say": "Asalarining beshta ko'zi bor: ikkita katta va uchta kichik."
+  },
+  {
+   "big": "RAQS",
+   "name": "ARI RAQSI",
+   "watermark": "8",
+   "desc": "Raqs bilan gul qayerda\nekanini aytib beradi",
+   "chips": ["Yo'nalish", "Masofa", "Nobel — 1973"],
+   "model3d": "ari-raqs",
+   "dur": 6.5,
+   "say": "Ari raqs tushib, sheriklariga gul qayerdaligini aytadi."
+  },
+  {
+   "big": "2 MLN GUL",
+   "name": "1 FUNT ASAL",
+   "watermark": "2",
+   "desc": "~450 g asal uchun 2 mln\ngulga qo'nadi",
+   "chips": ["88 000+ km yo'l", "Yer atrofi ×2", "Butun oila ishi"],
+   "model3d": "ari-gul",
+   "dur": 6.5,
+   "say": "Yarim kilo asal uchun arilar ikki million gulga qo'nadi."
+  }
+ ],
+ "outro": {
+  "question": "Qaysi biri yangilik bo'ldi?",
+  "cta": "Izohda yoz",
+  "sub": "Obuna bo'lishni unutma",
+  "say": "Qaysi biri siz uchun yangilik bo'ldi? Izohda yozing!",
+  "rows": [
+   ["Ishchi ari", "1/12 qoshiq", ""],
+   ["Qanotlar", "230 / soniya", ""],
+   ["Ko'zlar", "5 ta", ""],
+   ["Ari raqsi", "yo'l ko'rsatadi", ""],
+   ["1 funt asal", "2 mln gul", ""]
+  ]
+ }
+}
