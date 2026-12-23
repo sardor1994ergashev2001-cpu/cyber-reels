@@ -43,3 +43,4 @@ Har yangi rolikdan oldin shu ro'yxatga qara, oxirgi 7 rolikda ishlatilmagan rang
 - 2026-12-22 18:00 — qizil (ekranni ulashish firibgarligi, ovozsiz)
 - 2026-12-22 17:00 — kok (dengiz jonzotlari, ovozsiz)
 - 2026-12-23 14:00 — yalpiz (lift, ovozsiz)
+- 2026-12-23 18:00 — qora-oltin (adashib pul tushdi firibgarligi, ovozsiz)

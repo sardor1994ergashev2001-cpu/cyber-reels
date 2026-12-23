@@ -1,0 +1,20 @@
+{
+ "rubric": "Kiberxavfsizlik",
+ "theme": "qora-oltin",
+ "seed": 0,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {"line1": "ADASHIB", "line2": "PUL TUSHDI?", "pill": "Qaytaring deb qo'ng'iroq qilishdimi?", "model3d": "pul"},
+ "scenes": [
+  {"big": "1-QADAM", "name": "SOXTA SMS", "desc": "Oddiy raqamdan \"kartangizga\npul tushdi\" degan xabar", "chips": ["Oddiy raqam", "+500 000", "Soxta"], "model3d": "pul-sms", "dur": 6.5},
+  {"big": "2-QADAM", "name": "QO'NG'IROQ", "desc": "\"Adashib yubordim, tezroq\nqaytaring\" deb yolvoradi", "chips": ["Yolvorish", "Shoshiltirish", "Boshqa karta"], "model3d": "pul-qongiroq", "dur": 6.5},
+  {"big": "3-QADAM", "name": "PUL KETDI", "desc": "O'z pulingizni o'tkazasiz,\nu firibgarga ketadi", "chips": ["O'z pulingiz", "Noma'lum karta", "Qaytmaydi"], "model3d": "pul-ketdi", "dur": 6.5},
+  {"big": "HIMOYA", "name": "QOIDA", "desc": "Balansni ilovada tekshiring,\nqaytarishni bank qilsin", "chips": ["Bank ilovasi", "Bank orqali", "Rad eting"], "model3d": "pul-himoya", "dur": 6.5}
+ ],
+ "outro": {
+  "question": "Sizga ham shunday yozishganmi?",
+  "cta": "Yaqinlarga ulash",
+  "sub": "Obuna bo'lishni unutma",
+  "rows": [["SMS", "pul tushganiga dalil emas", "#FFFFFF"], ["Balans", "faqat bank ilovasida", "#FFFFFF"], ["Qaytarish", "faqat bank orqali", "#FFFFFF"]]
+ }
+}
