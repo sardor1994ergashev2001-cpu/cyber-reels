@@ -1,0 +1,20 @@
+{
+ "rubric": "Texnika qanday ishlaydi",
+ "theme": "jigarrang",
+ "seed": 1,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {"line1": "DAZMOL", "line2": "QANDAY ISHLAR", "pill": "G'ijim kiyim qanday tekislanadi?", "model3d": "dazmol"},
+ "scenes": [
+  {"big": "1-QADAM", "name": "QIZDIRGICH", "desc": "Tok taglik ichidagi\nspiralni qizdiradi", "chips": ["220 V tok", "Spiral", "Issiq taglik"], "model3d": "dazmol-qizdirgich", "dur": 6.5},
+  {"big": "2-QADAM", "name": "TERMOSTAT", "desc": "Bimetall plastina qizib\negiladi va tokni uzadi", "chips": ["Murvat", "Bimetall", "Chiroqcha"], "model3d": "dazmol-termostat", "dur": 6.5},
+  {"big": "3-QADAM", "name": "BUG'", "desc": "Suv tomchisi issiq taglikda\nbug'ga aylanib otiladi", "chips": ["Suv idishi", "Teshiklar", "Bug'"], "model3d": "dazmol-bug", "dur": 6.5},
+  {"big": "MASLAHAT", "name": "O'CHIRING", "desc": "Ishdan keyin vilkani sug'uring,\ndazmolni tik qo'ying", "chips": ["Vilka", "Tik holat", "Bolalardan uzoq"], "model3d": "dazmol-maslahat", "dur": 6.5}
+ ],
+ "outro": {
+  "question": "Siz har kuni dazmol qilasizmi?",
+  "cta": "Saqlab qo'y",
+  "sub": "Obuna bo'lishni unutma",
+  "rows": [["Spiral", "taglikni qizdiradi", "#FFFFFF"], ["Termostat", "haroratni ushlaydi", "#FFFFFF"], ["Bug'", "g'ijimni yumshatadi", "#FFFFFF"]]
+ }
+}
