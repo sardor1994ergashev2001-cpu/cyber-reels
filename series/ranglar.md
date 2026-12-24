@@ -47,3 +47,4 @@ Har yangi rolikdan oldin shu ro'yxatga qara, oxirgi 7 rolikda ishlatilmagan rang
 - 2026-12-23 17:00 — osmon (asalarilar, ovozsiz)
 - 2026-12-24 14:00 — jigarrang (dazmol, ovozsiz)
 - 2026-12-24 18:00 — binafsha (soxta investitsiya, ovozsiz)
+- 2026-12-24 17:00 — feruza (oltin va olmos, ovozsiz)

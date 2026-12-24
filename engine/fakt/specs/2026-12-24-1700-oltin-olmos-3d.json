@@ -1,0 +1,79 @@
+{
+ "rubric": "Qiziqarli ma'lumotlar",
+ "theme": "feruza",
+ "seed": 1,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {
+  "line1": "OLTIN, OLMOS",
+  "line2": "5 TA SIR",
+  "pill": "Bilasizmi?",
+  "model3d": "oltin-hook",
+  "say": "Oltin va olmos haqida beshta hayratlanarli fakt!"
+ },
+ "scenes": [
+  {
+   "big": "SOF UGLEROD",
+   "name": "OLMOS = GRAFIT",
+   "watermark": "C",
+   "desc": "Olmos va qalam grafiti\nbir xil moddadan — C",
+   "chips": ["Olmos — 10 ball", "Grafit — yumshoq", "Farqi — tuzilish"],
+   "model3d": "olmos-qalam",
+   "dur": 6.5,
+   "say": "Olmos ham, qalamdagi grafit ham sof ugleroddan iborat."
+  },
+  {
+   "big": "150–200 KM",
+   "name": "OLMOS QAYERDA?",
+   "watermark": "200",
+   "desc": "Yer ostida 150–200 km\nchuqurlikda paydo bo'ladi",
+   "chips": ["Kuchli bosim", "Yoshi 1 mlrd+", "Kimberlit trubka"],
+   "model3d": "olmos-chuqur",
+   "dur": 6.5,
+   "say": "Olmos yer ostida yuz ellik — ikki yuz kilometr chuqurlikda paydo bo'ladi."
+  },
+  {
+   "big": "3 106 KARAT",
+   "name": "KULLINAN",
+   "watermark": "1905",
+   "desc": "Eng katta olmos: ~621 g,\n1905, Janubiy Afrika",
+   "chips": ["Guinness rekordi", "Janubiy Afrika", "Qirollik tojida"],
+   "model3d": "kullinan",
+   "dur": 6.5,
+   "say": "Eng katta olmos — Kullinan — uch ming bir yuz olti karat chiqqan."
+  },
+  {
+   "big": "80 KM",
+   "name": "1 UNSIYA OLTIN",
+   "watermark": "80",
+   "desc": "31 g oltindan 80 km\nuzun sim cho'zish mumkin",
+   "chips": ["5 mikron ingichka", "Sochdan ingichka", "Yumshoq metall"],
+   "model3d": "oltin-sim",
+   "dur": 6.5,
+   "say": "O'ttiz bir gramm oltindan sakson kilometrlik sim cho'zish mumkin."
+  },
+  {
+   "big": "~22 METR",
+   "name": "BARCHA OLTIN",
+   "watermark": "22",
+   "desc": "Qazilgan hamma oltin\n~22 m li kubga sig'adi",
+   "chips": ["212 582 tonna", "≈ 3 ta basseyn", "WGC, 2024"],
+   "model3d": "oltin-kub",
+   "dur": 6.5,
+   "say": "Insoniyat qazib olgan barcha oltin yigirma ikki metrli kubga sig'adi."
+  }
+ ],
+ "outro": {
+  "question": "Qaysi biri yangilik bo'ldi?",
+  "cta": "Izohda yoz",
+  "sub": "Obuna bo'lishni unutma",
+  "say": "Qaysi biri siz uchun yangilik bo'ldi? Izohda yozing!",
+  "rows": [
+   ["Olmos = grafit", "sof uglerod", ""],
+   ["Chuqurlik", "150–200 km", ""],
+   ["Kullinan", "3 106 karat", ""],
+   ["31 g oltin", "80 km sim", ""],
+   ["Barcha oltin", "~22 m kub", ""]
+  ]
+ }
+}
