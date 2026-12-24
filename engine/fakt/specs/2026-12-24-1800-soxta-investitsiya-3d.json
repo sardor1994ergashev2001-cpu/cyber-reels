@@ -1,0 +1,20 @@
+{
+ "rubric": "Kiberxavfsizlik",
+ "theme": "binafsha",
+ "seed": 3,
+ "chip_t": 1.5,
+ "chip_step": 0.5,
+ "hook": {"line1": "SOXTA", "line2": "INVESTITSIYA", "pill": "\"Kuniga 5% foyda\" deyishdimi?", "model3d": "invest"},
+ "scenes": [
+  {"big": "1-QADAM", "name": "VA'DA", "desc": "Kanal yoki reklamada\n\"kafolatli katta foyda\"", "chips": ["Kafolat", "Kuniga 5%", "Faqat bugun"], "model3d": "invest-vada", "dur": 6.5},
+  {"big": "2-QADAM", "name": "KICHIK FOYDA", "desc": "Avval kichik foyda berib\nishonchingizni qozonadi", "chips": ["Kichik summa", "Soxta grafik", "Ishonch"], "model3d": "invest-foyda", "dur": 6.5},
+  {"big": "3-QADAM", "name": "PUL QOTDI", "desc": "Katta pul qo'ysangiz,\nyechib bo'lmaydi", "chips": ["\"Soliq\" talabi", "Blok", "Sayt yo'qoladi"], "model3d": "invest-blok", "dur": 6.5},
+  {"big": "HIMOYA", "name": "QOIDA", "desc": "Kafolatli katta foyda yo'q,\nlitsenziyani tekshiring", "chips": ["Litsenziya", "Shoshilmang", "Maslahat"], "model3d": "invest-himoya", "dur": 6.5}
+ ],
+ "outro": {
+  "question": "Sizga shunday taklif kelganmi?",
+  "cta": "Yaqinlarga ulash",
+  "sub": "Obuna bo'lishni unutma",
+  "rows": [["Kafolat", "katta foyda — yolg'on", "#FFFFFF"], ["Kichik foyda", "ishonch uchun qopqon", "#FFFFFF"], ["Tekshiring", "litsenziya va sharhlar", "#FFFFFF"]]
+ }
+}
